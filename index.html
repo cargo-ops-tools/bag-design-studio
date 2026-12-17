@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bag Studio · 箱包 AI 产品设计工作台 V3</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#142f2c;--dim:#637470;--line:#dfe5e2;--green:#115446;--mint:#e7f3eb;--paper:#f4f6f4;--orange:#c86932;--rose:#9e3526;font:14px/1.56 "Inter","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,p{margin:0}button,a,input,select,textarea{font:inherit;color:inherit}button,a,summary{cursor:pointer}button,a,.dark{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;background:none;color:inherit;border:1px solid transparent;padding:9px 13px;font-weight:550;font-size:13px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:background .16s,border-color .16s}button:hover:not(:disabled),a:hover{background:#ebf2ee}button:disabled{opacity:.38;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #60aa8b;outline-offset:2px}input,textarea,select{font-weight:400;display:block;width:100%;min-width:0;border:1px solid #d8e0dd;background:#fff;border-radius:8px;padding:9px 11px;outline:none;margin-top:6px;font-size:14px;line-height:1.5}textarea{resize:vertical}input,select{height:40px}input:focus,select:focus,textarea:focus{border-color:#468b78;box-shadow:0 0 0 3px #d9f0e6}::placeholder{color:#86928e}label{font-size:13px;font-weight:600}em{font-style:normal;color:#ae4c26}
+.wrap{width:min(1450px,94%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}
+.top,.row,.identity,nav,.check{display:flex;align-items:center;gap:10px}.top,.spaced,footer{justify-content:space-between}.top{height:79px}.identity strong{font-size:19px;letter-spacing:-.7px;line-height:1.25}.identity small{display:block;color:var(--dim);font-size:11px;letter-spacing:.65px}.identity sup{background:var(--mint);padding:2px 5px;color:var(--green);border-radius:5px;font:650 10px system-ui;vertical-align:3px}
+nav{padding:4px;gap:2px;border-radius:12px;background:#f1f4f2}nav button{padding:10px clamp(12px,1.6vw,26px);color:var(--dim);font-size:14px}nav button.active,nav button.active:hover:not(:disabled){color:var(--green);background:white;box-shadow:0 1px 5px #1a3a291c;font-weight:700}
+.icon,.text,.link{padding:6px;color:#516863}.link{color:var(--green)}.soft{background:var(--mint);color:var(--green)}.outline,a{background:white;border-color:#d4ded9}.dark{background:var(--green);color:white;border-color:var(--green)}.dark:hover:not(:disabled){background:#0c4338}.wide{width:100%;height:47px;font-size:15px;gap:16px}.wide>span{font-size:20px;font-weight:400}.tiny{font-size:12px;padding:1px}.micro,.hint,footer,.note{font-size:12px;color:var(--dim);font-weight:400}.hint{line-height:1.75}.note{padding:11px 13px;background:#eef5f0;border-radius:9px;color:#33584c;margin-top:11px}.warn,#issues{color:var(--rose);background:#fff1e9}.chip{font-size:12px;border-radius:6px;background:var(--mint);padding:3px 8px;color:var(--green)}
+.workspace,#reviewPanel{display:grid;grid-template-columns:minmax(0,1.49fr) minmax(417px,1fr);align-items:start;gap:22px;margin-top:24px}.card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 12px #163b2804;min-width:0}.left,.right{min-width:0}.left{display:grid;gap:16px;position:sticky;top:12px}.visual{overflow:hidden}.toolbar{min-height:58px;padding:10px 18px}.toolbar .row{gap:7px}.toolbar .text{padding-inline:5px}.bar{padding:10px 20px;gap:14px}#name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{font-size:20px;letter-spacing:-.5px}h2{font-size:16px;letter-spacing:-.3px}h3{font-size:14px}
+#stage{position:relative;margin:0 15px;display:flex;align-items:center;justify-content:center;border:1px dashed #bfcec6;border-radius:12px;overflow:hidden;height:clamp(342px,calc(100vh - 432px),620px);background:radial-gradient(#2356401c .78px,transparent .9px) center/16px 16px,#f4f8f5}
+#stage.filled{background:#f1f4f2;border:1px solid #e4eae6}
+#empty{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border:0;gap:9px;color:var(--dim);font-weight:400;background:radial-gradient(ellipse closest-side,#f4f8f5,transparent)}
+#empty:hover{background:#e4efe78c}#empty strong{font-size:18px;color:var(--ink)}#empty b{margin:5px 0;padding:11px 22px}#empty small{font-size:11px;letter-spacing:.32px}.art{height:clamp(140px,calc(100% - 158px),275px);max-width:94%}.art svg{display:block;height:100%;width:100%}#frame{position:relative;flex:none;user-select:none}#source{width:100%;height:100%;display:block;pointer-events:none}#boxes{position:absolute;inset:0;cursor:zoom-in}.drawing #boxes{cursor:crosshair;touch-action:none}.drawing #boxes .box{pointer-events:none}.box{position:absolute;border:2px solid #df6c27;background:#ed79220e;cursor:pointer;border-radius:2px;color:#bc4e12}.box.keep{border-color:#127765;background:#19b29910;color:#0a6c5a}.box b{position:absolute;top:-2px;left:-2px;padding:2px 6px;background:#cc5b18;color:#fff;font:600 12px/16px system-ui}.box.keep b{background:#116b5b}#drawHint{position:absolute;top:4px;pointer-events:none;background:#183e35eb;padding:5px 12px;border-radius:8px;color:white;font-size:12px}#marks{display:flex;gap:4px;flex-wrap:wrap;padding:10px 15px 0}.mark{border-radius:5px;padding:5px 9px;max-width:100%;color:#a34c16;background:#fff1e4;font-size:12px}.mark.lock{color:var(--green);background:var(--mint)}.mark span{max-width:290px;overflow:hidden;text-overflow:ellipsis}
+.film{padding:17px 20px 19px}.film .spaced{margin-bottom:13px}#strip,#masks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#masks{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}.slot{position:relative}.tile{width:100%;background:#f9faf9;position:relative;display:flex;flex-direction:column;gap:7px;height:clamp(86px,11vh,126px);border:1px dashed #cdd9d2;color:#60726b;font-weight:500;overflow:hidden}.tile .svg{width:23px;height:23px;color:#729386}.tile img{position:absolute;width:100%;height:100%;object-fit:contain;background:white}.tile .tag{position:absolute;bottom:4px;left:4px;max-width:94%;overflow:hidden;text-overflow:ellipsis;border-radius:5px;background:#163a32df;color:white;padding:4px 7px;font-size:11px}.remove{position:absolute;top:3px;right:3px;border:1px solid var(--line);background:#ffffffe8;padding:4px;border-radius:50%}.over{outline:3px solid #69ad86!important;background:#e8f5ea!important}
+.right{padding:21px 25px 22px}.heading{margin-bottom:16px}.pair,.pairs,#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pair,.long,#matCustom{margin-top:15px}.long{display:block}.chips{display:flex;gap:7px;flex-wrap:wrap}.chips button{flex:auto;font-weight:500;background:#f5f7f6;border-color:#f0f3f1;color:#435651;padding:9px}.chips button.on,button.on{color:var(--green);border-color:#94bcae;background:#e5f3eb;font-weight:650}#tasks{display:grid;grid-template-columns:repeat(3,1fr)}#rules,#matNote{margin-top:11px}#rules button{font-size:12px;padding:6px}#goal{min-height:81px}#more{margin-top:18px}details{border-top:1px solid #e7ece9}details[open]{padding-bottom:18px}summary{font-size:13px;font-weight:600;padding:13px 0;list-style:none}summary::-webkit-details-marker{display:none}summary:before{content:'＋';display:inline-block;color:#386254;margin-right:6px}details[open] summary:before{content:'−'}summary span{float:right;font-weight:400;font-size:12px;color:var(--dim)}details .pair:first-of-type,details label.long:first-child{margin-top:0}.actionrow{border-top:1px solid #e7ece9;padding-top:13px}#issues{padding:10px 13px;border-radius:8px;font-size:13px;margin-bottom:8px;white-space:pre-wrap}#summary{margin-bottom:10px}.check{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-weight:450}.check input{flex:none;width:16px;height:16px;margin:2px 0;accent-color:var(--green)}
+footer{display:flex;gap:15px;padding:16px 3px 22px}footer i{display:inline-block;border-radius:50%;width:7px;height:7px;background:#61977d}
+dialog{border:0;border-radius:19px;background:white;width:min(625px,94vw);max-height:91vh;box-shadow:0 12px 90px #071c1754;padding:0;color:var(--ink)}dialog::backdrop{background:#10292361;backdrop-filter:blur(3px)}.dialogtop{position:sticky;top:0;z-index:2;padding:18px 23px 15px;background:white;border-bottom:1px solid var(--line)}.dialogtop h2{font-size:18px}#body{padding:20px 24px 24px;overflow-wrap:anywhere}#body p{margin-bottom:12px;line-height:1.8}#body .row{flex-wrap:wrap}#body img{display:block;max-width:100%;max-height:34vh;margin:0 auto 16px;object-fit:contain}#body .zoom{width:100%;max-height:72vh;cursor:zoom-in}dialog.large{width:min(1180px,96vw)}#body .native{max-width:none;max-height:none;width:auto;cursor:zoom-out}.viewer{max-height:74vh;overflow:auto}.prompt{height:clamp(190px,32vh,420px);background:#f8faf9;margin:12px 0;line-height:1.8}.option{display:flex;flex-direction:column;gap:5px;align-items:flex-start;white-space:normal;text-align:left;width:100%;padding:13px 15px;margin:8px 0;border:1px solid var(--line)}.option b{font-size:15px}.option span{font-size:13px;font-weight:400;color:var(--dim);line-height:1.6}#body h3{margin:15px 0 9px}#body .wide{margin-top:14px}#toast{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:12px 20px;z-index:50;background:#173d35;color:white;box-shadow:0 5px 17px #07302730;border-radius:12px;font-size:14px}#toast.bad{background:#933a25}
+#reviewPanel{grid-template-columns:minmax(0,2.2fr) minmax(330px,1fr)}.reviewCard{padding:22px}.reviewSide .row,.reviewSide .chips,.reviewSide .wide,.reviewSide p,#compare,#lens{margin-top:18px}.reviewbtns button{flex:1}#compare .tile{height:clamp(255px,36vh,470px);background:#f7faf8}#compare img{cursor:crosshair}#compare .hint{margin-top:6px}#lens canvas{display:block;background:#f1f5f2;max-width:100%;margin:auto}#lens .pairs{margin-top:12px}#feedback button{padding:8px;font-size:12px}
+@media(min-width:1500px){.workspace{grid-template-columns:minmax(0,1.56fr) minmax(450px,1fr)}}
+@media(max-height:830px) and (min-width:961px){.workspace,#reviewPanel{margin-top:16px}.top{height:67px}.toolbar{min-height:50px;padding-block:7px}.right{padding:16px 21px}.heading{margin-bottom:11px}.long,.pair{margin-top:11px}summary{padding:10px 0}#more{margin-top:12px}.film{padding-block:14px}.left{gap:12px}.actionrow{padding-top:10px}#summary{margin-bottom:7px}.bar{padding-block:7px}#stage{height:clamp(330px,calc(100vh - 362px),490px)}}
+@media(max-width:1080px){.wrap{width:96%}.top{gap:7px}.fileacts{gap:3px}.workspace{gap:14px}.toolbar{padding-inline:13px}.toolbar .row{gap:4px}.toolbar button{font-size:12px;padding-inline:5px}}
+@media(max-width:960px){.top{height:auto;flex-wrap:wrap;padding:14px 0}.wrap{width:94%}nav{order:3;width:100%;margin-top:6px}nav button{flex:1}.workspace,#reviewPanel{grid-template-columns:1fr;gap:14px;margin-top:16px}.left{position:static}#stage{height:410px}.right{padding:20px}.reviewSide{margin-top:0}.tile{height:95px}}
+@media(max-width:590px){.identity strong{font-size:16px}.identity small{display:none}.identity{gap:6px}.identity svg{width:32px;height:32px}.fileacts button{font-size:12px;padding:7px}.fileacts .svg,.toolbar .svg:not(.icon .svg){display:none}.top{gap:4px;justify-content:center}.identity{margin-right:auto}.toolbar{flex-wrap:wrap}.toolbar h2,.film h2{font-size:14px}.right,.reviewCard{padding:15px}.card{border-radius:13px}#stage{height:320px;margin-inline:8px}.film{padding:12px}.tile{font-size:12px;padding:0;height:74px}#strip,#masks{gap:6px}.pair{gap:9px}#compare{gap:5px}#compare .tile{height:215px}.reviewCard .row,footer{flex-wrap:wrap}input,select,textarea{font-size:13px}.row{gap:6px}#body{padding:15px}.art{max-width:80%}#empty strong{font-size:16px}#empty{font-size:12px}nav button{padding-inline:7px}.micro{font-size:11px}}
+
+.maskBox{display:flex;justify-content:center;margin:0 0 12px}.maskPreview{display:inline-flex;position:relative;max-width:100%}#body .maskPreview img{display:block;margin:0;max-width:100%;max-height:56vh}.maskPreview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}input[type=range]{margin:5px 0;width:100%;height:22px;accent-color:var(--green);padding:0}
+@media(max-width:430px){.top{justify-content:space-between}.identity{margin-right:0}.fileacts{gap:2px}.fileacts button{padding:7px 5px}.identity sup{display:none}.identity strong{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="top wrap">
+<div class="identity"><svg viewBox="0 0 40 40" width="40" height="40" fill="none"><rect width="40" height="40" rx="11" fill="#154b42"/><g stroke="#f3fbef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h20l3 16H7l3-16ZM15 18v-5a5 5 0 1 1 10 0v5M13 23h14"/><path stroke="#b8e7be" d="M23 23v3"/></g></svg><div><strong>Bag Studio <sup>V3</sup></strong><small>箱包 AI 产品设计工作台</small></div></div>
+<nav id="nav"><button data-nav="design" class="active">新品设计</button><button data-nav="true">实物精修</button><button data-nav="review">对比评审</button></nav>
+<div class="row fileacts"><button id="guide" class="text" title="使用指南">指南</button><button id="fresh" class="text">新建</button><button id="open" class="outline" data-i="folder">打开方案</button><button id="save" class="dark" data-i="save">保存版本</button></div>
+</div></header>
+<main class="wrap">
+<div class="workspace" id="workspace">
+<div class="left">
+<section class="card visual">
+<div class="row spaced toolbar"><div class="row"><h2 id="stageTitle">主体图</h2><span id="dimensions" class="micro">图 1</span></div>
+<div class="row"><button id="annotate" data-i="box" class="soft">框选标注</button><button id="enlarge" data-i="expand" title="查看原图" class="text">放大</button><button class="text" id="change" title="更换主体图">换图</button><button class="icon" id="deleteSource" title="移除主体" data-i="trash"></button></div></div>
+<div id="stage">
+<button id="empty"><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" aria-hidden="true">
+<defs>
+ <linearGradient id="bodyGrad" x1="0" x2="1" y1=".4" y2=".6"><stop stop-color="#cadcd4"/><stop offset=".36" stop-color="#f6f8ed"/><stop offset=".72" stop-color="#e6efe6"/><stop offset="1" stop-color="#ccddd3"/></linearGradient>
+ <linearGradient id="gusset"><stop stop-color="#8aad9f"/><stop offset="1" stop-color="#ceded2"/></linearGradient>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0v4" stroke="#42695c" stroke-width=".45"/></pattern>
+</defs>
+<g fill="none" stroke="#82a495" stroke-width=".9">
+ <path stroke-dasharray="3 5" d="M26 82h364M26 221h360M75 42v205M353 45v201M210 7v245"/>
+ <path d="M51 87v128m-4-122 4-6 4 6m-8 116 4 6 4-6M41 82h20m-20 139h20M89 238h187m-181 4-6-4 6-4m175 8 6-4-6-4M83 230v16m198-16v16"/>
+</g>
+<path d="M62 217q20-15 231-27l71 7-89 33-202-5Z" fill="#cbdad0" opacity=".52"/>
+<g stroke="#2e584d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<path d="M157 84q9-55 54-59c32-3 54 22 57 54l-11 2q-8-47-44-44-36 3-45 52Z" fill="#a5beaf"/>
+<path d="m91 86 41-16 181-5q11 1 16 16l15 106q2 12-8 16l-49 17-201 1q-13 0-11-17Z" fill="#e5efe6"/>
+<path d="m266 86 42-18q15-6 20 7l18 115q1 9-8 13l-53 17-16-9Z" fill="url(#gusset)"/>
+<path d="m289 121 35-11 14 88-45 13z" fill="url(#hatch)" stroke-width="1"/>
+<path d="m286 130 44-15 14 75q1 8-7 12l-45 15Z" fill="#c9dcd0"/>
+<path d="m287 138 44-15m-7 76-13-66" fill="none" stroke-dasharray="3 3" stroke-width="1"/>
+<path d="M84 101q2-15 14-16l162-3q15 0 17 16l13 105q2 16-9 17l-196 2q-13-1-11-17Z" fill="url(#bodyGrad)"/>
+<path d="M88 98q2-9 14-9l155-3q13 0 14 12l13 106q1 10-8 11l-189 1q-10 0-9-11Z" stroke-dasharray="3 3" stroke-width=".9" fill="none"/>
+<path d="m102 83 35-11 171-4-37 14M120 80l175-6m-19 4 5-1" fill="none"/>
+<path d="m91 90 168-3q12 0 14 12l9 73M79 194q106 4 206-3" fill="none" stroke-width="1.15"/>
+<path d="M79 196q104 3 210-3l53-17 3 17q0 6-8 9l-52 18-201 2q-12-1-10-15l2-11Z" fill="#9ebead"/>
+<path d="M79 202q84 4 209-3l55-18m-54 13q6 19-4 26" fill="none" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M116 219q8-75 11-127 2-63 49-64 50-1 54 63l15 127h-14L216 93q-4-53-40-52-34 1-35 52l-11 126Z" fill="#8ead9d"/>
+<path d="M119 218 130 91q3-59 47-60 45 0 50 59l15 128m-109-96-8 71m96-96 13 114" fill="none" stroke-width=".9" stroke-dasharray="2 3"/>
+<path d="m125 102 13 15-14 1 15-16zM216 100l16 17-13 1 11-18z" fill="none" stroke-width="1.1"/>
+<path d="m139 127 80-1 7 66-94 1Z" fill="#e6eee2"/>
+<path d="m139 136 81-1m-78 4 75-1 5 50-86 1z" fill="none" stroke-width=".95" stroke-dasharray="3 2"/>
+<path d="m139 132 80-1" fill="none"/>
+<path d="M197 132h7v5h-7zm2 5h3l1 12h-5Z" fill="#eab677" stroke-width="1.1"/>
+<path d="m280 82 7-3 7 4-7 3Z" fill="#e3ab68"/>
+<path d="M286 85q9 19 7 28l6-2-7-26" fill="#acbdad"/>
+</g>
+<g fill="none" stroke="#b67535" stroke-width="1.2"><path d="M205 132h37l68-91h74M129 110 83 47H37"/><g fill="#e9a058" stroke="#fff" stroke-width="2"><circle cx="205" cy="132" r="4.5"/><circle cx="129" cy="110" r="4.5"/></g></g><g fill="#98602b" font-family="monospace" font-size="11"><text x="37" y="41">01</text><text x="370" y="35">02</text></g></svg></div><strong>拖入主体图，开始设计</strong><span>可从 Billfish 拖入，或用 Ctrl + V 粘贴</span><b class="dark" data-i="plus">选择图片</b><small>JPG / PNG / WebP　·　单张 ≤ 64 MB</small></button>
+<div id="frame" hidden><img alt="原始主体图" id="source" draggable="false"><div id="boxes"></div></div>
+<div id="drawHint" hidden>拖动鼠标框选一个区域，松开后写明修改或保护要求</div>
+</div>
+<div id="marks" hidden></div>
+<div class="row spaced bar"><span id="name" class="micro">原文件保留在本机</span><button id="pasteHelp" class="text tiny">素材说明</button></div>
+</section>
+<section class="card film">
+<div class="row spaced"><div class="row"><h2>参考图</h2><span id="count" class="micro">0 / 4</span></div><span class="micro">每张单独指定用途，选填</span></div>
+<div id="strip"></div>
+</section>
+<section class="card film" id="maskCard" hidden>
+<div class="row spaced"><h2>像素蒙版</h2><span class="micro">同尺寸黑白 PNG · 白色为选区</span></div>
+<div id="masks"></div><div id="maskStatus" class="hint"></div>
+</section>
+</div>
+<section class="card right" id="editor">
+<div class="row spaced heading"><h1 id="editTitle">设计需求</h1><button class="link" id="presets" data-i="spark">套用示例</button></div>
+<div id="form">
+<div id="designTasks"><div class="chips" id="tasks"></div></div>
+<div id="realTasks" hidden>
+<div class="pair"><label>精修模式<select id="mode"><option value="A0">A0 · 非生成式优化</option><option value="A1">A1 · 局部光影补丁</option><option value="B">B · 场景道具替换</option><option value="C">C · 场景与模特</option></select></label>
+<label>图片用途<select id="usage"><option>Amazon 白底主图</option><option>商品副图</option><option>场景图</option></select></label></div><div id="modeTip" class="note"></div>
+</div>
+<div class="pair"><label>包型 <em>*</em><input id="style" list="types" placeholder="输入或选择包型" maxlength="50"></label>
+<label id="materialWrap"><span id="matLabel">主面料</span><select id="mat"></select></label></div>
+<datalist id="types"><option>通勤托特包</option><option>斜挎包</option><option>双肩背包</option><option>胸包</option><option>腰包</option><option>儿童书包</option><option>旅行手提包</option><option>沙滩托特包</option><option>衣物收纳包</option><option>腋下包</option><option>半月包</option><option>化妆包</option></datalist>
+<input id="matCustom" maxlength="120" placeholder="补充具体面料、纹理和光泽" aria-label="具体材质" hidden>
+<div id="matNote" class="hint" hidden></div>
+<div class="pair"><label><span id="areaLabel">改动部位</span> <em>*</em><input id="area" list="parts" placeholder="如 前幅上沿" maxlength="140"></label>
+<label><span id="colorLabel">配色要求</span><input id="color" placeholder="沿用主体配色" maxlength="100"></label></div>
+<datalist id="parts"><option>正面前袋</option><option>主身面料</option><option>侧幅与侧袋</option><option>织带与提手</option><option>拉链与五金</option><option>底部拼接</option><option>包身与背景接触处</option><option>主体整体</option></datalist>
+<label class="long"><span id="goalLabel">具体改法</span> <em>*</em><textarea id="goal" rows="3" maxlength="1500"></textarea></label>
+<label class="long">必须保留<input id="locks" maxlength="380" placeholder="如 提手高度、肩带落点、底宽与口袋数量"></label>
+<div id="fidelity" hidden>
+<label class="check" id="extraConfirm" hidden><input type="checkbox" id="permit"><span id="permitText"></span></label>
+<div id="rules" class="chips"></div>
+</div>
+<details id="more"><summary>款号、尺寸与分区材质<span id="moreLabel">选填</span></summary>
+<div class="pair"><label>款号<input id="spu" maxlength="36" placeholder="如 TP-001"></label><label>品牌<select id="brand"><option>TOPEAST</option><option>YOOLIFE</option><option>无品牌</option></select></label></div>
+<div class="pair"><label>尺寸（宽 × 高 × 厚）<input id="size" placeholder="如 38 × 28 × 14 cm" maxlength="80"></label><label>人群与使用场景<input id="audience" maxlength="100" placeholder="如 女性日常通勤"></label></div>
+<div class="pair" id="angle"><label>视角<select id="view"><option>沿用主体视角</option><option>正面</option><option>正面偏侧 30°</option><option>侧面</option><option>背面</option><option>俯视内部结构</option></select></label><label>画幅<select id="aspect"><option>1:1 方形</option><option>4:5 竖图</option><option>3:2 横图</option><option>沿用主体比例</option></select></label></div>
+<label class="long">辅料与分区说明<textarea id="partsText" rows="3" maxlength="750" placeholder="如 提手为哑光织带，底拼为荔枝纹 PU，银色金属 D 环与黑色塑料插扣分开处理。"></textarea></label>
+</details>
+<details id="again"><summary>上一轮反馈<span>选填</span></summary>
+<label class="long">保留上一版的优点<input id="keep" maxlength="260" placeholder="如 保持上一版的反光宽度"></label>
+<label class="long">这一轮只修正<textarea id="fix" rows="2" maxlength="550" placeholder="如 减弱前袋高光，恢复原图细小格纹"></textarea></label>
+</details>
+</div>
+<div class="actionrow">
+<div id="issues" role="alert" hidden></div>
+<div id="summary" class="hint"></div>
+<button class="dark wide" id="prepare">准备网页出图 <span>→</span></button>
+</div>
+</section>
+</div>
+<div id="reviewPanel" hidden>
+<section class="card reviewCard">
+<div class="row spaced"><div class="row"><h1>对比评审</h1><span id="reviewKind" class="chip"></span></div><div class="row"><button class="outline" id="back">返回需求</button><button id="addOutput" class="dark" data-i="plus">导入结果图</button></div></div>
+<div id="compare"></div><div id="lens" hidden><div class="row spaced"><h2>原像素对照</h2><span class="micro">100% · 移动鼠标或点按上图查看对应位置</span></div><div class="pairs"><canvas id="cropA"></canvas><canvas id="cropB"></canvas></div></div>
+<div id="diffTip" class="note"></div>
+</section>
+<section class="card reviewCard reviewSide">
+<h2>记录返修意见</h2><div id="feedback" class="chips"></div>
+<label class="long">需要保留<input id="okNote" placeholder="如 银色扣环的高光" maxlength="260"></label><label class="long">需要修正<textarea id="badNote" rows="3" maxlength="260" placeholder="如 左侧拉链头方向错误"></textarea></label>
+<button id="reuse" class="dark wide">带反馈返回需求 <span>→</span></button>
+<div class="row reviewbtns"><button id="reviewSave" class="outline" data-i="save">导出评审板</button><button id="saveOutput" class="outline">下载结果图</button></div>
+<p class="hint" id="hintReview">评审结果不会进入已批准目录。</p>
+</section></div>
+<footer><span class="row"><i></i><span id="foot">本地整理 · 图片不会自动上传</span></span><span id="status">未添加图片</span></footer>
+</main>
+<dialog id="modal"><div class="row spaced dialogtop"><h2 id="modalTitle"></h2><button id="close" title="关闭" class="icon" data-i="x"></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="pick" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<input id="json" type="file" accept=".json" hidden>
+<script>'use strict';
+// Standalone V2 task writer. No network, filesystem, image resampling or approval.
+(() => {
+  'use strict';
+  const types = Object.freeze({
+    A0: 'A0_NON_GENERATIVE', A1: 'A1_MASKED_AI_PATCH',
+    B: 'B_COMPONENT_REPLACE', C: 'C_SCENE_MODEL'
+  });
+  const labels = {edit_mask: '编辑蒙版', protect_mask: '保护蒙版', texture_mask: '材质蒙版'};
+  const keys = Object.keys(labels);
+  const confirmations = ['folder_matches_task', 'task_matches_original', 'reference_roles_verified'];
+  const encoder = new TextEncoder();
+  const MiB = 1024 * 1024;
+  const present = s => typeof s === 'string' && s.trim().length > 0;
+  function requireThat(value, message) {
+    if (!value) throw new Error(message);
+  }
+  const goodSize = a => a && Number.isInteger(a.w) && Number.isInteger(a.h) &&
+    a.w > 0 && a.h > 0 && a.w * a.h <= 72000000;
+
+  // Base64 is decoded in aligned blocks to avoid holding another full binary string.
+  function bytesOf(a) {
+    const url = a && a.src;
+    const comma = typeof url === 'string' ? url.indexOf(',') : -1;
+    requireThat(comma > 0 && /^data:[^,]*;base64$/i.test(url.slice(0, comma)), '请重新选择原始图片文件。');
+    const n = url.length - comma - 1;
+    const size = Math.floor(n * 3 / 4) - (url.endsWith('==') ? 2 : url.endsWith('=') ? 1 : 0);
+    requireThat(size > 0 && size <= 64 * MiB, '文件为空或超过单张 64 MiB 上限。');
+    const out = new Uint8Array(size);
+    const block = 262144;
+    let p = 0;
+    for (let i = comma + 1; i < url.length; i += block) {
+      const chunk = atob(url.slice(i, i + block));
+      for (let j = 0; j < chunk.length; ++j) out[p++] = chunk.charCodeAt(j);
+    }
+    requireThat(p === size, '图片字节不完整，请重新选择。');
+    return out;
+  }
+  function imageKind(bytes, asset, mask = false) {
+    requireThat(goodSize(asset), '图片尺寸无效或超过 7200 万像素。');
+    requireThat(bytes.length >= 24, '文件内容不完整。');
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (v.getUint32(0) === 0x89504e47 && v.getUint32(4) === 0x0d0a1a0a &&
+        v.getUint32(8) === 13 && v.getUint32(12) === 0x49484452) {
+      requireThat(v.getUint32(16) === asset.w && v.getUint32(20) === asset.h,
+        'PNG 像素尺寸与预览不一致，请检查图片旋转信息。');
+      return 'png';
+    }
+    requireThat(!mask, '必须提供真实的 PNG 文件，不能只改扩展名。');
+    if (v.getUint16(0) === 0xffd8 && bytes[2] === 255) {
+      // Browsers may rotate JPEGs according to EXIF. The Python pipeline reads raw pixels.
+      let i = 2;
+      while (i + 8 < bytes.length && bytes[i] === 255) {
+        while (bytes[i] === 255) ++i;
+        const marker = bytes[i++];
+        if (marker === 0xda || marker === 0xd9 || i + 7 > bytes.length) break;
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+          requireThat(v.getUint16(i + 3) === asset.h && v.getUint16(i + 5) === asset.w,
+            'JPEG 原始像素与网页显示尺寸不一致，请先确认照片旋转方向。');
+          return 'jpg';
+        }
+        const len = v.getUint16(i);
+        if (len < 2) break;
+        i += len;
+      }
+      throw new Error('无法读取 JPEG 图像尺寸。');
+    }
+    if (v.getUint32(0) === 0x52494646 && v.getUint32(8) === 0x57454250) return 'webp';
+    throw new Error('只支持 JPG、PNG 和 WebP 图片。');
+  }
+
+  // Equivalent to testing whether >=100 pixels survive outside a 5px square dilation.
+  // The column scan stops as soon as enough untouched area is found.
+  function hasOutside(bits, w, h) {
+    const latest = new Int32Array(w);
+    latest.fill(-1);
+    let count = 0, row = 0;
+    for (let y = 0; y < h; ++y) {
+      for (; row <= y + 5 && row < h; ++row) {
+        for (let x = 0, p = row * w; x < w; ++x, ++p)
+          if (bits[p >>> 3] & (1 << (p & 7))) latest[x] = row;
+      }
+      const top = Math.max(0, y - 5);
+      let active = 0;
+      for (let x = 0; x < Math.min(5, w); ++x) active += latest[x] >= top;
+      for (let x = 0; x < w; ++x) {
+        if (x + 5 < w) active += latest[x + 5] >= top;
+        if (x >= 6) active -= latest[x - 6] >= top;
+        if (!active && ++count >= 100) return true;
+      }
+    }
+    return false;
+  }
+
+  // A single decoded mask and a narrow strip of RGBA at a time. For 6000 × 6004
+  // the 1-bit editable map uses ~4.3 MiB, and can be reused for the overlap test.
+  async function scanMask(asset, key, editable) {
+    const {w, h} = asset, bytes = bytesOf(asset);
+    imageKind(bytes, asset, true);
+    const file = new Blob([bytes], {type: 'image/png'});
+    const canvas = document.createElement('canvas');
+    let bitmap, url;
+    try {
+      if (typeof createImageBitmap === 'function') {
+        bitmap = await createImageBitmap(file, {colorSpaceConversion: 'none'});
+      } else {
+        bitmap = new Image();
+        bitmap.src = url = URL.createObjectURL(file);
+        await bitmap.decode();
+      }
+      requireThat(bitmap.width === w && bitmap.height === h, '实际尺寸与原图不一致。');
+      const strip = Math.max(1, Math.min(h, 256, Math.floor(524288 / w)));
+      canvas.width = w;
+      canvas.height = strip;
+      const ctx = canvas.getContext('2d', {willReadFrequently: true});
+      requireThat(ctx, '浏览器无法读取蒙版，请使用新版 Chrome 或 Edge。');
+      ctx.globalCompositeOperation = 'copy';
+      ctx.imageSmoothingEnabled = false;
+      const write = key === 'edit_mask', compare = key === 'protect_mask' && !!editable;
+      let white = 0, overlap = 0;
+      for (let y = 0; y < h; y += strip) {
+        const height = Math.min(strip, h - y);
+        ctx.drawImage(bitmap, 0, y, w, height, 0, 0, w, height);
+        const raw = ctx.getImageData(0, 0, w, height).data;
+        for (let j = 0, p = y * w; j < raw.length; j += 4, ++p) {
+          if (raw[j + 3] !== 255) throw new Error('含透明像素，请用黑底白区的不透明灰度 PNG。');
+          if (raw[j] !== raw[j + 1] || raw[j] !== raw[j + 2])
+            throw new Error('含彩色像素，请用灰度 PNG，红框标注不能代替蒙版。');
+          if (raw[j] < 128) continue;
+          ++white;
+          if (write) editable[p >>> 3] |= 1 << (p & 7);
+          if (compare && (editable[p >>> 3] & (1 << (p & 7)))) ++overlap;
+        }
+      }
+      return {white, overlap};
+    } finally {
+      if (bitmap && bitmap.close) bitmap.close();
+      if (url) URL.revokeObjectURL(url);
+      canvas.width = canvas.height = 0;
+    }
+  }
+  // Avoid scanning the same immutable data URLs twice when exporting immediately.
+  let validated;
+  function maskKey(source, masks) {
+    const a = [source.w, source.h];
+    for (const k of keys) {
+      const m = masks[k];
+      a.push(m && m.src, m && m.w, m && m.h);
+    }
+    return a;
+  }
+  function copyMasks(masks) {
+    return Object.fromEntries(keys.map(k => [k, masks && masks[k] ? {...masks[k]} : null]));
+  }
+  async function checkMasks(source, masks = {}) {
+    const errors = [], warnings = [], coverage = {};
+    if (!goodSize(source)) {
+      validated = null;
+      return {errors: ['请先提供有效的原图及原始尺寸。'], warnings, coverage};
+    }
+    masks = copyMasks(masks);
+    const signature = maskKey(source, masks);
+    if (validated && signature.every((v, i) => v === validated.signature[i]))
+      return {errors, warnings: [...validated.warnings], coverage: {...validated.coverage}};
+    validated = null;
+    const {w, h} = source, total = w * h;
+    let editable;
+    for (const key of keys) {
+      const mask = masks[key], name = labels[key];
+      if (!mask) continue;
+      if (mask.w !== w || mask.h !== h) {
+        errors.push(name + '须与原图同尺寸（' + w + ' × ' + h + '），请勿缩放蒙版。');
+        continue;
+      }
+      try {
+        if (key === 'edit_mask') editable = new Uint8Array(Math.ceil(total / 8));
+        const {white, overlap} = await scanMask(mask, key, editable);
+        coverage[key] = white / total;
+        if (!white) errors.push(name + '没有有效白区，灰度达到 128 才计入。');
+        else if (white === total) errors.push(name + '全白，请明确局部范围。');
+        else if (key === 'edit_mask' && !hasOutside(editable, w, h))
+          errors.push('编辑区外扩 5 像素后，剩余保护范围不足 100 像素。');
+        else if (key === 'protect_mask' && white < 100)
+          errors.push('保护蒙版白区须至少 100 像素，当前为 ' + white + '。');
+        else if (key === 'texture_mask') {
+          if (white < 500) errors.push('材质蒙版白区不足 500 像素，请扩大真实面料取样范围。');
+          else if (white * Math.min(1, 800 / Math.max(w, h)) ** 2 < 500)
+            warnings.push('材质取样区缩小后可能不足 500 像素，建议选择更大的连续面料区域。');
+        }
+        if (overlap) errors.push('编辑与保护白区重叠 ' + overlap + ' 像素，请排除保护区域。');
+      } catch (error) {
+        if (key === 'edit_mask') editable = null;
+        errors.push(name + '读取失败。' + (error.message || '请检查文件。'));
+      }
+    }
+    if (!masks.protect_mask) warnings.push('未提供保护蒙版，A0 将跳过绝对保护区检查，A1、B、C 必须提供。');
+    if (!errors.length) validated = {signature, warnings: [...warnings], coverage: {...coverage}};
+    return {errors, warnings, coverage};
+  }
+
+  // ZIP "store" with UTF-8 entry names. Raw photo and mask bytes stay unchanged.
+  const crcTable = Uint32Array.from({length: 256}, (_, n) => {
+    for (let k = 0; k < 8; ++k) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+  function crc32(data) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < data.length; ++i) crc = crcTable[(crc ^ data[i]) & 255] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  function archive(id) {
+    const entries = [], index = [], now = new Date();
+    const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >>> 1);
+    let offset = 0, directorySize = 0;
+    function add(path, data) {
+      const name = encoder.encode(id + '/' + path), size = data.length;
+      requireThat(offset + 30 + name.length + size + directorySize + 46 + name.length + 22 <= 256 * MiB,
+        '任务包超过 256 MiB，请精简参考素材。');
+      requireThat(index.length < 65534 && name.length < 65536, '文件数量过多或路径过长。');
+      const local = new DataView(new ArrayBuffer(30 + name.length));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x800, true);
+      local.setUint16(10, time, true);
+      local.setUint16(12, date, true);
+      local.setUint32(14, crc32(data), true);
+      local.setUint32(18, size, true);
+      local.setUint32(22, size, true);
+      local.setUint16(26, name.length, true);
+      new Uint8Array(local.buffer, 30).set(name);
+      const central = new DataView(new ArrayBuffer(46 + name.length));
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      new Uint8Array(central.buffer, 6, 26).set(new Uint8Array(local.buffer, 4, 26));
+      central.setUint32(42, offset, true);
+      new Uint8Array(central.buffer, 46).set(name);
+      entries.push(local.buffer, new Blob([data]));
+      index.push(central.buffer);
+      offset += local.byteLength + size;
+      directorySize += central.byteLength;
+    }
+    function finish() {
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true);
+      end.setUint16(8, index.length, true);
+      end.setUint16(10, index.length, true);
+      end.setUint32(12, directorySize, true);
+      end.setUint32(16, offset, true);
+      return new Blob([...entries, ...index, end.buffer], {type: 'application/zip'});
+    }
+    return {add, finish};
+  }
+  async function sha256(bytes) {
+    requireThat(globalThis.crypto && crypto.subtle, '当前浏览器无法计算 SHA-256，请用 Chrome 或 Edge 打开本地工作台。');
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+  }
+
+  function taskText(d, c) {
+    const lines = [
+      '# ' + d.style + ' · 视觉任务 V2', '',
+      '## 任务信息', '',
+      '- 任务 ID  ' + d.id,
+      '- 商品类型  ' + d.style,
+      '- 材质类型  ' + d.materialLabel + '（' + d.material + '）',
+      '- 原图颜色  ' + d.color,
+      '- 图片用途  ' + d.usage,
+      '- 编辑模式  ' + d.mode + ' / ' + c.task_type,
+      '- 生成限制  ' + ({
+        A0: '仅非生成式处理，禁止 AI 重绘。',
+        A1: '基础调整不足时，只能在编辑白区生成局部光影补丁。',
+        B: '仅在编辑白区替换明确授权的道具，锁定商品本体。',
+        C: '仅生成场景或模特，以原商品为锁定图层，与白底主图分开。'
+      })[d.mode],
+      '- 提交者已核对文件夹名称、任务与原图的一致性及参考图用途。', '',
+      '## 素材与边界', '',
+      '- 唯一原图  ' + c.source.original + '（' + d.source.w + ' × ' + d.source.h + ' px）',
+      '- 原图 SHA-256  ' + c.source.sha256,
+      '- 原图是商品真实性的唯一依据，禁止裁切、改变构图或以整张生成图替代原图。'
+    ];
+    if (!c.references.length) lines.push('- 无参考图。');
+    c.references.forEach((r, i) => {
+      lines.push('', '### 参考图 ' + (i + 1) + ' · ' + r.path, '',
+        '- 只参考  ' + r.use_only.join('、'), '- 禁止参考  ' + r.forbidden.join('、'));
+    });
+    const roles = {edit_mask: '白区允许编辑，黑区锁定', protect_mask: '白区绝对保护', texture_mask: '白区用于颜色和材质检查'};
+    lines.push('', '### 蒙版', '');
+    for (const key of keys)
+      lines.push('- ' + labels[key] + '  ' + (c.masks[key] ? c.masks[key] + '（' + roles[key] + '）' : '未提供'));
+    if (!c.masks.protect_mask) lines.push('- A0 未提供保护蒙版，需放大复核关键细节。');
+    lines.push('', '## 允许修改', '', '- 区域  ' + d.region, '- 目标  ' + d.goal,
+      '', '## 禁止修改', '', d.locks, '',
+      '## 执行计划', '', d.plan, '',
+      '## 项目检查与版本', '',
+      '1. 先用 05_scripts/validate_task.py 执行预检并生成素材清单。预检失败时停止。',
+      '2. 保留原图底板。先做非生成式基础调整，光影仅改变低频明暗，最后从原图恢复高频纹理及关键细节。',
+      '3. 在 09_working/' + d.id + '/ 保留 base_non_generated_vXX.png、' +
+        (d.mode === 'A0' ? '' : 'ai_patch_vXX.png（使用补丁时）、') + 'texture_restored_vXX.png。',
+      '4. 在 06_outputs/preview/' + d.id + '/ 保存 preview_vXX.png、comparison_vXX.jpg、visual_quality_report_vXX.md，递增版本，禁止覆盖。',
+      '5. 运行 05_scripts/run_visual_check.py。检查失败时停止并记录原因。自动检查通过后仅可标记为 PENDING_HUMAN_APPROVAL。',
+      '6. 以 100% 比例复核轮廓、Logo、文字、车线、五金、织带、拉链、纹理方向与密度。人工确认并通过 05_scripts/validate_approval.py 校验后方可由人工归档。', '');
+    return lines.join('\n');
+  }
+
+  async function exportTask(data) {
+    // Freeze the chosen inputs by value before asynchronous bitmap and SHA-256 work.
+    const d = {...data}, {id, mode} = d, masks = copyMasks(d.masks);
+    const source = d.source = {...d.source};
+    d.confirmed = {...d.confirmed};
+    requireThat(Array.isArray(d.refs || []), '参考图列表格式错误。');
+    const refs = (d.refs || []).map(r => ({...r}));
+    requireThat(present(id) && id === id.trim() && id.length <= 255 &&
+      !/[<>:"/\\|?*\x00-\x1f]|[. ]$|________|YYYYMMDD|任务名称/i.test(id) &&
+      !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(id), '请填写有效的任务文件夹名称。');
+    requireThat(Object.prototype.hasOwnProperty.call(types, mode), '编辑模式无效。');
+    requireThat(goodSize(source) && present(source.src), '请提供唯一且有效的原图。');
+    const fields = ['style', 'materialLabel', 'color', 'usage', 'region', 'goal', 'locks', 'plan'];
+    requireThat(present(d.material) && fields.every(k => present(d[k])), '请补全商品信息、允许范围、目标、禁止项与执行计划。');
+    requireThat(refs.every(r => present(r.use) && present(r.ban)),
+      '请逐张明确参考图的允许用途及禁止事项。');
+    requireThat(confirmations.every(k => d.confirmed[k] === true), '导出前请由提交者逐项确认任务和素材。');
+    if (mode !== 'A0') requireThat(masks.edit_mask && masks.protect_mask, mode + ' 须同时提供编辑和保护蒙版。');
+    const result = await checkMasks(source, masks);
+    requireThat(!result.errors.length, result.errors.join(' '));
+    const zip = archive(id);
+    async function addImage(asset, stem, isMask = false) {
+      const bytes = bytesOf(asset);
+      const path = stem + '.' + imageKind(bytes, asset, isMask);
+      const hash = await sha256(bytes);
+      zip.add(path, bytes);
+      return {path, sha256: hash};
+    }
+    const original = await addImage(source, '原图/product_original');
+    const config = {
+      schema_version: '2.0', task_id: id, task_type: types[mode], material_type: d.material,
+      source: {original: original.path, sha256: original.sha256},
+      references: [], masks: {}, mask_sha256: {},
+      texture_preservation: {required: true, source_of_truth: 'original', min_energy_ratio: 0.7,
+        max_energy_ratio: 1.45, min_high_frequency_correlation: 0.25},
+      qc: {require_same_dimensions: true, silhouette_iou_min: 0.97, bbox_change_max_ratio: 0.02,
+        centroid_shift_max_ratio: 0.01, outside_mask_changed_ratio_max: 0.02, outside_mask_mean_diff_max: 3,
+        protected_changed_ratio_max: 0.005, protected_mean_diff_max: 1.5},
+      content_confirmation: Object.fromEntries(confirmations.map(k => [k, d.confirmed[k]])),
+      approval: {human_required: true, codex_may_move_to_approved: false},
+      workbench: Object.fromEntries(fields.map(k => [k, d[k]]))
+    };
+    for (let i = 0; i < refs.length; ++i) {
+      const ref = refs[i];
+      const rec = await addImage(ref, '参考图/ref_' + String(i + 1).padStart(2, '0'));
+      config.references.push({...rec, use_only: [ref.use.trim()], forbidden: [ref.ban.trim()]});
+    }
+    for (const k of keys) if (masks[k]) {
+      const rec = await addImage(masks[k], '蒙版/' + k, true);
+      config.masks[k] = rec.path;
+      config.mask_sha256[k] = rec.sha256;
+    }
+    zip.add('TASK.md', encoder.encode(taskText(d, config)));
+    zip.add('task_config.json', encoder.encode(JSON.stringify(config, null, 2) + '\n'));
+    return zip.finish();
+  }
+  window.BagContract = Object.freeze({checkMasks, exportTask});
+})();
+
+;
+// Workshop vocabulary is local. No upload, external inference or automatic approval.
+const materials={
+ same:['沿用图 1 面料','沿用主体各裁片的面料，不统一不同区域的材质。'],
+ nylon:['尼龙','保留细密织纹与轻微反光，暗部要能辨认经纬，避免塑料亮面。'],
+ ripstop:['防撕裂格纹尼龙','保留小格方向、间距和连续性。高光下仍可见原网格，不放大格子或重复贴纹。'],
+ coated:['亮面涂层织物','弧面形成连续宽高光，压住死白和碎反光，保留涂层下底纹，网袋与包边分区。'],
+ taslan:['塔丝隆','保留干爽微皱与漫反射，暗部保持纤维方向，避免皮革光泽。'],
+ polyester:['涤纶','沿裁片保持规则织纹与轻微光泽，面料、织带分别表现。'],
+ canvas:['帆布','经纬清楚、偏哑光，裁片交界各自连续，保留自然软折。'],
+ pu:['PU','沿真实曲面保留柔和高光，皮纹颗粒尺度与边缘厚度一致，禁止假接缝。'],
+ leather:['真皮','沿真实曲面控制反光，保持原有皮纹深浅和粒径，荔枝纹与光面不得混用。'],
+ corduroy:['灯芯绒','保持原有沟槽方向、数量和宽度，顺毛向表现明暗。'],
+ plush:['毛绒','保持毛向、长短及边缘纤维，避免整面涂抹或规则重复。'],
+ quilted:['绗缝 / 丝绵','锁定绗缝线与格数，只在格内做轻微鼓起的明暗，边缘自然收束。'],
+ mesh:['网布','保持原网孔尺度、通透层次和后方遮挡关系，包边不可网格化。'],
+ other:['其他 / 自定义','按所填材质分区，遵循每片的纹理方向、密度、尺度及真实反光。']
+};
+const tasks={
+ '局部改款':['只改指定结构，沿用原款其余部位，保证开合、车缝及连接点可实现。','如 前袋开口下移 1 cm，换成隐藏式横拉链，左右各保留 2 cm 车缝余量。'],
+ '换色':['仅对指定裁片换色，保持光影、面料、装配、缝线、形态和视角。配色以文字色号优先。','如 前幅换成鼠尾草绿 #A0AC96，底拼、提手和滚边保留原色。'],
+ '换面料':['只替换指定裁片的面料，表现目标材质的反光、厚度及弯折。保留版型、拼接边界与其余裁片。','如 主身改为哑光防撕裂尼龙，细格约 3 mm，底拼和提手不动。'],
+ '融合设计':['图 1 确定体量和结构基准，按逐图授权组合局部元素，补全可缝制的衔接，禁止复制整款。','如 图 2 的侧袋开口用于左侧，图 3 的织带只用于提手，沿用图 1 的肩带连接点。'],
+ '白底提案':['仅制作内部白底提案，按图 1 展示同一款式，背景简洁、边缘清楚。不得作为真实商品主图交付。','如 前幅光线更柔和，恢复底边轻接触阴影，提手和肩带完整入画。'],
+ '上身场景':['制作内部场景提案。自然站姿与真实背负受力，肩带连续、包身垂坠可信，手指不穿模。','如 成年女性通勤，单肩挎于右肩，包底在腰胯之间，正面口袋完整可见。']
+};
+const physical={
+ A0:'仅用非生成式曲线、局部加深减淡和原图纹理恢复，不允许生成新像素内容或整图重绘。',
+ A1:'先做非生成式底板。仅在不足时，于编辑白区内叠加低频光影补丁，白区外不合成。禁止生成织纹、结构或车线。',
+ B:'只替换已明确授权的非商品道具，仅在编辑白区合成。保持遮挡逻辑与商品边缘，不改变商品或随包配件。',
+ C:'锁定原图商品图层，只在编辑白区生成场景或模特，服从原机位和商品位置。场景与主图分开，严禁重画商品。'
+};
+const options={
+ '光影层次':'顺着现有主光做宽缓过渡，暗部保留细节，压住高光死白。',
+ '轻微膨感':'裁片中央缓慢提亮，沿现有边缘及折线减光。轮廓、底宽和口袋开口不移动。',
+ '减少碎皱':'只减弱中央非结构性碎皱明暗，保留车线边、折角和受力处真实起伏。',
+ '五金反光':'只在金属原边缘提亮，保留本色与中间调。塑料扣保持哑光，拉片方向、数量、连接点不动。',
+ '接触阴影':'底沿仅留窄而自然的接触阴影，不扩大底部形状，不加悬浮投影。',
+ '织纹保留':'从原图回贴织纹，保持暗部可辨，禁止磨皮、随机贴纹、强锐化和重复颗粒。'
+};
+const creativeRoles=[
+ ['结构细节','指定部位的开口、分割和收边做法','整体包型、其他口袋、配色、品牌与文字'],
+ ['面料纹理','指定裁片的织纹方向、颗粒尺度与反光','包型、结构、图案、五金、颜色与品牌'],
+ ['五金织带','指定扣件的表面处理、织带编织方式','其他五金、连接点、整体结构、品牌与配色'],
+ ['配色比例','主辅色关系与色彩占比','结构、面料、图案、标识和构图'],
+ ['棚拍光影','光源方向、高光宽度与明暗过渡','轮廓、材质、配色、结构、文字和构图'],
+ ['上身氛围','人物姿势、环境色温与氛围','参考包本身、标识、产品比例与配色']
+];
+const trueRoles=[
+ ['光影层次','光源方向、高光宽度与过渡'],
+ ['面料反光','同类表面的反射强度与高光衰减'],
+ ['空间体积','已有裁片中央与边缘的明暗过渡'],
+ ['金属反射','金属边缘高光宽度与中间调'],
+ ['接触阴影','底部接触阴影的软硬与衰减'],
+ ['道具外观','仅指定非商品道具的外形与颜色'],
+ ['场景光线','背景光线与环境氛围']
+].map(([tag,use])=>[tag,use,'商品包型、结构、配色、纹理像素、Logo、口袋、拉链、五金及其他元素']);
+const realLock='锁定商品轮廓比例、构图和机位、主色及材质边界、提手和肩带落点、口袋、车线、绗缝、拉链、Logo、文字、五金、配件数量及连接关系。禁止新增或删减商品结构，禁止重绘或用生成图替换原图。';
+const cases={
+ design:[
+ ['通勤托特 · 隐藏式前袋','局部改款',{style:'通勤托特包',area:'前幅上沿',mat:'nylon',color:'沿用主体原色',goal:'前袋改为隐藏式横向拉链，开口宽约为前幅的 65%，两端与提手织带保持间距。保留袋口受力处加固车线。',locks:'保持现有提手高度、侧幅厚度、肩带连接点与底宽。',audience:'城市通勤女性',partsText:'提手为哑光织带，拉片保留金属本色。'}],
+ ['斜挎包 · 撞色方案','换色',{style:'半月斜挎包',area:'半月形主身与前袋',mat:'same',color:'主身鼠尾草绿 #A5B1A0，前袋奶油白 #F0E8D8',goal:'两块颜色沿原有拼接线收口，保留受光处和暗部的色阶。',locks:'不染肩带、拉链、滚边和五金，原缝线走向不变。'}],
+ ['儿童书包 · 侧袋设计','局部改款',{style:'儿童双肩书包',area:'两侧水杯袋',mat:'same',brand:'YOOLIFE',audience:'5–8 岁儿童上学',goal:'侧袋改为上半透气弹力网布、下半耐磨主体布，袋口用同色弹力包边。网孔在弯折处随曲面自然变化。',locks:'保持包身高度、背带宽度、前袋开口和底围尺寸。'}],
+ ['旅行包 · 拼接材质','换面料',{style:'旅行手提包',mat:'pu',area:'底部深色拼片',goal:'仅底拼改为细荔枝纹哑光 PU，颗粒细小，转角可辨认柔和高光。',locks:'主身防撕裂格纹、织带、五金颜色与拼接线全部保留。'}]
+ ],
+ real:[
+ ['沙滩托特 · 降反光与减皱','A0',{style:'沙滩托特包',color:'蓝色',mat:'coated',area:'正面中央与侧幅亮面区域',goal:'先压住死白反光，露出涂层下原有细格。中央碎皱明暗轻减约 20%，两侧轻减约 10%，保留自然起伏。',locks:'保留袋口、底角、提手根部及缝线附近的受力褶。'},['光影层次','减少碎皱','织纹保留']],
+ ['旅行包 · 织带与五金分区','A0',{style:'大容量旅行手提包',color:'米色主身、棕色织带',mat:'ripstop',area:'主面料、棕色提手及原有金属边',goal:'轻调前幅与侧幅的明暗衔接，让格纹在亮暗区都可辨。只在原金属边缘轻提亮，避免亮成白块。',partsText:'棕色织带保持纤维走向，黑色插扣为哑光塑料，银色扣环保留原形与穿带关系。',locks:'透明卡位及右上折叠袋位置与尺寸不变，底拼不换料。'},['五金反光','织纹保留']],
+ ['收纳包 · 网布通透感','A0',{style:'衣物收纳包',mat:'mesh',color:'灰色主体、黑色包边',area:'网布与黑色滚边相接处',goal:'仅微调网面明暗，让网孔后方的层次可辨，包边保持深黑并保留暗部纹理。',locks:'保持套件数量、各包相对位置、网孔尺度、拉链走向与拼片边界。'},['光影层次','织纹保留']],
+ ['双肩包 · 轻微膨感','A0',{style:'双肩背包',mat:'coated',color:'黑色',area:'正面主袋与前袋裁片内部',goal:'沿已有弧面增强连续反光，轻微提亮中部、收暗两侧，底层细格保持可见。',locks:'黑色包边、侧网袋与肩带原材质保持不变，顶部弧度和底宽锁定。'},['轻微膨感','光影层次']]
+ ]
+};
+const blankRefs=()=>Array(4).fill(null);
+const fields=['style','mat','matCustom','color','area','goal','locks','spu','brand','size','audience','view','aspect','partsText','keep','fix','mode','usage'];
+function fresh(real=false){
+ const form=Object.fromEntries(fields.map(k=>[k,'']));
+ Object.assign(form,{mat:real?'':'same',brand:real?'无品牌':'TOPEAST',view:'沿用主体视角',aspect:'1:1 方形',mode:'A0',usage:'Amazon 白底主图'});
+ return {real,source:null,refs:blankRefs(),output:null,masks:{},marks:[],rules:[],form,task:'局部改款',feedback:[],okNote:'',badNote:'',legacy:false,permit:false};
+}
+function visibleRefs(){return d.refs.filter(Boolean)}
+function matName(f){return f.mat==='other'?f.matCustom:materials[f.mat]?.[0]||''}
+function norm(s){return String(s??'').trim()}
+function safeName(s){return norm(s).replace(/[^a-zA-Z0-9\u4e00-\u9fff-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,32)||'箱包'}
+function fileBase(){return safeName(d.form.spu||d.form.style||'箱包方案')}
+function stamp(){let now=new Date();return [now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours(),now.getMinutes(),now.getSeconds()].map(n=>String(n).padStart(2,'0')).join('')}
+function makeId(){return 'task_'+stamp().slice(0,8)+'_'+safeName([d.form.style,d.form.spu].filter(Boolean).join('_'))+'_'+crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0')}
+function listMarks(){
+ return d.marks.map((m,i)=>(m.keep?'保护':'修改')+'框 '+(i+1)+'（左上 '+(m.x*100).toFixed(2)+'%, '+(m.y*100).toFixed(2)+'%，右下 '+((m.x+m.w)*100).toFixed(2)+'%, '+((m.y+m.h)*100).toFixed(2)+'%）'+m.note);
+}
+function hasRole(r){return !!r.verified&&[r.use,r.ban].every(s=>norm(s).length>1&&!/^(整体参考|整体|风格|高级感参考?|都可以|全部|所有|无要求|不限|无|高级感|参考|随意|不限制|都参考|没有|不涉及)$/.test(norm(s)))&&norm(r.use)!==norm(r.ban)}
+function validate(){
+ const f=d.form,e=[],real=d.real,refs=visibleRefs();
+ if(!d.source)e.push(real?'请添加唯一实物原图。':'请添加一张主体包型图。');
+ if(!norm(f.style))e.push('请填写包型。');
+ if(!norm(f.area)||f.area==='主体标出的修改区域'&&!d.marks.some(m=>!m.keep))e.push('请填写允许修改的部位。');
+ if(!norm(f.goal)&&!d.marks.some(m=>!m.keep))e.push('请写明具体改法，或框选修改区并填写要求。');
+ if(f.mat==='other'&&!norm(f.matCustom))e.push('请说明具体材质。');
+ refs.forEach((r,i)=>{if(!hasRole(r))e.push((real?'请点开参考图 ':'请点开图 ')+(i+(real?1:2))+'，分别写清只参考和禁止参考的内容。')});
+ if(!real){
+   const mentions=[f.area,f.goal,f.locks,f.keep,f.fix,f.partsText,f.color,...d.marks.map(m=>m.note)].join(' ').matchAll(/图\s*(\d{1,2})(?!\d|%|[.])/g);
+   if([...mentions].some(m=>Number(m[1])>refs.length+1))e.push('文字提到了未添加的图号，请核对主体图和参考图的编号。');
+   if(d.task==='融合设计'&&!refs.length)e.push('融合设计请至少添加一张辅助参考图。');
+   if(d.task==='换面料'&&f.mat==='same'&&!refs.some(r=>r.role==='面料纹理'))e.push('请选择目标面料，或添加面料纹理参考图。');
+   if(d.task==='换色'&&!norm(f.color)&&!refs.some(r=>r.role==='配色比例'))e.push('请明确目标配色或指定配色参考图。');
+ }else{
+   if(!matName(f)||f.mat==='same')e.push('请明确实物的主面料。');
+   if(!norm(f.color))e.push('请核对原图颜色并填写。');
+   if(d.legacy)e.push('旧版可能压缩过图片，请重新选择真实原文件。');
+   if(f.mode!=='A0'&&(!d.masks.edit_mask||!d.masks.protect_mask))e.push(f.mode+' 需要编辑蒙版和保护蒙版，框选不能代替蒙版。');
+   if((f.mode==='B'||f.mode==='C')&&!d.permit)e.push('请确认本次道具或场景的授权范围。');
+   if(['B','C'].includes(f.mode)&&f.usage==='Amazon 白底主图')e.push('道具与场景任务须独立于白底主图。');
+   const txt=[f.goal,f.area,f.fix,f.partsText,...d.marks.filter(m=>!m.keep).map(m=>m.note),...refs.map(r=>r.use)].join('。').replace(/(?:不得|不要|不可|禁止|不允许|避免|不|勿)[^，。；\n]*/g,'');
+   if(['A0','A1'].includes(f.mode)&&/(?:替换|更换|换成|换掉|置换).{0,8}(?:杯|道具|鼠标|数据线|手机)|(?:杯|道具|鼠标|数据线|手机).{0,6}(?:换成|替换|改为|换掉)/.test(txt))e.push('更换非商品道具请使用 B 模式，并明确道具与授权。');
+   if(f.mode!=='C'&&/换背景|更换背景|新增模特|添加模特|换场景|替换背景/.test(txt))e.push('更换场景或模特请使用 C 模式。');
+   if(/整图重绘|重画包|重新设计|换色|换面料|更换材质|新增(?:口袋|拉链|提手|隔层)|(?:修改|改变|更换|替换|调整)(?:商品|产品|主身|包身)?(?:包型|结构|配色|颜色|材质|面料|视角|比例|口袋位置)|(?:包身|包体|面料|肩带|提手|前袋|五金|包型).{0,5}(?:改成|改为|换成|换为|加宽|删除|扩大)|改为.{0,4}色|(?:添加|增加|去掉|移除|删除).{0,4}(?:Logo|口袋|五金件|肩带|拉链头|标识)(?!的?(?:反光|高光|亮度|明暗|层次|清晰度|细节|质感|对比度))/i.test(txt))e.push('检测到商品变更要求，请移至新品设计，或改写为保留实物的要求。');
+   if(f.mode==='A1'&&!d.permit)e.push('请先确认非生成式方法不足。');
+ }
+ return e;
+}
+function instructions(){
+ const f=d.form,real=d.real,t=d.task,lines=[],refs=visibleRefs(),push=(...a)=>lines.push(...a.filter(Boolean));
+ if(real){
+   push('【'+f.mode+' · '+f.usage+'】'+physical[f.mode],realLock,'原图像素为唯一商品依据。所有检查以原分辨率进行，锁定原图机位和画布。');
+ }else{
+   push('请生成一张'+f.aspect+'箱包概念效果图，用于内部新品评审。仅输出单张成图，不绘制拼版、框线、序号、尺寸标记或水印。','【'+t+'】'+tasks[t][0],
+     f.brand==='无品牌'?'不添加品牌元素。':'设计方向为 '+f.brand+(f.brand==='YOOLIFE'?' 礼赠系列，适合日常赠礼。':' 通勤与旅行系列，简洁实用。')+'不要添加品牌字样或复制参考商标。',
+     '【图 1 · 主体】沿用主体包型与比例，只有下述明确授权的部位可以变动。辅助图按图号取材，若收到拼版按板上编号判断。');
+   refs.forEach((r,i)=>push('图 '+(i+2)+' · '+r.role+'｜只参考 '+r.use+'。禁止参考 '+r.ban+'。'));
+ }
+ const refTarget=role=>'以图 '+refs.map((r,i)=>r.role===role?i+2:null).filter(Boolean).join('、')+' 为准，仅限指定区域，其他部位沿用图 1';
+ const useMat=!real&&t==='换面料'&&f.mat==='same',useColor=!real&&t==='换色'&&!norm(f.color);
+ push('【规格】'+[f.style,f.size&&'宽×高×厚 '+f.size,f.audience,(real?'实物配色 ':'配色 ')+(useColor?refTarget('配色比例'):f.color||'沿用图 1')].filter(Boolean).join('，')+'。',
+     '【'+(!real&&t==='换面料'?'目标面料，仅限指定区域':'主面料')+'】'+(useMat?refTarget('面料纹理')+'。':matName(f)+'。'+(materials[f.mat]?.[1]||'')),f.partsText&&'分区材质与细节｜'+f.partsText,
+     '【允许范围】'+f.area+'。'+f.goal);
+ if(d.marks.length)push('框位坐标以主体图片左上为原点，沿宽、高分别计百分比。保护区优先。'+(real?'框位只作定位，以真实蒙版为限。':'橙框可改，绿框锁定。'),...listMarks());
+ if(real){
+   push(...(['A0','A1'].includes(f.mode)?d.rules.map(k=>options[k]):[]),d.masks.edit_mask?'编辑白区与所述部位的交集内才可修改，蒙版外保持原像素。':'仅对所述区域做非生成式调整。',d.masks.protect_mask?'保护蒙版白区绝对锁定。':'未提供保护蒙版，须人工放大检查。',d.masks.texture_mask?'材质白区用于颜色、纹理检查，不授权编辑。':'');
+   push('【三层处理】原图作底，再做低频明暗，最后从原图回贴高频织纹、文字、车线、五金边缘、拉链齿和织带。按原方向、尺度和裁片恢复纹理。','【100% 复核】逐一核对 Logo、提手落点、拉链齿与拉片方向、车线、织带、扣具连接、配件数量、纹理密度和暗部。');
+ }else{
+   push('【出图】'+(f.view==='沿用主体视角'?(t==='上身场景'?'选择展示指定背法的自然视角':'保持图 1 拍摄角度'):f.view)+'。'+(t==='上身场景'?'真实环境光，人物不遮挡指定设计点。':'干净白底，左前上方大面积柔光，右侧弱补光，底沿轻接触阴影，提手与肩带完整入画。')+'暗部保留织纹，金属不爆白，塑料扣不金属化。');
+   push('【锁定】除明确指定的变化外，保留图 1 的底宽、侧厚、口袋数量、肩带落点、五金方向、车线与物料边界。不添加功能、附件或重复纹理。');
+ }
+ push(f.locks&&'特别保留｜'+f.locks,f.keep&&'沿用优点（以文字为准）｜'+f.keep,f.fix&&'本轮只修正｜'+f.fix,'如参考图与文字冲突，或要求超出允许范围，请先停下说明冲突。');
+ return lines.join('\n');
+}
+;
+// Inspection is local. Neither feature replaces the underlying source file.
+function refSwatch(pic,field){
+ const box=el('div',null,'note');
+ const label=el('span','点击图片取色，将 5 × 5 像素的平均 HEX 写入本图用途。仅供屏幕配色参考。');
+ const chips=el('div',null,'chips');box.append(label,chips);
+ function refresh(){
+  const codes=Array.from(new Set(field.value.match(/#[a-fA-F0-9]{6}\b/g)||[]));
+  chips.replaceChildren(...codes.map(hex=>{
+   const sw=el('b');sw.style.cssText='background:'+hex+';width:19px;height:19px;border:1px solid #0002;border-radius:5px';
+   const rem=btn(hex+' ×',()=>{field.value=field.value.replaceAll(hex,'').trim();refresh()},'outline');rem.prepend(sw);rem.title='删除取色';return rem;
+  }));
+  chips.style.marginTop=codes.length?'9px':'0';
+ }
+ field.addEventListener('input',refresh);
+ function sample(e){
+   const r=pic.getBoundingClientRect(),w=pic.naturalWidth,h=pic.naturalHeight;if(!w||!h)return;
+   const x=Math.floor((e.clientX-r.left)*w/r.width),y=Math.floor((e.clientY-r.top)*h/r.height);
+   const l=Math.max(0,x-2),t=Math.max(0,y-2),W=Math.min(w,x+3)-l,H=Math.min(h,y+3)-t;
+   const canvas=el('canvas');canvas.width=W;canvas.height=H;
+   const g=canvas.getContext('2d');g.drawImage(pic,l,t,W,H,0,0,W,H);
+   const data=g.getImageData(0,0,W,H).data,channels=[0,0,0];let n=0;
+   for(let i=0;i<data.length;i+=4)if(data[i+3]>127){for(let j=0;j<3;j++)channels[j]+=data[i+j];n++}
+   if(!n)return note('此处透明，请选择有颜色的面料区域。',true);
+   const hex='#'+channels.map(c=>Math.round(c/n).toString(16).padStart(2,'0')).join('').toUpperCase();
+   if(!field.value.includes(hex)&&field.value.length+8<=field.maxLength)field.value=(field.value+' '+hex).trim();
+   refresh();
+ }
+ return {box,activate(active){
+   box.hidden=!active;pic.style.cursor=active?'crosshair':'zoom-in';pic.style.maxHeight='';
+   pic.onclick=active?sample:()=>{pic.style.maxHeight=pic.style.maxHeight?'':'70vh'};refresh();
+ }};
+}
+async function inspectMask(asset,key){
+ const source=d.source,base=img(source),mask=img(asset);
+ const scale=Math.min(1,1800/Math.max(asset.w,asset.h)),w=Math.max(1,Math.round(asset.w*scale)),h=Math.max(1,Math.round(asset.h*scale));
+ const holder=el('div',null,'maskPreview'),layer=el('canvas');
+ const colors={edit_mask:[248,108,29],protect_mask:[5,175,135],texture_mask:[80,117,245]};
+ const range=el('input');range.type='range';range.min='0';range.max='100';range.value='56';range.setAttribute('aria-label','蒙版不透明度');
+ const label=el('span',null,'hint');range.oninput=()=>{layer.style.opacity=range.value/100;label.textContent='蒙版不透明度 '+range.value+'%'};range.oninput();
+ await Promise.all([base.decode(),mask.decode()]);
+ layer.width=w;layer.height=h;
+ const ctx=layer.getContext('2d');
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(mask,0,0,w,h);
+ const data=ctx.getImageData(0,0,w,h),px=data.data;
+ for(let k=0;k<px.length;k+=4){px[k+3]=px[k]>=128?255:0;px[k]=colors[key][0];px[k+1]=colors[key][1];px[k+2]=colors[key][2]}
+ ctx.putImageData(data,0,0);
+ holder.append(base,layer);
+ const body=el('div',null,'maskBox');body.append(holder);
+ modal(maskKeys[key]+'蒙版 · 叠加核对',body,label,range,el('p','彩色覆盖区对应蒙版白区。预览为缩略显示，导出使用原始 PNG。','hint'),btn('查看黑白原始蒙版',()=>zoom(asset)));
+ $('modal').classList.add('large');
+}
+;
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const paths={folder:'M3 7V4h6l3 3h9v13H3zm0 3h18',save:'M5 3h11l4 4v14H4V3Zm3 0v7h8V3M8 20v-6h8v6',expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',box:'M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4m4-8h8v8H8Z',plus:'M12 4v16M4 12h16',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',spark:'m11 3 2.2 6.8 6.8 2.2-6.8 2.2L11 21l-2.2-6.8L2 12l6.8-2.2zM19 2v5m-2.5-2.5h5',x:'M6 6l12 12M18 6 6 18'};
+function icon(key){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','svg');svg.setAttribute('width',16);svg.setAttribute('height',16);svg.setAttribute('aria-hidden','true');svg.innerHTML='<path stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="'+paths[key]+'"/>';return svg}
+document.querySelectorAll('[data-i]').forEach(n=>n.prepend(icon(n.dataset.i)));
+const maskKeys={edit_mask:'编辑',protect_mask:'保护',texture_mask:'材质检查'};
+const mb=1024*1024;
+let docs=[fresh(),fresh(true)],d=docs[0],page='edit',dirty=false,busy=false,pickTarget='',drawing=false,drag=null,timer=0;
+function note(msg,bad=false){
+ const t=$('toast');if($('modal').open)$('modal').append(t);else document.body.append(t);
+ t.hidden=false;t.classList.toggle('bad',bad);t.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,bad?6200:3100);
+}
+function run(fn){return async(...args)=>{try{return await fn(...args)}catch(err){note(err.message||'操作未完成，请重试。',true);console.error(err)}}}
+async function exclusive(fn){if(busy)return;busy=true;const target=$('modal').open?$('body'):document.body;target.inert=true;document.documentElement.style.cursor='progress';try{return await fn()}finally{target.inert=false;busy=false;document.documentElement.style.cursor=''}}
+function btn(label,action,cls='outline'){const b=el('button',label,cls);b.onclick=run(action);return b}
+function img(asset,cls=''){const i=el('img',null,cls);i.alt=asset.name;i.src=asset.src;i.draggable=false;return i}
+function hide(){if(!busy)$('modal').close()}
+function modal(title,...nodes){$('toast').hidden=true;$('modal').classList.remove('large');$('modalTitle').textContent=title;$('body').replaceChildren(...nodes);if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+$('close').onclick=hide;$('modal').oncancel=e=>{if(busy)e.preventDefault()};
+function zoom(a){if(!a)return;const pic=img(a,'zoom'),v=el('div',null,'viewer');pic.onclick=()=>pic.classList.toggle('native');v.append(pic);modal(a.w+' × '+a.h+' px · 点击切换 100%',v);$('modal').classList.add('large')}
+function download(src,name){const a=el('a');a.download=name;a.href=src;document.body.append(a);a.click();a.remove()}
+function blobDownload(blob,name){const url=URL.createObjectURL(blob);download(url,name);setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function readAsDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('读图失败，请尝试选择原文件。'));r.readAsDataURL(file)})}
+async function decode(src,name){
+ if(typeof src!=='string'||src.length>90*mb||!/^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/]+=*$/.test(src))throw Error('仅支持 JPG、PNG、WebP 图片，请检查文件格式。');
+ const i=img({src,name});try{await i.decode()}catch{throw Error('图片内容无法解码，请检查文件。')}
+ const w=i.naturalWidth,h=i.naturalHeight;if(!w||!h||w*h>72000000)throw Error('每张图片上限为 7200 万像素。');
+ return {src,w,h,name:String(name||'图片').slice(0,160)};
+}
+async function loadFile(f){if(!f||!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error('请从 Billfish 拖入实际图片文件，支持 JPG、PNG、WebP。');if(f.size>64*mb)throw Error('单张图片上限为 64 MB。');return decode(await readAsDataURL(f),f.name)}
+function choose(target){if(busy)return;pickTarget=target;const n=$('pick');n.accept=Object.hasOwn(maskKeys,target)?'image/png':'image/png,image/jpeg,image/webp';n.multiple=typeof target==='number';n.value='';n.click()}
+$('pick').onchange=run(async e=>{const files=[...e.target.files];if(files.length)await addFiles(pickTarget,files)});
+function bindDrop(n,handler){
+ n.ondragover=e=>{e.preventDefault();e.stopPropagation();n.classList.add('over')};n.ondragleave=()=>n.classList.remove('over');
+ n.ondrop=run(async e=>{e.preventDefault();e.stopPropagation();n.classList.remove('over');if(!busy){if(!e.dataTransfer.files.length)throw Error('未收到本地图片文件，请先从 Billfish 导出原文件。');await handler([...e.dataTransfer.files])}});
+}
+for(const v of ['dragover','drop'])window.addEventListener(v,e=>e.preventDefault());
+document.addEventListener('paste',run(async e=>{
+ if(busy||$('modal').open||!e.clipboardData.files.length)return;e.preventDefault();
+ const t=page==='review'?'output':!d.source?'source':d.refs.findIndex(r=>!r);if(t===-1)throw Error('参考位已满。导入成图请切到对比评审。');
+ await addFiles(t,[...e.clipboardData.files]);
+}));
+function clearResults(){d.output=null;d.feedback=[];d.okNote='';d.badNote='';d.permit=false}
+function resetSource(a){
+ if(d.source&&!confirm('更换或移除原图会清空本页的参考图、标注、蒙版、成图和需求，以免新旧款混用。仍要继续吗？'))return;
+ if(d.source){d=fresh(d.real);docs[+d.real]=d}
+ d.source=a;d.legacy=false;changed();setPage('edit');
+}
+async function addFiles(t,files){
+ if(!files.length||busy)return;
+ if(typeof t!=='number'&&files.length!==1)throw Error('此位置只接受一张图片，请单独指定。');
+ if(t==='output'&&!d.source)throw Error('请先回到需求页，添加一张主体图。');
+ if(Object.hasOwn(maskKeys,t)&&(!d.source||!d.real))throw Error('请先选择实物原图。');
+ let firstEdit=-1;
+ await exclusive(async()=>{
+ if(t==='source'){const a=await loadFile(files[0]);resetSource(a);return}
+ if(t==='output'){
+   const a=await loadFile(files[0]);if(d.output&&!confirm('替换当前结果并重置评审记录？请先保存需要保留的版本。'))return;
+   clearResults();d.output=a;changed();renderReview();return;
+ }
+ if(Object.hasOwn(maskKeys,t)){
+   const a=await loadFile(files[0]);if(!a.src.startsWith('data:image/png;'))throw Error('蒙版请使用不透明的黑白 PNG。');
+   const masks={...d.masks,[t]:a};const res=await BagContract.checkMasks(d.source,masks);
+   if(res.errors.length)throw Error(res.errors.join(' '));d.masks=masks;d.coverage=res.coverage;d.permit=false;changed();renderStrip();sync();return;
+ }
+ const slots=[t,...[0,1,2,3].filter(k=>k!==t&&!d.refs[k])];
+ if(files.length>slots.length)throw Error('最多四张参考图，请减少数量。');
+ const photos=[];for(const f of files)photos.push(await loadFile(f));
+ const before=visibleRefs();
+ photos.forEach((a,i)=>d.refs[slots[i]]={...a,role:'待指定',use:'',ban:'',verified:false});
+ const shifted=visibleRefs().filter((r,j)=>before.includes(r)&&before.indexOf(r)!==j);shifted.forEach(r=>r.verified=false);
+ if(shifted.length)setTimeout(()=>note('图号有变化，请同步核对原需求中的图号。'),100);
+ firstEdit=t;changed();renderStrip();sync();
+ });
+ if(firstEdit>=0)refDialog(firstEdit);
+}
+function roleOptions(){return d.real?trueRoles.filter((r,i)=>i<5||i===5&&d.form.mode==='B'||i===6&&d.form.mode==='C'):creativeRoles}
+function labelled(label,value,rows=0){const l=el('label',label,'long');const n=el(rows?'textarea':'input');if(rows)n.rows=rows;n.maxLength=320;n.value=value;l.append(n);return [l,n]}
+function refDialog(k){
+ const r=d.refs[k],i=visibleRefs().indexOf(r)+(d.real?1:2),opts=roleOptions(),pic=img(r),chips=el('div',null,'chips');
+ let role=r.role;
+ const [l1,use]=labelled('只参考什么 · 写明具体部位和特征',r.use,2),[l2,ban]=labelled('禁止参考什么',r.ban,2);
+ const buttons=opts.map(([name,y,n])=>btn(name,()=>{role=name;use.value=y;ban.value=n;highlight()},''));chips.append(...buttons);
+ const swatch=refSwatch(pic,use);function highlight(){swatch.activate(!d.real&&role==='配色比例');buttons.forEach(b=>b.classList.toggle('on',b.textContent===role))}
+ highlight();
+ const save=btn('确认图 '+i+' 的用途',()=>{
+   const next={...r,use:norm(use.value),ban:norm(ban.value),verified:true,role:opts.some(x=>x[0]===role)?role:'自定义'};
+   if(!hasRole(next))throw Error('请具体说明允许与禁止取用的内容，不能只写“整体参考”。');
+   if(d.real&&/包型|仿制|整体结构|复制|Logo|照搬|重画|替换商品|织纹像素|纹理方向/i.test(next.use))throw Error('实物精修禁止从参考图借用商品结构或纹理，请限定为光影、反射或授权场景。');
+   d.refs[k]=next;changed();renderStrip();sync();const nextK=d.refs.findIndex(x=>x&&!x.verified);
+   if(nextK>=0)refDialog(nextK);else hide();
+ },'dark wide');
+ modal((d.real?'参考图 ':'图 ')+i+' · 参考范围',pic,el('p',d.real?'只能参考原商品以外的授权维度，例如高光宽度。禁止复制参考图的纹理像素。':'选择后可进一步细化。例如“只借用正面外袋的拉链收口，不参考口袋尺寸”。','hint'),chips,swatch.box,l1,l2,save,btn('换一张参考图',()=>{hide();choose(k)},'link'));
+}
+function tile(wrap,a,label,target,tag){
+ const n=el('div',null,'slot'),b=btn('',()=>a?(typeof target==='number'?refDialog(target):inspectMask(a,target)):choose(target),'tile');b.title=a?a.name:label;
+ n.append(b);if(!a)b.append(icon('plus'),el('span',label));else{
+  b.append(img(a),el('span',tag,'tag'));const rem=btn('',()=>{if(typeof target==='number'){
+   const shifted=d.refs.slice(target+1).filter(Boolean);
+   if(shifted.length&&!confirm('移除后，后面的图片会重新编号。请重新核对它们的用途和文字中的图号。继续吗？'))return;
+   d.refs[target]=null;shifted.forEach(r=>r.verified=false);
+  }else{delete d.masks[target];d.permit=false}changed();renderStrip();sync()},'remove');rem.title='移除'+tag;rem.append(icon('x'));n.append(rem);
+ }
+ bindDrop(n,files=>addFiles(target,files));wrap.append(n);
+}
+function renderStrip(){
+ let seq=d.real?0:1;$('strip').replaceChildren();
+ d.refs.forEach((a,i)=>tile($('strip'),a,'参考位 '+(i+1),i,a?(d.real?'参考图 ':'图 ')+(++seq)+' · '+(a.verified?a.role:'请指定用途'):''));
+ $('count').textContent=visibleRefs().length+' / 4';$('maskCard').hidden=!d.real;$('masks').replaceChildren();
+ if(!d.real)return;
+ for(const [k,v] of Object.entries(maskKeys)){const a=d.masks[k];tile($('masks'),a,v+(d.form.mode!=='A0'&&k!=='texture_mask'?' *':''),k,v+(d.coverage?.[k]!=null?' · '+(d.coverage[k]*100).toFixed(2)+'%':''))}
+ $('maskStatus').textContent=(d.form.mode==='A0'&&!d.masks.protect_mask?'未提供保护蒙版，脚本将跳过保护区检查。':'编辑白区允许修改，保护白区禁止改动，两者不能重叠。')+'框选仅作说明，不能代替蒙版。点击蒙版可叠加核对。';
+}
+$('empty').onclick=$('change').onclick=()=>choose('source');$('enlarge').onclick=()=>zoom(d.source);$('deleteSource').onclick=()=>resetSource(null);
+bindDrop($('stage'),files=>addFiles('source',files));
+function fit(){if(!d.source||page==='review')return;const ratio=Math.min($('stage').clientWidth/d.source.w,$('stage').clientHeight/d.source.h);Object.assign($('frame').style,{width:d.source.w*ratio+'px',height:d.source.h*ratio+'px'})}
+new ResizeObserver(fit).observe($('stage'));
+function renderImage(){
+ const a=d.source;$('empty').hidden=!!a;$('frame').hidden=!a;for(const k of ['annotate','enlarge','deleteSource','change'])$(k).disabled=!a;
+ $('stageTitle').textContent=d.real?'实物原图':'主体图';$('stage').classList.toggle('filled',!!a);
+ $('dimensions').textContent=a?a.w+' × '+a.h+' px':d.real?'唯一底板':'图 1';$('deleteSource').hidden=!a;$('change').hidden=!a;
+ $('name').textContent=a?a.name+(d.legacy?' · 旧版预览图':' · 原文件保留'):'原文件保留在本机';
+ if(a){$('source').src=a.src;fit()}else $('source').removeAttribute('src');toggleDraw(false);renderMarks();renderStrip();
+}
+function paintBox(node,m){for(const [css,key] of [['top','y'],['left','x'],['width','w'],['height','h']])node.style[css]=m[key]*100+'%'}
+function renderMarks(){
+ $('boxes').replaceChildren();$('marks').replaceChildren();$('marks').hidden=!d.marks.length;
+ d.marks.forEach((m,k)=>{
+  const box=el('div',null,'box'+(m.keep?' keep':''));box.title=m.note;box.append(el('b',k+1));paintBox(box,m);box.onclick=()=>markDialog(m,k);$('boxes').append(box);
+  const tag=btn('',()=>markDialog(m,k),'mark'+(m.keep?' lock':''));tag.append(el('b',(m.keep?'保护 ':'修改 ')+(k+1)),el('span',m.note));$('marks').append(tag);
+ });
+}
+function markDialog(m,k){
+ const [l,t]=labelled('部位与要求',m.note||'',3);t.placeholder='例如 保持肩带与 D 环穿接位置，保留原车线。';
+ const sel=el('select');sel.add(new Option('橙色 · 允许修改','edit'));sel.add(new Option('绿色 · 必须保留','lock'));sel.value=m.keep?'lock':'edit';
+ const save=btn('保存标注',()=>{
+  if(!norm(t.value))throw Error('请填写具体要求。');
+  d.marks[k]={x:m.x,y:m.y,w:m.w,h:m.h,keep:sel.value==='lock',note:norm(t.value)};
+  if(!d.marks.some(x=>!x.keep)&&d.form.area==='主体标出的修改区域')$('area').value=d.form.area='';
+  if(sel.value==='edit'&&!norm(d.form.area))$('area').value=d.form.area='主体标出的修改区域';
+  changed();renderMarks();sync();hide();
+ },'dark wide');
+ const nodes=[sel,l,save];if(d.marks[k])nodes.push(btn('移除该框',()=>{d.marks.splice(k,1);if(!d.marks.some(x=>!x.keep)&&d.form.area==='主体标出的修改区域')$('area').value=d.form.area='';changed();renderMarks();sync();hide()},'link'));
+ modal('区域 '+(k+1)+' · 定位说明',...nodes);t.focus();
+}
+function toggleDraw(on){drawing=on;drag=null;$('stage').classList.toggle('drawing',on);$('annotate').classList.toggle('on',on);$('drawHint').hidden=!on;renderMarks()}
+$('annotate').onclick=()=>{if(!drawing&&d.marks.length>=12){note('最多可标注 12 处，点击已有标注可修改。');return}toggleDraw(!drawing)};
+function xy(e){const r=$('boxes').getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
+$('boxes').onclick=e=>{if(!drawing&&e.target===$('boxes')&&!$('modal').open)zoom(d.source)};
+$('boxes').onpointerdown=e=>{if(!drawing||e.button!==0||drag)return;e.preventDefault();const [x,y]=xy(e);drag={x,y,node:el('div',null,'box'),id:e.pointerId};$('boxes').append(drag.node);$('boxes').setPointerCapture(e.pointerId)};
+$('boxes').onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const [x,y]=xy(e);drag.m={x:Math.min(drag.x,x),y:Math.min(drag.y,y),w:Math.abs(drag.x-x),h:Math.abs(drag.y-y)};paintBox(drag.node,drag.m)};
+$('boxes').onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const m=drag.m;toggleDraw(false);if(m&&m.w>.006&&m.h>.006)markDialog(m,d.marks.length);else note('选区过小，请重新框选。',true)};
+$('boxes').onpointercancel=()=>toggleDraw(false);
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawing)toggleDraw(false)});
+
+function changed(reset=true){if(reset&&d.real){d.permit=false;$('permit').checked=false}dirty=true;$('issues').hidden=true;$('status').textContent='有未保存的修改'}
+function updateForm(){
+ $('mat').replaceChildren(new Option(d.real?'请选择材质':'沿用图 1 面料',d.real?'':'same'));
+ for(const [id,[name]] of Object.entries(materials))if(id!=='same')$('mat').add(new Option(name,id));
+ for(const k of fields)$(k).value=d.form[k];
+ $('permit').checked=d.permit;$('again').open=!!(d.form.fix||d.form.keep);
+ $('more').open=!!(d.form.spu||d.form.size||d.form.partsText||d.form.audience||d.form.brand!==(d.real?'无品牌':'TOPEAST'));
+ $('designTasks').hidden=d.real;$('realTasks').hidden=!d.real;$('fidelity').hidden=!d.real;$('angle').hidden=d.real;
+ $('matLabel').textContent=d.real?'主面料 *':'主面料';$('editTitle').textContent=d.real?'精修需求':'设计需求';
+ $('goalLabel').textContent=d.real?'优化目标与幅度':'具体改法';$('areaLabel').textContent=d.real?'允许修改区域':'改动部位';$('colorLabel').textContent=d.real?'原图颜色 *':'配色要求';$('color').placeholder=d.real?'如 米色主身、棕色织带':'沿用主体配色';
+ $('prepare').firstChild.nodeValue=d.real?'核对并导出任务包 ':'准备网页出图 ';
+ $('tasks').replaceChildren(...Object.keys(tasks).map(t=>btn(t,()=>{d.task=t;changed();sync()},'')));
+ $('rules').replaceChildren(...Object.keys(options).map(k=>btn(k,()=>{if(d.rules.includes(k))d.rules=d.rules.filter(v=>v!==k);else d.rules.push(k);changed();sync()},'')));
+ $('issues').hidden=true;sync();
+}
+function sync(){
+ const f=d.form,real=d.real;
+ for(const b of $('tasks').children)b.classList.toggle('on',b.textContent===d.task);
+ for(const b of $('rules').children)b.classList.toggle('on',d.rules.includes(b.textContent));
+ $('matCustom').hidden=f.mat!=='other';$('matNote').hidden=!f.mat||['same','other'].includes(f.mat);
+ $('matNote').textContent=materials[f.mat]?.[1]||'';
+ $('matLabel').textContent=real?'实物主面料 *':d.task==='换面料'?'目标面料 *':'主面料';
+ $('goal').placeholder=real?({A0:'如 仅减弱前幅中央约 20% 碎皱，保留两侧受力褶与底纹。',A1:'请说明基础调整的不足与补丁边界，只处理低频光影。',B:'请写清原道具与目标道具、位置和替换范围。',C:'请写清场景、人物动作与商品的遮挡关系。'})[f.mode]:tasks[d.task][1];
+ $('permit').checked=!!d.permit;$('modeTip').textContent=physical[f.mode];$('rules').hidden=['B','C'].includes(f.mode);$('usage').options[2].disabled=f.mode!=='C';$('extraConfirm').hidden=f.mode==='A0';
+ $('permitText').textContent=f.mode==='B'?'确认只替换上述已授权的非商品道具。':f.mode==='A1'?'已试过非生成式调整，仍需局部光影补丁。':'确认只生成场景或模特，商品本体锁定。';
+ $('usage').disabled=f.mode==='C';$('usage').options[0].disabled=['B','C'].includes(f.mode);
+ $('summary').textContent=real?'任务包保留原文件与哈希。导入项目预检后才能执行精修。':'生成带图号的参考板和指令，手动粘贴到出图网页。';
+}
+$('form').oninput=e=>{
+ const k=e.target.id;if(!fields.includes(k)&&k!=='permit')return;
+ if(k==='permit')d.permit=e.target.checked;else{d.form[k]=e.target.value;d.permit=false;$('permit').checked=false}
+ if(k==='mode'){
+  if(d.form.goal||Object.keys(d.masks).length)note('模式已切换，请重新核对目标、区域、蒙版和参考图。');
+  const mode=d.form.mode;if(mode==='C')d.form.usage='场景图';else if(mode==='B')d.form.usage='商品副图';else if(d.form.usage==='场景图')d.form.usage='Amazon 白底主图';
+  if(['B','C'].includes(mode))d.rules=[];
+  $('usage').value=d.form.usage;visibleRefs().forEach(r=>r.verified=false);renderStrip();
+ }
+ changed(k!=='permit');sync();
+};
+function setPage(p){
+ page=p;$('workspace').hidden=p==='review';$('reviewPanel').hidden=p!=='review';
+ document.querySelectorAll('[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===(p==='review'?'review':d.real?'true':'design')));
+ if(p==='review'){toggleDraw(false);renderReview()}else{updateForm();renderImage()}
+ $('foot').textContent=(d.real?'实物精修 · 保留商品原图':'新品设计 · 仅供内部提案')+'　/　素材不自动上传';
+ $('status').textContent=dirty?'有未保存的修改':d.source?'已载入方案':'未添加图片';
+ window.scrollTo(0,0);
+}
+for(const n of document.querySelectorAll('[data-nav]'))n.onclick=()=>{
+ const v=n.dataset.nav;if(v==='review'){setPage('review');return}
+ const idx=+(v==='true');if(d!==docs[idx]){
+   const prev=d;d=docs[idx];
+   if(prev.source&&!d.source&&!prev.legacy&&confirm('两种模式的内容独立保存。要将当前主体原图带入新模式吗？仅带入原图，请重新核对需求与参考图。')){d.source=prev.source;changed()}
+ }
+ setPage('edit');
+};
+$('presets').onclick=()=>{
+ const nodes=cases[d.real?'real':'design'].map(([name,kind,spec,rules])=>{
+   const b=btn('',()=>{
+    if((d.form.goal||d.form.style||d.marks.length||d.output||visibleRefs().length||Object.keys(d.masks).length)&&!confirm('将保留主体图，替换本页表单并清空关联素材、标注及评审。确定套用吗？'))return;
+    const old=d;d=docs[+d.real]=fresh(d.real);d.source=old.source;d.legacy=old.legacy;
+    Object.assign(d.form,spec);if(d.real)d.form.mode=kind;else d.task=kind;
+    d.rules=[...(rules||[])];changed();hide();setPage('edit');note('已载入示例文字，请按实际款式逐项核对。');
+   },'option');b.append(el('b',name),el('span',spec.goal));return b;
+ });
+ modal('套用需求示例',el('p','示例仅填入文字。包型、颜色、配件和材质须与实际照片逐项核对。','hint'),...nodes);
+};
+$('fresh').onclick=()=>{if(!confirm('新建当前模式的方案？本页未保存的修改将丢失，另一模式不受影响。'))return;d=docs[+d.real]=fresh(d.real);changed();setPage('edit')};
+$('guide').onclick=()=>modal('从参考图到评审',...[
+ '① 新品设计。拖入一张主体图，用「框选标注」圈出要改和要保留的部位。逐张指定参考范围，选「配色比例」后还可点击参考图取色。可先点「套用示例」熟悉填写方式。',
+ '② 网页出图。点「准备网页出图」，选择平台。复制参考板到网页粘贴一次，再回来复制指令、粘贴并发送。网页不会替你上传原图或调用付费 API。需要细节时，可按图号额外上传高清原文件。',
+ '③ 对比评审。将下载的成图拖入结果区，移动鼠标比对同一位置的细节。可保存评审板、记录返修点，保留原图继续下一轮。',
+ '④ 实物精修。原图为唯一底板，A0 默认非生成。A1、B、C 需要与原图等大的编辑及保护蒙版。导出 ZIP 后，把它拖到本项目根目录「拖入任务包预检.cmd」，脚本会校验文件、哈希并调用项目预检。修图与正式质检在项目内单独执行。',
+ '⑤ 保存版本。下载的 JSON 包含两个模式的素材、表单、标注和结果，保存在本机。下次选择「打开方案」。旧版 JSON 可用于新品设计，实物精修须使用真实原文件。'
+].map(t=>el('p',t)));
+$('pasteHelp').onclick=()=>modal('关于素材',...[
+ '主体区只接受一张本地图片，参考区可一次拖入多张，最多四张。拖入失败时请在 Billfish 导出原图。Ctrl + V 会依次填入主体和空参考位，评审页则粘贴为结果图。',
+ '点击缩略图可修改用途，拖入新图可替换。框选属于定位标注，不会改写原图，也不构成编辑蒙版。更换主体会清空关联内容并要求重新核对。',
+ '实物精修请使用原文件。每张最多 64 MB、7200 万像素，单个任务 ZIP 最多 256 MB。请只向外部平台发送获准使用的素材。'
+].map(t=>el('p',t)));
+function showErrors(lines){$('issues').textContent=lines.map(x=>'· '+x).join('\n');$('issues').hidden=!lines.length;if(lines.length)$('issues').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function row(...nodes){const n=el('div',null,'row');n.append(...nodes);return n}
+async function copyText(value,area){try{await navigator.clipboard.writeText(value);note('已复制，请到目标页粘贴。')}catch{area.focus();area.select();note('已选中文字，请按 Ctrl + C 复制。')}}
+function promptArea(txt){const area=el('textarea',null,'prompt');area.value=txt;area.readOnly=true;area.setAttribute('aria-label','完整指令');return area}
+function panelImage(ctx,i,x,y,w,h){
+ const scale=Math.min(w/i.naturalWidth,h/i.naturalHeight),W=i.naturalWidth*scale,H=i.naturalHeight*scale,X=x+(w-W)/2,Y=y+(h-H)/2;
+ ctx.drawImage(i,X,Y,W,H);return {x:X,y:Y,w:W,h:H};
+}
+async function makeBoard(){
+ const c=el('canvas'),ctx=c.getContext('2d'),all=[d.source,...visibleRefs()],n=all.length;
+ c.width=n===1?2000:3000;c.height=2000;ctx.fillStyle='#e2ebe6';ctx.fillRect(0,0,c.width,c.height);
+ const first=n===1?2000:n===2?1500:1680;
+ for(const [k,a] of all.entries()){
+  const i=img(a);await i.decode();let x=0,y=0,w=first,h=2000;
+  if(k){const cols=n<4?1:2;w=(c.width-first)/cols;h=c.height/Math.ceil((n-1)/cols);x=first+((k-1)%cols)*w;y=Math.floor((k-1)/cols)*h;if(n===4&&k===3)w*=2}
+  ctx.fillStyle='white';ctx.fillRect(x+8,y+8,w-16,h-16);
+  ctx.fillStyle='#143d35';ctx.font='bold 38px "Microsoft YaHei", sans-serif';ctx.fillText('图 '+(k+1)+'    '+(k?a.role:'主体包型'),x+38,y+67,w-76);
+  const rect=panelImage(ctx,i,x+33,y+92,w-66,h-126);
+  if(!k)for(const [index,m] of d.marks.entries()){
+    const X=rect.x+m.x*rect.w,Y=rect.y+m.y*rect.h,W=m.w*rect.w,H=m.h*rect.h;
+    ctx.strokeStyle=ctx.fillStyle=m.keep?'#006757':'#cb5618';ctx.lineWidth=5;ctx.strokeRect(X,Y,W,H);
+    const dy=Y>153?Y-49:Y;ctx.fillRect(X-2,dy,56,49);ctx.fillStyle='white';ctx.font='bold 33px Arial';ctx.fillText(String(index+1),X+7,dy+37);
+  }
+ }
+ return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('参考板无法导出。')),'image/png'));
+}
+function dispatch(){
+ const txt=instructions(),area=promptArea(txt),sites=[['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/app'],['Grok','https://grok.com/']].map(([k,url])=>{const a=el('a',k+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a});
+ const boardName=fileBase()+'_参考板_'+stamp()+'.png';let board;
+ const get=()=>board||(board=makeBoard());
+ const pic=el('img');pic.alt='参考板预览';pic.style.maxHeight='175px';pic.style.marginTop='14px';
+ const copyImage=btn('复制参考板',async()=>{const blob=await get();try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);note('参考板已复制，请先到出图网页粘贴。')}catch{blobDownload(blob,boardName);note('浏览器未开放图片复制，已改为下载 PNG。请手动上传。')}},'dark');
+ modal('网页出图 · 新品概念稿',el('p','打开一个出图网页，先粘贴参考板，再粘贴文字。每次复制后请先切到网页粘贴，以免剪贴板被覆盖。','hint'),row(...sites),el('h3','1　先粘贴图片'),row(copyImage,btn('下载参考板 PNG',async()=>blobDownload(await get(),boardName),'link')),pic,el('h3','2　再粘贴指令并发送'),area,row(btn('复制设计指令',()=>copyText(txt,area),'dark'),btn('下载指令',()=>blobDownload(new Blob([txt],{type:'text/plain;charset=utf-8'}),fileBase()+'_指令.txt'))),el('div','此处仅整理素材。生成效果及可用功能由目标网页决定，未自动上传。细节较小时可按编号另附原图。','note'),btn('已下载成图，去对比评审 →',()=>{hide();setPage('review')},'link'));
+ const dlg=$('modal'),cleanup=()=>{if(pic.src.startsWith('blob:'))URL.revokeObjectURL(pic.src)};dlg.addEventListener('close',cleanup,{once:true});
+ get().then(b=>{if(pic.isConnected&&dlg.open)pic.src=URL.createObjectURL(b)}).catch(err=>note(err.message,true));
+}
+function projectDialog(report){
+ const f=d.form,id=makeId(),plan=instructions(),checks={},fields=[
+ ['folder_matches_task','确认任务编号及文件夹名称与本款一致。'],
+ ['task_matches_original','已对照实物原图，核对包型、材质、颜色、配件、修改边界及蒙版。'],
+ ['reference_roles_verified',visibleRefs().length?'已逐张核对参考图的允许与禁止范围。':'已核对本次不使用参考图。']
+ ];
+ const lines=[id,d.source.name+' · '+d.source.w+' × '+d.source.h+' px',...visibleRefs().map((r,i)=>'参考 '+(i+1)+'（'+r.name+'）只参考 '+r.use+'。禁止 '+r.ban+'。'),...Object.entries(d.masks).map(([k,a])=>maskKeys[k]+'蒙版 '+a.name),plan];
+ const title=el('p','核对原图和以下说明。导出仅生成任务文件，不会修图或批准成品。','hint'),area=promptArea(lines.join('\n\n')),pic=img(d.source);pic.style.maxHeight='154px';
+ const boxes=fields.map(([k,label])=>{const l=el('label',null,'check'),input=el('input');input.type='checkbox';checks[k]=input;l.append(input,el('span',label));return l});
+ const ok=btn('导出 V2 任务包 · ZIP',async()=>{
+ const confirmed=Object.fromEntries(Object.entries(checks).map(([k,v])=>[k,v.checked]));if(Object.values(confirmed).includes(false))throw Error('请先按原图逐项确认。');
+ let b;ok.disabled=true;ok.textContent='正在计算 SHA-256 并打包…';
+ try{await exclusive(async()=>{b=await BagContract.exportTask({id,mode:f.mode,material:f.mat,materialLabel:matName(f),style:f.style,color:f.color,usage:f.usage,region:f.area,goal:norm(f.goal)||listMarks().join('；'),locks:realLock+f.locks,plan,source:d.source,refs:visibleRefs(),masks:d.masks,confirmed})})}
+ finally{ok.disabled=false;ok.textContent='导出 V2 任务包 · ZIP'}
+ blobDownload(b,id+'.zip');
+ const instruction='请按当前项目 README.md 和 AGENTS.md 处理 02_task_inputs/'+id+'。先读 TASK.md 与 task_config.json，执行预检，任何不符或 FAIL 立即停止。先给出视觉计划，禁止整图重绘。按版本保存中间层与预览，执行 run_visual_check.py，检查通过后只等待人工审核，禁止自动进入 approved。';
+ const out=promptArea(instruction);out.style.height='155px';
+ modal('任务包已导出 · 待项目预检',el('p',id+'.zip'),el('p','将下载的 ZIP 拖到本项目根目录「拖入任务包预检.cmd」。无需解压。等待显示预检 PASS 后，再在此项目发送下方指令。'),el('div','若预检失败请先修正，不要开始修图。此处没有审批或出图。','note'),out,btn('复制项目执行指令',()=>copyText(instruction,out),'dark'));
+ },'dark wide');
+ modal('提交前核对 · '+f.mode,title,pic,area,...report.warnings.map(w=>el('div',w,'note warn')),...boxes,ok);
+}
+$('prepare').onclick=run(async()=>{
+ const errors=validate();if(errors.length){showErrors(errors);return}
+ if(!d.real){dispatch();return}
+ let res;await exclusive(async()=>{res=await BagContract.checkMasks(d.source,d.masks)});
+ if(res.errors.length){showErrors(res.errors);return}projectDialog(res);
+});
+
+function packState(){
+ const size=docs.reduce((sum,m)=>sum+[m.source,m.output,...m.refs,...Object.values(m.masks)].reduce((n,a)=>n+(a?.src?.length||0),0),0);
+ if(size>450*mb)throw Error('方案过大，请先将本页另存为单独方案。');
+ return {app:'BagStudioPortable3',current:+d.real,docs};
+}
+$('save').onclick=run(()=>{
+ if(busy)return;
+ let data;try{data=packState()}catch{
+  if(!confirm('两个模式的图片合计过大，是否只保存当前模式？另一模式请单独保存。'))return;
+  const one=[fresh(),fresh(true)];one[+d.real]=d;data={app:'BagStudioPortable3',current:+d.real,docs:one,partial:true};
+ }
+ const str=JSON.stringify(data);if(str.length>450*mb+3*mb)throw Error('当前方案太大，请先移除多余的参考图。');
+ blobDownload(new Blob([str],{type:'application/json'}),fileBase()+'_'+stamp()+'.json');if(!data.partial)dirty=false;
+ $('status').textContent=data.partial?'仅导出当前模式':'已发起版本下载';note('请保留下载的 JSON，下次可用「打开方案」继续。');
+});
+$('open').onclick=()=>{$('json').value='';$('json').click()};
+function need(ok){if(!ok)throw Error('方案格式不支持或内容损坏，当前工作未被替换。')}
+async function restore(r,real,old=false){
+ const x=fresh(real);need(r&&r.form&&Array.isArray(r.refs)&&r.refs.length<=(old?5:4));
+ const task=r.form.task||r.task||'局部改款';x.task=old&&task==='白底图'?'白底提案':task;
+ need(Object.hasOwn(tasks,x.task));
+ for(const k of fields){
+  const s=r.form[k];if(s==null)continue;
+  need(typeof s==='string'&&s.length<=($(k).maxLength>0?$(k).maxLength:100));
+  if($(k).tagName==='SELECT'&&k!=='mat')need([...$(k).options].some(a=>a.value===s));
+  x.form[k]=s;
+ }
+ if(old){
+  x.legacy=true;x.form.mat=r.form.material?'other':'same';x.form.matCustom=norm(r.form.material);x.form.goal=norm(r.form.detail);
+ }else{
+  need(r.real===real&&Array.isArray(r.marks)&&r.marks.length<=12&&Array.isArray(r.rules)&&Array.isArray(r.feedback));
+  need(Object.hasOwn(materials,x.form.mat)||(real&&x.form.mat===''));
+  x.legacy=!!r.legacy;
+  for(const m of r.marks){need(m&&[m.x,m.y,m.w,m.h].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&m.x+m.w<=1.000001&&m.y+m.h<=1.000001&&m.w*m.h>0&&typeof m.note==='string'&&norm(m.note)&&m.note.length<=320);x.marks.push({x:m.x,y:m.y,w:m.w,h:m.h,note:m.note,keep:!!m.keep})}
+  for(const k of ['okNote','badNote']){need(typeof r[k]==='string'&&r[k].length<=260);x[k]=r[k]}
+  x.rules=[...new Set(r.rules.filter(k=>typeof k==='string'&&Object.hasOwn(options,k)))];x.feedback=r.feedback.filter(k=>typeof k==='string'&&k.length<35).slice(0,12);
+  if(r.source)x.source=await decode(r.source.src,r.source.name);
+  if(r.masks)for(const [k,v] of Object.entries(r.masks)){need(real&&x.source&&Object.hasOwn(maskKeys,k));x.masks[k]=await decode(v.src,v.name)}
+  if(Object.keys(x.masks).length){const rep=await BagContract.checkMasks(x.source,x.masks);if(rep.errors.length)throw Error(rep.errors.join(' '));x.coverage=rep.coverage}
+ }
+ for(const [i,a] of r.refs.entries()){
+  if(!a)continue;
+  const k=old?a.slot-1:i;need(Number.isInteger(k)&&k>=-1&&k<4);
+  const ref=await decode(a.src,a.name);
+  if(k===-1){need(!x.source);x.source=ref;continue}
+  need(!x.refs[k]);
+  if(old){const [role,use,ban]=creativeRoles[k];x.refs[k]={...ref,role,use,ban,verified:false}}
+  else{
+   need([a.role,a.use,a.ban].every(v=>typeof v==='string'&&v.length<=320));
+   x.refs[k]={...ref,role:a.role,use:a.use,ban:a.ban,verified:!real&&a.verified===true};
+  }
+ }
+ if(r.output){need(x.source);x.output=await decode(old?r.output:r.output.src,old?'历史结果图':r.output.name)}
+ return x;
+}
+$('json').onchange=run(async e=>{
+ const file=e.target.files[0];if(!file||busy||dirty&&!confirm('打开方案会替换两个模式的当前内容。已保存需要保留的版本吗？'))return;
+ await exclusive(async()=>{
+  need(file.size<=458*mb);let j;try{j=JSON.parse(await file.text())}catch{need(false)}
+  const old=j?.app==='BagStudioPortable1';need(old||j?.app==='BagStudioPortable3'&&Array.isArray(j.docs)&&j.docs.length===2&&[0,1].includes(j.current));
+  const next=old?[await restore(j,false,true),fresh(true)]:[await restore(j.docs[0],false),await restore(j.docs[1],true)];
+  docs=next;d=docs[old?0:j.current];dirty=false;setPage('edit');note(old?'已载入旧版，请补全改动位置、核对参考用途。旧版图片可能已压缩。':d.real?'已载入精修方案，请重新核对参考图和授权。':'方案已打开。');
+ });
+});
+window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});
+let resizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(page==='review')renderReview()},180)});
+window.addEventListener('DOMContentLoaded',()=>setPage('edit'));
+
+;
+// Review is advisory. Neither the result nor the comparison board becomes a source image.
+(() => {
+  'use strict';
+
+  function corrections(real) {
+    return {
+      '包型漂移': real ? '恢复原图轮廓、底宽和视角' : '按指定比例校正轮廓、底宽和侧厚',
+      '高光像塑料': '压低死白反光，保留面料细纹',
+      '纹理变平': real ? '回贴原图织纹，保持方向和密度' : '按各裁片恢复真实织纹方向和密度',
+      '褶皱失真': '减淡碎皱，保留折角与受力处起伏',
+      '五金与拉链': real ? '回贴原图扣环连接、拉片方向和五金细节' : '校正扣环连接与拉片方向，区分金属和塑料',
+      '提手与织带': real ? '恢复原图提手弧度与织带落点' : '校正提手弧度与织带落点',
+      '车线与绗缝': real ? '回贴原图车线与绗缝' : '恢复车线连续性与绗缝间距',
+      '颜色偏差': real ? '恢复原图各裁片本色与边界' : '按指定配色校正各裁片色差',
+      '标识与文字': real ? '回贴原图标识与文字' : '移除未指定的标识和错误文字',
+      '参考图误用': '仅借用已指定的参考特征，去除无关元素',
+      '阴影失真': '收窄底部接触阴影，保持轮廓清晰',
+      ...(real ? {'蒙版外变化': '缩小编辑区，蒙版外恢复原图像素'} : {})
+    };
+  }
+
+  function pair(asset, label, result) {
+    const box = el('div', '', 'slot'), meta = el('div', '', 'row spaced hint');
+    const tile = el(asset ? 'div' : 'button', '', 'tile');
+    box.append(tile, meta);
+    $('compare').append(box);
+    if (result && d.source) bindDrop(tile, files => addFiles('output', files));
+    meta.append(el('span', label + (asset ? ' · ' + asset.w + ' × ' + asset.h : '')));
+    if (!asset) {
+      tile.textContent = result ? (d.source ? '＋ 点击或拖入结果图' : '等待添加原图') : '返回需求添加原图';
+      tile.style.whiteSpace = 'normal';
+      tile.onclick = () => result && d.source ? choose('output') : setPage('edit');
+      return null;
+    }
+    const image = new Image(), marker = el('i'), expand = el('button', '放大', 'link tiny');
+    image.alt = label;
+    image.draggable = false;
+    image.src = asset.src;
+    tile.style.cssText = 'align-items:center;justify-content:center;border-radius:12px;border-style:solid';
+    marker.style.cssText = 'position:absolute;pointer-events:none;border-radius:50%;width:15px;height:15px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px #125347';
+    marker.hidden = true;
+    tile.append(image, marker);
+    expand.onclick = () => zoom(asset);
+    meta.append(expand);
+    return {asset, label, image, marker};
+  }
+
+  // Map the pointer through object-fit:contain, ignoring any letterboxing.
+  function connectLens(panels) {
+    let x = 0.5, y = 0.5, active = false, frame = 0;
+    const crops = [$('cropA'), $('cropB')];
+    function bounds(img) {
+      const r = img.getBoundingClientRect();
+      const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const w = img.naturalWidth * k, h = img.naturalHeight * k;
+      return {r, w, h, left: (r.width - w) / 2, top: (r.height - h) / 2};
+    }
+    function paint() {
+      frame = 0;
+      if (panels.some(p => !p.image.isConnected || !p.image.naturalWidth)) return;
+      const grid = crops[0].parentElement;
+      const width = Math.floor((grid.clientWidth - parseFloat(getComputedStyle(grid).columnGap)) / 2);
+      if (!(width > 0)) return;
+      panels.forEach(({image, marker}, i) => {
+        const b = bounds(image), canvas = crops[i];
+        marker.hidden = !active;
+        marker.style.left = b.left + x * b.w + 'px';
+        marker.style.top = b.top + y * b.h + 'px';
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== 160) canvas.height = 160;
+        const ctx = canvas.getContext('2d');
+        const sx = Math.round(x * (image.naturalWidth - 1)) - Math.floor(width / 2);
+        const sy = Math.round(y * (image.naturalHeight - 1)) - 80;
+        ctx.clearRect(0, 0, width, 160);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(image, sx, sy, width, 160, 0, 0, width, 160);
+      });
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
+    panels.forEach(({image, label}, i) => {
+      crops[i].setAttribute('aria-label', label + '局部原像素');
+      crops[i].width = 1;
+      image.onload = schedule;
+      image.onpointermove = image.onpointerdown = e => {
+        if (!image.naturalWidth) return;
+        const b = bounds(image);
+        const a = (e.clientX - b.r.left - b.left) / b.w, c = (e.clientY - b.r.top - b.top) / b.h;
+        if (!(a >= 0 && a <= 1 && c >= 0 && c <= 1)) return;
+        x = a; y = c; active = true;
+        schedule();
+      };
+    });
+    schedule();
+  }
+
+  async function exportBoard(panels, edits, mismatch) {
+    const {real, task, form, okNote} = d;
+    const name = fileBase() + '_评审板.png';
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+    const ink = '#153b34', muted = '#516b65', accent = '#146450', line = '#d9e3de';
+    const font = (size, weight = 400) => { ctx.font = weight + ' ' + size + 'px "Microsoft YaHei", "PingFang SC", sans-serif'; };
+    const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
+    const sections = [
+      ['本轮目标', [form.area, form.goal].filter(Boolean).join('  ·  ')],
+      ['建议保留', okNote], ['调整建议', edits]
+    ].filter(([, value]) => clean(value)).map(([label, value]) => {
+      font(33);
+      const lines = [''];
+      for (const ch of clean(value)) {
+        const last = lines.length - 1;
+        if (ctx.measureText(lines[last] + ch).width > 1960) lines.push(ch);
+        else lines[last] += ch;
+      }
+      return {label, lines};
+    });
+    await Promise.all(panels.map(p => p.image.decode()));
+    canvas.width = 2400;
+    canvas.height = 1550 + sections.reduce((h, s) => h + 46 * s.lines.length + 36, 0);
+    const rect = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+    function text(value, x, y, size, color, weight = 400, maxWidth = 2200) {
+      font(size, weight); ctx.fillStyle = color; ctx.fillText(clean(value), x, y, maxWidth);
+    }
+    rect(0, 0, 2400, canvas.height, '#f3f6f4');
+    rect(0, 0, 2400, 13, accent);
+    const identity = [form.brand !== '无品牌' && form.brand, form.spu].filter(Boolean).join('   /   ');
+    text(identity || 'BAG STUDIO', 90, 89, 32, accent, 600, 1420);
+    text((form.style || '箱包') + ' · ' + (real ? '实物精修评审' : '设计方案评审'), 86, 184, 65, ink, 700, 1760);
+    ctx.textAlign = 'right';
+    text(real ? [form.mode, form.usage].filter(Boolean).join('  /  ') : task, 2310, 169, 35, muted, 500, 445);
+    ctx.textAlign = 'left';
+    const col = 1090;
+    panels.forEach(({image, label, asset}, i) => {
+      const x = 90 + i * 1130;
+      rect(x, 245, col, 1115, '#fff');
+      text(label, x + 42, 317, 38, ink, 600);
+      ctx.textAlign = 'right';
+      text(asset.w + ' × ' + asset.h + ' px', x + col - 42, 315, 30, muted);
+      ctx.textAlign = 'left';
+      const scale = Math.min((col - 72) / image.naturalWidth, 960 / image.naturalHeight);
+      const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(image, x + (col - w) / 2, 850 - h / 2, w, h);
+    });
+    let y = 1425;
+    for (const section of sections) {
+      text(section.label, 90, y, 33, accent, 600);
+      for (const content of section.lines) { text(content, 315, y, 33, ink); y += 46; }
+      y += 36;
+    }
+    rect(90, y - 8, 2220, 2, line);
+    text((mismatch ? '两图像素尺寸不同。' : '') + (real ? '仍需项目质检与人工审核。' : '概念效果图，结构与材质以实物打样为准。'),
+      90, y + 59, 30, muted);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('评审板导出失败，请检查浏览器可用内存。');
+    blobDownload(blob, name);
+  }
+
+  window.renderReview = function renderReview() {
+    const {real, source, output} = d, options = corrections(real);
+    const mismatch = source && output && (source.w !== output.w || source.h !== output.h);
+    $('reviewKind').textContent = real ? '实物精修 · ' + d.form.mode : '新品设计 · ' + d.task;
+    $('back').onclick = () => setPage('edit');
+    $('addOutput').disabled = !source;
+    $('addOutput').onclick = () => choose('output');
+    $('compare').replaceChildren();
+    const panels = [pair(source, real ? '原图' : '主体图', false), pair(output, '结果图', true)].filter(Boolean);
+    $('lens').hidden = panels.length !== 2;
+    if (panels.length === 2) connectLens(panels);
+    $('diffTip').classList.toggle('warn', !!mismatch || !source);
+    $('diffTip').textContent = !source ? '请先返回需求，导入原图后再进行对比评审。'
+      : !output ? '将本轮结果图拖入右侧，保留原图供对照。'
+      : mismatch ? '两图像素尺寸不同，仅按相对位置查看局部。' + (real ? '请提供与原图同尺寸的结果，再执行项目质检。' : '请核对画幅和包型比例。')
+      : '两图像素尺寸相同。请逐项核对轮廓、织纹、标识、拉链方向和五金连接。';
+    $('hintReview').textContent = '带回会更新“上一轮反馈”，原图保持不变。' + (real ? '实物精修仍需独立质检与人工审核。' : '');
+    $('feedback').replaceChildren();
+    const edits = () => [d.badNote.trim(), ...Object.keys(options).filter(k => d.feedback.includes(k)).map(k => options[k])].filter(Boolean).join('。');
+    const update = () => { $('reuse').disabled = !d.okNote.trim() && !edits(); };
+    for (const label of Object.keys(options)) {
+      const button = el('button', label);
+      button.title = options[label];
+      function sync() {
+        const on = d.feedback.includes(label);
+        button.classList.toggle('on', on);
+        button.setAttribute('aria-pressed', String(on));
+      }
+      button.onclick = () => {
+        d.feedback = d.feedback.includes(label) ? d.feedback.filter(k => k !== label) : [...d.feedback, label];
+        sync(); update(); changed();
+      };
+      sync();
+      $('feedback').append(button);
+    }
+    for (const key of ['okNote', 'badNote']) {
+      $(key).value = d[key];
+      $(key).oninput = () => { d[key] = $(key).value; update(); changed(); };
+    }
+    update();
+    $('reuse').onclick = () => {
+      const fix = edits();
+      if (fix.length > $('fix').maxLength) return note('修正建议过长，请精简文字或减少选项。', true);
+      d.form.keep = d.okNote.trim();
+      d.form.fix = fix;
+      changed(); setPage('edit');
+      $('again').open = true;
+      $('again').scrollIntoView({block: 'center'});
+    };
+    $('reviewSave').disabled = !output || !source;
+    $('reviewSave').onclick = run(() => exclusive(() => exportBoard(panels, edits(), mismatch)));
+    $('saveOutput').disabled = !output;
+    $('saveOutput').onclick = () => {
+      const ext = /^data:image\/(jpeg|png|webp)[;,]/i.exec(output.src)?.[1]?.toLowerCase();
+      if (!ext) return note('无法识别结果图格式，请重新导入。', true);
+      download(output.src, fileBase() + '_结果图.' + (ext === 'jpeg' ? 'jpg' : ext));
+    };
+  };
+})();
+
+</script>
+</body></html>
