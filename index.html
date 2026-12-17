@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Bag Studio · 箱包 AI 产品设计工作台 V3</title>
+<title>Bag Studio · 箱包 AI 产品设计工作台 V3.1</title>
 <style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#142f2c;--dim:#637470;--line:#dfe5e2;--green:#115446;--mint:#e7f3eb;--paper:#f4f6f4;--orange:#c86932;--rose:#9e3526;font:14px/1.56 "Inter","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 body,h1,h2,h3,p{margin:0}button,a,input,select,textarea{font:inherit;color:inherit}button,a,summary{cursor:pointer}button,a,.dark{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;background:none;color:inherit;border:1px solid transparent;padding:9px 13px;font-weight:550;font-size:13px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:background .16s,border-color .16s}button:hover:not(:disabled),a:hover{background:#ebf2ee}button:disabled{opacity:.38;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #60aa8b;outline-offset:2px}input,textarea,select{font-weight:400;display:block;width:100%;min-width:0;border:1px solid #d8e0dd;background:#fff;border-radius:8px;padding:9px 11px;outline:none;margin-top:6px;font-size:14px;line-height:1.5}textarea{resize:vertical}input,select{height:40px}input:focus,select:focus,textarea:focus{border-color:#468b78;box-shadow:0 0 0 3px #d9f0e6}::placeholder{color:#86928e}label{font-size:13px;font-weight:600}em{font-style:normal;color:#ae4c26}
@@ -30,12 +30,75 @@ dialog{border:0;border-radius:19px;background:white;width:min(625px,94vw);max-he
 
 .maskBox{display:flex;justify-content:center;margin:0 0 12px}.maskPreview{display:inline-flex;position:relative;max-width:100%}#body .maskPreview img{display:block;margin:0;max-width:100%;max-height:56vh}.maskPreview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}input[type=range]{margin:5px 0;width:100%;height:22px;accent-color:var(--green);padding:0}
 @media(max-width:430px){.top{justify-content:space-between}.identity{margin-right:0}.fileacts{gap:2px}.fileacts button{padding:7px 5px}.identity sup{display:none}.identity strong{font-size:15px}}
+
+/* Batch colourways */
+#colors{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(415px,1fr);gap:22px;align-items:start;margin-top:24px}
+.colorLeft,.colorRight{min-width:0;display:grid;gap:16px}.colorLeft{position:sticky;top:12px}.cHead{min-height:60px;padding:12px 20px}.cHead .micro,#cCount{font-size:12px;color:var(--dim);font-weight:400}
+#cStage{height:clamp(334px,calc(100vh - 514px),610px);display:flex;position:relative;justify-content:center;align-items:center;margin:0 15px;background:radial-gradient(#2356401c .78px,transparent .9px) center/16px 16px,#f4f8f5;border:1px dashed #bfcec6;border-radius:12px;overflow:hidden}
+#cStage.has{background:#eff3f1;border:1px solid #e4eae6}
+#cEmpty,#cRefEmpty,.cPlaceholder{flex-direction:column;color:var(--dim);font-weight:400;width:100%;height:100%;white-space:normal}
+#cEmpty strong,#cRefEmpty strong{font-size:17px;color:var(--ink)}#cEmpty .dark{margin:5px;padding:11px 20px}
+#cSketch{height:clamp(125px,calc(100% - 154px),260px);max-width:92%;position:relative}#cSketch svg{height:100%;width:100%}
+#cCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;cursor:crosshair;touch-action:none;user-select:none}
+#cZoom,#cBadge{position:absolute;background:#fffffff0;box-shadow:0 2px 6px #122d2012;top:12px;border-radius:8px}
+#cZoom{right:12px;padding:9px}#cBadge{left:12px;pointer-events:none;max-width:76%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding:6px 9px}
+#cBadge i,#cOrigin,.cDot{display:inline-block;vertical-align:middle;margin-right:7px;border-radius:50%;border:1px solid #172a201a;width:15px;height:15px}
+#cOrigin{margin:0;width:19px;height:19px;border-radius:5px}
+#cProduct #cViews{padding:11px 17px}.cViews button{font-size:12px;padding:8px 12px}
+#cTabs{gap:0;border-radius:9px;background:#f0f4f2;padding:3px}#cTabs button.on{background:white;border-color:#e1e9e3;box-shadow:0 1px 2px #102e1810}
+#cSettings{padding:0 20px 4px}
+#cTune{display:grid;grid-template-columns:auto minmax(125px,1fr) minmax(155px,1.42fr);align-items:center;gap:12px;border-top:1px solid #e8ece9;padding:12px 0 4px}
+#cTune select{font-size:13px;height:36px;margin:0;padding:6px 8px}#cPick{padding:7px 9px;border:1px solid #d5ded9}
+#cPaint,#cBrushTools .row{flex-wrap:wrap}#cPaint label,#cTune label{white-space:nowrap;font-size:12px;color:#51645d;gap:6px}#cPaint label{width:115px}
+#cPaint input,#cTune input{margin:0;min-width:15px}#cTune output{width:27px;text-align:right}
+#cBrushTools summary{padding:9px 0}#cHint{padding:4px 0 7px}
+#cStrip{display:flex;gap:9px;overflow-x:auto;padding:0 17px 15px;scrollbar-width:thin}
+.cThumb{display:flex;background:#fff;flex:0 0 116px;min-width:0;flex-direction:column;font-size:12px;gap:6px;border:1px solid var(--line);padding:6px}
+.cThumb canvas{height:84px;width:100%;object-fit:contain;background:#fff;border-radius:6px}.cThumb.on,.cThumb.on:hover{background:var(--mint);border-color:#6caa91}.cThumb span{text-overflow:ellipsis;white-space:nowrap;max-width:105px;overflow:hidden}
+#cSources,#cPlans{padding:20px 22px}#cRefBody{margin-top:13px}
+#cRefEmpty{background:#f7f9f8;border:1px dashed #c8d6cf;padding:20px 8px;gap:6px;border-radius:11px}#cRefEmpty strong{font-size:14px}#cRefEmpty span{font-size:12px;line-height:1.6}#cRefEmpty:hover{background:#eef6f1}
+#cRefList{display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+#cRefList>.slot{flex:0 0 94px}
+#cRefList .tile{height:94px;cursor:crosshair}
+#cRefList .tile .tag{font-size:10px;display:flex;align-items:center;gap:4px}#cRefList .tile .tag i{border:1px solid white;margin:0;width:11px;height:11px}
+#cRows{margin:13px 0;display:grid;gap:7px;max-height:318px;overflow:auto;scrollbar-width:thin}
+.cRow{border-radius:11px;display:grid;align-items:center;grid-template-columns:17px 46px minmax(0,1fr) 86px 30px;gap:11px;padding:8px 10px;border:1px solid var(--line);cursor:pointer}
+.cRow.active{border-color:#85ae9c;background:#eff7f3}.cRow:not(.active):hover{background:#f9fbfa}
+.cRow input[type=checkbox],.cToggle input{width:16px;height:16px;margin:0;accent-color:var(--green)}
+.cRow input{margin:0}.cRow input[type=color],#cManual{width:46px;height:42px;cursor:pointer;background:transparent;border:none;padding:0;border-radius:8px}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:1px solid #152d211c;border-radius:8px}
+.cMeta input{padding:0 3px;background:transparent;height:23px;width:100%;border-color:transparent;font-size:14px;font-weight:600}.cMeta small{padding-left:4px;font-size:11px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cHex{font:13px Consolas,monospace;padding:5px 8px;height:32px;border:1px solid var(--line)}
+.cRow>button{padding:5px}.cRow .icon{color:#738079}.cMeta{min-width:0}
+#cPlans .cExport{border-top:1px solid #e6ebe8;padding-top:16px}#cPlans .cExport .wide{margin-top:10px}
+#cPlans .cExport p,#cMore .hint{margin-top:9px}.cExport .outline{height:40px;font-size:13px}
+.cPlaceholder{display:flex;justify-content:center;align-items:center;gap:10px;min-height:106px;background:#f8faf8;border-radius:11px;padding:12px;font-size:12px;text-align:center}
+.cSwatches,.cPalette{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cSwatches button,.cSwatches i,.cPalette button{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #0e251c19}
+.cSwatches button:hover,.cPalette button:hover,.cPalette button.active{outline:2px solid var(--green);outline-offset:2px}
+.cPalette button{width:38px;height:38px;border-radius:8px}
+.cRefSelect{max-width:100%;position:relative;display:table;margin:auto}#body .cRefSelect img{max-height:38vh;max-width:100%;cursor:crosshair;margin:0}#body .cRefSelect i{position:absolute;border-radius:50%;border:2px solid white;outline:1px solid #163e34;width:14px;height:14px;transform:translate(-50%,-50%);pointer-events:none}
+#body .cChoose{display:flex;gap:10px;align-items:center;margin:15px 0}#body .cChoose input{margin:0}.cChoose .cHex{max-width:104px}
+#body .cChoose #cManual{flex:none}#cSelectedChip{height:41px;width:60px;border:1px solid var(--line);border-radius:7px}
+.cChoiceButtons{display:flex;gap:9px;justify-content:flex-end;margin-top:11px;flex-wrap:wrap}
+#body .cPalette{margin:15px 0;gap:11px}#body .cWeb{flex-wrap:wrap;gap:8px}#body .cWeb select{width:auto;margin:0;max-width:100%}
+@media(min-width:961px) and (max-width:1160px){nav button{padding:10px 13px}#cTune{gap:6px;grid-template-columns:auto 132px 1fr}#cTune label{gap:2px}#cSettings{padding-inline:13px}}
+@media(max-width:960px){#colors{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}.colorLeft{position:static;display:contents}.colorRight{display:contents}#cResults{order:4}#cStage{height:355px}}
+@media(max-width:590px){.cRow{gap:6px;grid-template-columns:17px 35px minmax(0,1fr) 75px 22px;padding:6px}.cHex{font-size:12px;padding:5px}.cRow input[type=color]{width:35px;height:36px}.cHead{padding:11px 13px;flex-wrap:wrap;gap:6px}#cStage{height:318px;margin-inline:9px}#cTune{grid-template-columns:auto 1fr;gap:6px}#cTune label{grid-column:span 2}#cSettings{padding:0 13px}#cTabs button{padding:7px 6px}#cProduct #cViews{padding:10px;flex-wrap:wrap}#cSources,#cPlans{padding:16px 13px}#cStage #cEmpty{font-size:12px}#cEmpty strong{font-size:15px}#cHead .micro{font-size:11px}#nav button{padding:9px 3px;font-size:13px}#cCurrent{padding:4px}#cStrip .cPlaceholder{font-size:11px}.cSwatches button{width:27px;height:27px}}
+@media(max-height:830px) and (min-width:961px){#colors{margin-top:16px}.cHead{min-height:48px;padding-block:7px}#cStage{height:clamp(285px,calc(100vh - 478px),480px)}#cProduct #cViews{padding-block:7px}#cSources,#cPlans{padding:14px 18px}#cRows{max-height:246px}.cThumb canvas{height:68px}}
+
+#cRing{pointer-events:none;position:absolute;border:1px solid #fff;outline:1px solid #15342f;transform:translate(-50%,-50%);border-radius:50%}
+#cProduct:has(#cEmpty:not([hidden])){padding-bottom:15px}
+#cContinuous{flex:none;width:16px;height:16px;margin:0;accent-color:var(--green)}
+#batchShortcut{margin:6px 0;white-space:normal;text-align:left;line-height:1.6}
+#cPaint button.on,#cPick.on{background:var(--mint);color:var(--green);border-color:#5a9c84}
+#cStage.over,#cRefBody.over{outline:2px solid #43876e;outline-offset:2px;border-radius:11px}
 </style>
 </head>
 <body>
 <header><div class="top wrap">
-<div class="identity"><svg viewBox="0 0 40 40" width="40" height="40" fill="none"><rect width="40" height="40" rx="11" fill="#154b42"/><g stroke="#f3fbef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h20l3 16H7l3-16ZM15 18v-5a5 5 0 1 1 10 0v5M13 23h14"/><path stroke="#b8e7be" d="M23 23v3"/></g></svg><div><strong>Bag Studio <sup>V3</sup></strong><small>箱包 AI 产品设计工作台</small></div></div>
-<nav id="nav"><button data-nav="design" class="active">新品设计</button><button data-nav="true">实物精修</button><button data-nav="review">对比评审</button></nav>
+<div class="identity"><svg viewBox="0 0 40 40" width="40" height="40" fill="none"><rect width="40" height="40" rx="11" fill="#154b42"/><g stroke="#f3fbef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h20l3 16H7l3-16ZM15 18v-5a5 5 0 1 1 10 0v5M13 23h14"/><path stroke="#b8e7be" d="M23 23v3"/></g></svg><div><strong>Bag Studio <sup>V3.1</sup></strong><small>箱包 AI 产品设计工作台</small></div></div>
+<nav id="nav"><button data-nav="design" class="active">新品设计</button><button data-nav="batch">批量换色</button><button data-nav="true">实物精修</button><button data-nav="review">对比评审</button></nav>
 <div class="row fileacts"><button id="guide" class="text" title="使用指南">指南</button><button id="fresh" class="text">新建</button><button id="open" class="outline" data-i="folder">打开方案</button><button id="save" class="dark" data-i="save">保存版本</button></div>
 </div></header>
 <main class="wrap">
@@ -98,7 +161,7 @@ dialog{border:0;border-radius:19px;background:white;width:min(625px,94vw);max-he
 <section class="card right" id="editor">
 <div class="row spaced heading"><h1 id="editTitle">设计需求</h1><button class="link" id="presets" data-i="spark">套用示例</button></div>
 <div id="form">
-<div id="designTasks"><div class="chips" id="tasks"></div></div>
+<div id="designTasks"><div class="chips" id="tasks"></div><button type="button" id="batchShortcut" class="link" hidden>已定款，需要按竞品颜色批量出图？去批量换色 →</button></div>
 <div id="realTasks" hidden>
 <div class="pair"><label>精修模式<select id="mode"><option value="A0">A0 · 非生成式优化</option><option value="A1">A1 · 局部光影补丁</option><option value="B">B · 场景道具替换</option><option value="C">C · 场景与模特</option></select></label>
 <label>图片用途<select id="usage"><option>Amazon 白底主图</option><option>商品副图</option><option>场景图</option></select></label></div><div id="modeTip" class="note"></div>
@@ -134,6 +197,73 @@ dialog{border:0;border-radius:19px;background:white;width:min(625px,94vw);max-he
 <button class="dark wide" id="prepare">准备网页出图 <span>→</span></button>
 </div>
 </section>
+</div>
+<div id="colors" hidden>
+<div class="colorLeft">
+<section class="card" id="cProduct">
+<div class="row spaced cHead"><div class="row"><h2>定款图</h2><span class="micro" id="cSize">只换颜色，保留款式</span></div>
+<div class="row"><button class="link" id="cBorrow" hidden>从当前方案选图</button><button class="outline" id="cReplace" hidden>更换定款图</button></div></div>
+<div id="cStage">
+<button id="cEmpty">
+ <div id="cSketch"></div>
+ <strong>拖入已确定款式的产品图</strong><span>推荐白底或透明底，包身颜色清晰</span>
+ <b class="dark" data-i="plus">选择定款图</b>
+ <small>也可从 Billfish 拖入，或按 Ctrl + V 粘贴</small>
+</button>
+<canvas id="cCanvas" hidden aria-label="换色预览，可在包身上取色或涂抹"></canvas>
+<span id="cRing" hidden></span><div id="cBadge" hidden></div><button id="cZoom" title="放大预览" class="icon" data-i="expand" hidden></button>
+</div>
+<div class="row spaced cViews" id="cViews" hidden>
+<div id="cTabs" class="row"><button data-view="src">原图</button><button data-view="out">换色效果</button><button data-view="mask">换色范围</button></div>
+<button class="link" id="cCurrent" data-i="save">下载当前色</button>
+</div>
+<div id="cSettings" hidden>
+<div id="cTune"><button id="cPick" title="重新取包身原色"><i id="cOrigin"></i><span>取包身原色</span></button>
+<select id="cScope" aria-label="换色区域模式"><option value="similar">相近颜色区域</option><option value="body">白底整包</option><option value="manual">仅手涂区域</option></select>
+<label class="row" id="cRangeLabel">容差<input type="range" id="cRange" min="1" max="100" value="45"><output id="cTolerance">45</output></label>
+</div>
+<div id="cHint" class="hint"></div>
+<details id="cBrushTools"><summary>局部修正<span>补涂、保护或导入蒙版</span></summary>
+<div class="row" id="cPaint">
+<button data-brush="add" class="outline">＋ 补涂</button><button data-brush="cut" class="outline">− 保护</button>
+<label class="row">笔刷<input type="range" id="cBrush" min="1" max="20" value="5"></label>
+<button id="cUndo" class="text">撤销</button><button id="cClear" class="text">清除笔迹</button></div>
+<div class="row spaced"><button id="cMaskLoad" class="link">导入黑白蒙版</button><button id="cMaskClear" class="link" hidden>移除蒙版</button><small class="micro" id="cMaskInfo">同尺寸 PNG · 白区换色，黑区保留</small></div>
+</details>
+</div>
+</section>
+<section class="card" id="cResults">
+<div class="row spaced cHead"><div class="row"><h2>多色对比</h2><span class="micro" id="cPreviewCount"></span></div><button id="cSheet" class="link" data-i="save" disabled>下载评审板</button></div>
+<div id="cStrip"></div>
+</section>
+</div>
+<div class="colorRight">
+<section class="card" id="cSources">
+<div class="row spaced"><h1>竞品取色</h1><button class="link" id="cRefAdd" data-i="plus">添加竞品图</button></div>
+<div id="cRefBody">
+<button id="cRefEmpty"><svg viewBox="0 0 48 42" width="44" height="38" fill="none" aria-hidden="true"><g stroke="#416d62" stroke-width="1.3"><rect x="16" y="8" width="13" height="31" rx="3" fill="#efcaa8" transform="rotate(54 23 33)"/><rect x="16" y="5" width="13" height="34" rx="3" fill="#f0e6c5" transform="rotate(28 23 33)"/><rect x="16" y="3" width="13" height="36" rx="3" fill="#b2d3be"/><path d="M16 14h13M16 24h13"/><circle cx="22.5" cy="32" r="1.8" fill="#fff"/></g></svg><strong>拖入一张或多张竞品图</strong><span>每图自动提取 1 个主色，点开图片可继续取色</span></button>
+<div id="cRefList" hidden></div>
+</div>
+<div class="hint" id="cRefTip" hidden>点击缩略图可替换主色。单张图有多种颜色时，开启「连续取色」逐个点击。</div>
+</section>
+<section class="card" id="cPlans">
+<div class="row spaced"><h2>配色方案 <span id="cCount"></span></h2><div class="row"><button class="text" id="cAll">全选</button><button class="link" id="cAdd" data-i="plus">手动加色</button></div></div>
+<div id="cRows"></div>
+<details id="cMore"><summary>款号与网页出图要求<span>选填</span></summary>
+<div class="pair"><label>款号<input id="cCode" maxlength="42" placeholder="如 TP-001"></label><label>包型<input id="cStyle" maxlength="45" list="types" placeholder="如 通勤托特包"></label></div>
+<label class="long">网页出图换色部位<input id="cArea" maxlength="180" placeholder="如 包身主面料和两侧口袋"></label>
+<label class="long">网页出图保留项<input id="cLocks" maxlength="300" placeholder="如 黑色织带、银色五金、Logo"></label>
+<div class="hint">文字用于网页出图指令。本地 PNG 的实际范围由左侧选区决定。</div>
+</details>
+<div class="cExport">
+<div class="row spaced"><b id="cN">已选 0 色</b><span class="micro" id="cOutSummary">每个颜色独立出一张图</span></div>
+<button id="cDownload" class="dark wide" data-i="save" disabled>下载换色图</button>
+<button id="cAI" class="outline wide" disabled>准备网页出图</button>
+<p class="hint">本地换色保留原图尺寸，颜色以屏幕模拟为准。打样前请核对实物色卡。</p>
+</div>
+</section>
+</div>
+<input id="cFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 </div>
 <div id="reviewPanel" hidden>
 <section class="card reviewCard">
@@ -755,6 +885,7 @@ function bindDrop(n,handler){
 for(const v of ['dragover','drop'])window.addEventListener(v,e=>e.preventDefault());
 document.addEventListener('paste',run(async e=>{
  if(busy||$('modal').open||!e.clipboardData.files.length)return;e.preventDefault();
+ if(page==='batch')return ColorBatch.paste([...e.clipboardData.files]);
  const t=page==='review'?'output':!d.source?'source':d.refs.findIndex(r=>!r);if(t===-1)throw Error('参考位已满。导入成图请切到对比评审。');
  await addFiles(t,[...e.clipboardData.files]);
 }));
@@ -831,7 +962,7 @@ function renderStrip(){
 }
 $('empty').onclick=$('change').onclick=()=>choose('source');$('enlarge').onclick=()=>zoom(d.source);$('deleteSource').onclick=()=>resetSource(null);
 bindDrop($('stage'),files=>addFiles('source',files));
-function fit(){if(!d.source||page==='review')return;const ratio=Math.min($('stage').clientWidth/d.source.w,$('stage').clientHeight/d.source.h);Object.assign($('frame').style,{width:d.source.w*ratio+'px',height:d.source.h*ratio+'px'})}
+function fit(){if(!d.source||page!=='edit')return;const ratio=Math.min($('stage').clientWidth/d.source.w,$('stage').clientHeight/d.source.h);Object.assign($('frame').style,{width:d.source.w*ratio+'px',height:d.source.h*ratio+'px'})}
 new ResizeObserver(fit).observe($('stage'));
 function renderImage(){
  const a=d.source;$('empty').hidden=!!a;$('frame').hidden=!a;for(const k of ['annotate','enlarge','deleteSource','change'])$(k).disabled=!a;
@@ -888,6 +1019,7 @@ function updateForm(){
 }
 function sync(){
  const f=d.form,real=d.real;
+ $('batchShortcut').hidden=real||d.task!=='换色';
  for(const b of $('tasks').children)b.classList.toggle('on',b.textContent===d.task);
  for(const b of $('rules').children)b.classList.toggle('on',d.rules.includes(b.textContent));
  $('matCustom').hidden=f.mat!=='other';$('matNote').hidden=!f.mat||['same','other'].includes(f.mat);
@@ -911,15 +1043,16 @@ $('form').oninput=e=>{
  changed(k!=='permit');sync();
 };
 function setPage(p){
- page=p;$('workspace').hidden=p==='review';$('reviewPanel').hidden=p!=='review';
- document.querySelectorAll('[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===(p==='review'?'review':d.real?'true':'design')));
- if(p==='review'){toggleDraw(false);renderReview()}else{updateForm();renderImage()}
- $('foot').textContent=(d.real?'实物精修 · 保留商品原图':'新品设计 · 仅供内部提案')+'　/　素材不自动上传';
- $('status').textContent=dirty?'有未保存的修改':d.source?'已载入方案':'未添加图片';
+ page=p;$('workspace').hidden=p!=='edit';$('reviewPanel').hidden=p!=='review';$('colors').hidden=p!=='batch';
+ if(p==='batch'||location.hash==='#batch'){try{history.replaceState(null,'',location.href.split('#')[0]+(p==='batch'?'#batch':''))}catch{}}
+ document.querySelectorAll('[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===(p!=='edit'?p:d.real?'true':'design')));
+ if(p==='batch'){toggleDraw(false);ColorBatch.enter()}else if(p==='review'){toggleDraw(false);renderReview()}else{updateForm();renderImage()}
+ $('foot').textContent=p==='batch'?'批量换色 · 在浏览器本地处理，素材不自动上传':(d.real?'实物精修 · 保留商品原图':'新品设计 · 仅供内部提案')+'　/　素材不自动上传';
+ $('status').textContent=dirty?'有未保存的修改':(p==='batch'?ColorBatch.serialize().source:d.source)?'已载入方案':'未添加图片';
  window.scrollTo(0,0);
 }
 for(const n of document.querySelectorAll('[data-nav]'))n.onclick=()=>{
- const v=n.dataset.nav;if(v==='review'){setPage('review');return}
+ const v=n.dataset.nav;if(v==='batch'){setPage(v);return}if(v==='review'){setPage('review');return}
  const idx=+(v==='true');if(d!==docs[idx]){
    const prev=d;d=docs[idx];
    if(prev.source&&!d.source&&!prev.legacy&&confirm('两种模式的内容独立保存。要将当前主体原图带入新模式吗？仅带入原图，请重新核对需求与参考图。')){d.source=prev.source;changed()}
@@ -937,13 +1070,15 @@ $('presets').onclick=()=>{
  });
  modal('套用需求示例',el('p','示例仅填入文字。包型、颜色、配件和材质须与实际照片逐项核对。','hint'),...nodes);
 };
-$('fresh').onclick=()=>{if(!confirm('新建当前模式的方案？本页未保存的修改将丢失，另一模式不受影响。'))return;d=docs[+d.real]=fresh(d.real);changed();setPage('edit')};
+$('batchShortcut').onclick=()=>setPage('batch');
+$('fresh').onclick=()=>{if(page==='batch')return ColorBatch.reset();if(!confirm('新建当前模式的方案？本页未保存的修改将丢失，另一模式不受影响。'))return;d=docs[+d.real]=fresh(d.real);changed();setPage('edit')};
 $('guide').onclick=()=>modal('从参考图到评审',...[
  '① 新品设计。拖入一张主体图，用「框选标注」圈出要改和要保留的部位。逐张指定参考范围，选「配色比例」后还可点击参考图取色。可先点「套用示例」熟悉填写方式。',
  '② 网页出图。点「准备网页出图」，选择平台。复制参考板到网页粘贴一次，再回来复制指令、粘贴并发送。网页不会替你上传原图或调用付费 API。需要细节时，可按图号额外上传高清原文件。',
  '③ 对比评审。将下载的成图拖入结果区，移动鼠标比对同一位置的细节。可保存评审板、记录返修点，保留原图继续下一轮。',
  '④ 实物精修。原图为唯一底板，A0 默认非生成。A1、B、C 需要与原图等大的编辑及保护蒙版。导出 ZIP 后，把它拖到本项目根目录「拖入任务包预检.cmd」，脚本会校验文件、哈希并调用项目预检。修图与正式质检在项目内单独执行。',
- '⑤ 保存版本。下载的 JSON 包含两个模式的素材、表单、标注和结果，保存在本机。下次选择「打开方案」。旧版 JSON 可用于新品设计，实物精修须使用真实原文件。'
+ '⑤ 批量换色。上传定款图，添加一张或多张竞品图。每图提取一个主色，也可点开同一张图多次取色。检查换色范围后，勾选几色就导出几张独立图片。',
+ '⑥ 保存版本。下载的 JSON 包含三个模式的素材、表单、标注和结果，保存在本机。下次选择「打开方案」。旧版 JSON 可用于新品设计，实物精修须使用真实原文件。'
 ].map(t=>el('p',t)));
 $('pasteHelp').onclick=()=>modal('关于素材',...[
  '主体区只接受一张本地图片，参考区可一次拖入多张，最多四张。拖入失败时请在 Billfish 导出原图。Ctrl + V 会依次填入主体和空参考位，评审页则粘贴为结果图。',
@@ -1016,17 +1151,17 @@ $('prepare').onclick=run(async()=>{
 
 function packState(){
  const size=docs.reduce((sum,m)=>sum+[m.source,m.output,...m.refs,...Object.values(m.masks)].reduce((n,a)=>n+(a?.src?.length||0),0),0);
- if(size>450*mb)throw Error('方案过大，请先将本页另存为单独方案。');
- return {app:'BagStudioPortable3',current:+d.real,docs};
+ if(size+ColorBatch.size()>450*mb)throw Error('方案过大，请先将本页另存为单独方案。');
+ return {app:'BagStudioPortable3',current:+d.real,docs,batch:ColorBatch.serialize(),batchOpen:page==='batch'};
 }
 $('save').onclick=run(()=>{
  if(busy)return;
  let data;try{data=packState()}catch{
-  if(!confirm('两个模式的图片合计过大，是否只保存当前模式？另一模式请单独保存。'))return;
-  const one=[fresh(),fresh(true)];one[+d.real]=d;data={app:'BagStudioPortable3',current:+d.real,docs:one,partial:true};
+  if(!confirm('所有模式的图片合计过大，是否只保存当前模式？其余模式请单独保存。'))return;
+  const one=[fresh(),fresh(true)];if(page!=='batch')one[+d.real]=d;data={app:'BagStudioPortable3',current:+d.real,docs:one,batch:page==='batch'?ColorBatch.serialize():null,batchOpen:page==='batch',partial:true};
  }
  const str=JSON.stringify(data);if(str.length>450*mb+3*mb)throw Error('当前方案太大，请先移除多余的参考图。');
- blobDownload(new Blob([str],{type:'application/json'}),fileBase()+'_'+stamp()+'.json');if(!data.partial)dirty=false;
+ blobDownload(new Blob([str],{type:'application/json'}),(page==='batch'?ColorBatch.name():fileBase())+'_'+stamp()+'.json');if(!data.partial)dirty=false;
  $('status').textContent=data.partial?'仅导出当前模式':'已发起版本下载';note('请保留下载的 JSON，下次可用「打开方案」继续。');
 });
 $('open').onclick=()=>{$('json').value='';$('json').click()};
@@ -1070,18 +1205,20 @@ async function restore(r,real,old=false){
  return x;
 }
 $('json').onchange=run(async e=>{
- const file=e.target.files[0];if(!file||busy||dirty&&!confirm('打开方案会替换两个模式的当前内容。已保存需要保留的版本吗？'))return;
+ const file=e.target.files[0];if(!file||busy||dirty&&!confirm('打开方案会替换所有模式的当前内容。已保存需要保留的版本吗？'))return;
  await exclusive(async()=>{
   need(file.size<=458*mb);let j;try{j=JSON.parse(await file.text())}catch{need(false)}
   const old=j?.app==='BagStudioPortable1';need(old||j?.app==='BagStudioPortable3'&&Array.isArray(j.docs)&&j.docs.length===2&&[0,1].includes(j.current));
   const next=old?[await restore(j,false,true),fresh(true)]:[await restore(j.docs[0],false),await restore(j.docs[1],true)];
-  docs=next;d=docs[old?0:j.current];dirty=false;setPage('edit');note(old?'已载入旧版，请补全改动位置、核对参考用途。旧版图片可能已压缩。':d.real?'已载入精修方案，请重新核对参考图和授权。':'方案已打开。');
+  await ColorBatch.restore(old?null:j.batch);
+  docs=next;d=docs[old?0:j.current];dirty=false;setPage(!old&&j.batchOpen&&j.batch?'batch':'edit');note(page==='batch'?'换色方案已打开。':old?'已载入旧版，请补全改动位置、核对参考用途。旧版图片可能已压缩。':d.real?'已载入精修方案，请重新核对参考图和授权。':'方案已打开。');
  });
 });
 window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(page==='review')renderReview()},180)});
-window.addEventListener('DOMContentLoaded',()=>setPage('edit'));
+window.addEventListener('DOMContentLoaded',()=>setPage(location.hash==='#batch'?'batch':'edit'));
+window.addEventListener('hashchange',()=>{if(!busy)setPage(location.hash==='#batch'?'batch':'edit')});
 
 ;
 // Review is advisory. Neither the result nor the comparison board becomes a source image.
@@ -1299,6 +1436,928 @@ window.addEventListener('DOMContentLoaded',()=>setPage('edit'));
       download(output.src, fileBase() + '_结果图.' + (ext === 'jpeg' ? 'jpg' : ext));
     };
   };
+})();
+
+;
+// sRGB colour proposals. All transforms depend only on the sampled colour and
+// the current pixel, so the caller can work on independent full-resolution strips.
+(() => {
+  'use strict';
+
+  function pixels(image) {
+    if (!image || !image.data || image.data.length !== image.width * image.height * 4 ||
+        !(image.width > 0 && image.height > 0)) throw Error('请提供有效的 RGBA 原图像素。');
+    return image.data;
+  }
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function rgb(hex) {
+    let s = String(hex || '').trim().replace(/^#/, '');
+    if (/^[a-f\d]{3}$/i.test(s)) s = s.replace(/./g, c => c + c);
+    if (!/^[a-f\d]{6}$/i.test(s)) throw Error('请选择有效颜色，例如 #A5B1A0。');
+    const n = parseInt(s, 16);
+    return [n >>> 16, (n >>> 8) & 255, n & 255];
+  }
+  const hex = (r, g, b) => '#' + [r, g, b].map(v =>
+    Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+  function smooth(lo, hi, x) {
+    if (x <= lo) return 0;
+    if (x >= hi) return 1;
+    const t = (x - lo) / (hi - lo);
+    return t * t * (3 - 2 * t);
+  }
+  const luma = (r, g, b) => (77 * r + 150 * g + 29 * b) / 256;
+  // A pale fabric can have a useful chromatic tint despite its high luminance.
+  // Suppress near-white neutral backgrounds more than similarly bright colours.
+  function foreground(r, g, b) {
+    const min = Math.min(r, g, b);
+    if (min >= 247) return 0;
+    if (min <= 240) return 1;
+    return smooth(8, 15, (255 - min) + 0.65 * Math.max(0, Math.max(r, g, b) - min - 3));
+  }
+  function sample(image, x, y) {
+    const p = pixels(image), w = image.width, h = image.height;
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x >= w || y < 0 || y >= h) return null;
+    let sr = 0, sg = 0, sb = 0, weight = 0;
+    for (let j = Math.max(0, y - 2); j <= Math.min(h - 1, y + 2); ++j) {
+      for (let i = Math.max(0, x - 2); i <= Math.min(w - 1, x + 2); ++i) {
+        const k = 4 * (j * w + i), a = p[k + 3];
+        sr += a * p[k]; sg += a * p[k + 1]; sb += a * p[k + 2]; weight += a;
+      }
+    }
+    return weight ? hex(sr / weight, sg / weight, sb / weight) : null;
+  }
+
+  function palette(image, limit = 6) {
+    const p = pixels(image), n = p.length / 4;
+    limit = clamp(Math.floor(Number(limit)) || 0, 0, 128);
+    if (!limit) return [];
+    const bins = new Array(4096);
+    // Deterministic jitter avoids sampling the same thread in each repeated weave.
+    const stride = Math.max(1, Math.ceil(n / 262144));
+    let seed = 12347;
+    for (let j = 0; j < n; j += stride) {
+      if (stride > 1) seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const i = 4 * Math.min(n - 1, j + Math.floor(seed * stride / 4294967296));
+      const r = p[i], g = p[i + 1], b = p[i + 2], weight = p[i + 3] * foreground(r, g, b);
+      if (weight < 96) continue;
+      const id = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+      const bin = bins[id] || (bins[id] = {r: 0, g: 0, b: 0, n: 0});
+      bin.r += weight * r; bin.g += weight * g; bin.b += weight * b; bin.n += weight;
+    }
+    function distance(a, b) {
+      const r = a.r - b.r, g = a.g - b.g, blue = a.b - b.b;
+      const u = r - g, v = blue - g, y = luma(r, g, blue);
+      return y * y / (30 * 30) + (u * u + v * v - u * v) / (20 * 20);
+    }
+    const byCount = (a, b) => b.n - a.n;
+    const groups = [];
+    for (const a of bins.filter(Boolean).sort(byCount)) {
+      a.r /= a.n; a.g /= a.n; a.b /= a.n;
+      let best, dist = 1;
+      for (const b of groups) {
+        const d = distance(a, b);
+        if (d < dist) { best = b; dist = d; }
+      }
+      if (!best) { groups.push(a); continue; }
+      const t = a.n / (a.n + best.n);
+      best.r += (a.r - best.r) * t; best.g += (a.g - best.g) * t;
+      best.b += (a.b - best.b) * t; best.n += a.n;
+    }
+    const out = [];
+    for (const a of groups.sort(byCount)) {
+      if (!out.some(b => distance(a, b) < 1)) out.push(a);
+      if (out.length >= limit) break;
+    }
+    return out.map(a => hex(a.r, a.g, a.b));
+  }
+
+  function prepare(image, sourceHex, tolerance = 45, scope = 'similar') {
+    const p = pixels(image), [sr, sg, sb] = rgb(sourceHex);
+    if (!['similar', 'body', 'manual'].includes(scope)) throw Error('未知的换色区域。');
+    tolerance = Number.isFinite(Number(tolerance)) ? clamp(Number(tolerance), 1, 100) : 45;
+    const alpha = new Uint8ClampedArray(p.length / 4);
+    const prepared = {alpha, sourceHex: hex(sr, sg, sb), tolerance, scope};
+    if (scope === 'manual') return prepared;
+    if (scope === 'body') {
+      for (let i = 0, j = 0; i < p.length; i += 4, ++j)
+        if (p[i + 3]) alpha[j] = 255 * foreground(p[i], p[i + 1], p[i + 2]);
+      return prepared;
+    }
+
+    // Project RGB onto the neutral axis and its chromatic plane. Along the
+    // sampled hue allow illumination changes; penalise hue changes more heavily.
+    const y0 = luma(sr, sg, sb), u0 = sr - sg, v0 = sb - sg;
+    const chroma = Math.sqrt(u0 * u0 + v0 * v0 - u0 * v0);
+    const cu = chroma ? (u0 - 0.5 * v0) / chroma : 0;
+    const cv = chroma ? (v0 - 0.5 * u0) / chroma : 0;
+    const q = tolerance / 45, width = 3.5 + 96 * q;
+    const shade = 1 / (width * clamp(0.05 + y0 / 95, 0.45, 1.1));
+    const light = 1 / (width * clamp(0.42 + y0 / 185, 0.55, 1));
+    const hue = 1 / (1.5 + q * (12 + 0.16 * Math.min(chroma, 150)));
+    const sat = 1 / (1.5 + q * (12 + 0.46 * chroma));
+    const neutralLock = smooth(4, 14, chroma), blackLock = smooth(18, 40, y0);
+    const hueAngle = 3.2 * smooth(10, 30, chroma) / (q * q + 0.04);
+    const black = clamp((y0 - 18) * 0.4, 0, 25);
+    const down = chroma / Math.max(0.001, y0), up = chroma / Math.max(0.001, 255 - y0);
+    for (let i = 0, j = 0; i < p.length; i += 4, ++j) {
+      if (!p[i + 3]) continue;
+      const r = p[i], g = p[i + 1], b = p[i + 2];
+      let keep = foreground(r, g, b);
+      if (!keep) continue;
+      const y = luma(r, g, b), dy = (y - y0) * (y < y0 ? shade : light);
+      if (dy <= -1 || dy >= 1) continue;
+      if (blackLock && y < black + 12) keep *= 1 - blackLock * (1 - smooth(black, black + 12, y));
+      if (!keep) continue;
+      const u = r - g, v = b - g;
+      const along = u * cu + v * cv;
+      const chroma2 = u * u + v * v - u * v;
+      const perp2 = Math.max(0, chroma2 - along * along);
+      const expected = y < y0 ? y * down : (255 - y) * up;
+      const ds = (along - expected) * sat;
+      // Distinguish neighbouring pastels by hue, downweighting unstable
+      // directions near grey where a few quantisation levels dominate.
+      const distance = dy * dy + ds * ds + perp2 * (hue * hue + hueAngle / (chroma2 + 144));
+      if (distance >= 1) continue;
+      if (neutralLock) {
+        const scale = Math.max(5, expected);
+        keep *= 1 - neutralLock * (1 - smooth(scale * 0.16, scale * 0.58, along));
+      }
+      alpha[j] = 255 * keep * (1 - smooth(0.28, 1, distance));
+    }
+    return prepared;
+  }
+
+  // Anchor each side of the tone curve at the selected colour. A soft shoulder
+  // avoids clipping folds during dark-to-light and light-to-dark transitions.
+  function curve(d, from, to) {
+    const span = Math.max(from, Math.min(64, to));
+    const gain = clamp(Math.pow(to / span, 0.36), 0.57, 1.55);
+    return d * gain / (1 + d * (gain / to - 1 / span));
+  }
+  function toneTable(src, dst) {
+    const pivot = Math.round(4 * luma(...src)) / 4, y = luma(...dst);
+    const mid = clamp(y, 8, 247);
+    // Pure black and white still need a small margin for fabric detail.
+    const channels = dst.map(c => y === mid ? c : y < mid
+      ? c + (255 - c) * (mid - y) / (255 - y)
+      : c * mid / y);
+    const table = new Float32Array(1021 * 3);
+    for (let k = 0; k <= 1020; ++k) {
+      const d = k / 4 - pivot;
+      const amount = d < 0 ? curve(-d, pivot, mid) / mid : curve(d, 255 - pivot, 255 - mid) / (255 - mid);
+      for (let c = 0; c < 3; ++c) {
+        const v = channels[c];
+        table[3 * k + c] = v + amount * (d < 0 ? -v : 255 - v);
+      }
+    }
+    return table;
+  }
+  function recolor(image, prepared, targetHex) {
+    const p = pixels(image), alpha = prepared && prepared.alpha;
+    if (!alpha || alpha.length !== p.length / 4) throw Error('选区与原图像素数量不符，请重新选区。');
+    const src = rgb(prepared.sourceHex), dst = rgb(targetHex);
+    const out = new Uint8ClampedArray(p);
+    if (src.some((v, c) => v !== dst[c])) {
+      const table = toneTable(src, dst);
+      for (let i = 0, j = 0; i < p.length; i += 4, ++j) {
+        if (!alpha[j] || !p[i + 3]) continue;
+        const k = 3 * ((77 * p[i] + 150 * p[i + 1] + 29 * p[i + 2] + 32) >> 6);
+        const a = alpha[j] / 255;
+        out[i]     += a * (table[k]     - p[i]);
+        out[i + 1] += a * (table[k + 1] - p[i + 1]);
+        out[i + 2] += a * (table[k + 2] - p[i + 2]);
+      }
+    }
+    return new ImageData(out, image.width, image.height, {colorSpace: image.colorSpace || 'srgb'});
+  }
+  window.BagColor = Object.freeze({palette, sample, prepare, recolor});
+})();
+
+;
+// Local-only colour exports. The caller owns both the source and the reusable preview canvas.
+(() => {
+  'use strict';
+  const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
+  const check = (ok, message) => { if (!ok) throw new Error(message); };
+  const crcTable = Uint32Array.from({length: 256}, (_, n) => {
+    for (let i = 0; i < 8; i++) n = (n >>> 1) ^ ((n & 1) ? 0xedb88320 : 0);
+    return n;
+  });
+  async function crc32(blob) {
+    let crc = 0xffffffff;
+    const chunk = 1024 * 1024;
+    for (let start = 0; start < blob.size; start += chunk) {
+      const bytes = new Uint8Array(await blob.slice(start, start + chunk).arrayBuffer());
+      for (let i = 0; i < bytes.length; ++i) crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  // ZIP32, store, UTF-8. Keep each PNG as a Blob instead of joining image buffers in JS.
+  async function zip(entries) {
+    check(Array.isArray(entries) && entries.length, '请至少选择一个颜色。');
+    check(entries.length < 65535, '文件数量超过 ZIP 上限，请分批下载。');
+    const encoder = new TextEncoder(), names = new Set(), parts = [], index = [], now = new Date();
+    const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >>> 1);
+    let offset = 0, indexSize = 0;
+    for (const {name, blob} of entries) {
+      check(name && !/[\\/:*?"<>|\x00-\x1f]|[. ]$/.test(name), '文件名含不支持的字符，请修改色名。');
+      const key = name.normalize('NFC').toLowerCase(), bytes = encoder.encode(name);
+      check(!names.has(key), '文件名重复，请核对色号和色名。');
+      names.add(key);
+      check(blob instanceof Blob && bytes.length <= 65535, '图片或文件名无效。');
+      check(offset + indexSize + blob.size + 2 * bytes.length + 98 < 0xffffffff, '压缩包接近 4 GiB，请分批下载。');
+      const local = new DataView(new ArrayBuffer(30 + bytes.length));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x800, true);
+      local.setUint16(10, time, true);
+      local.setUint16(12, date, true);
+      local.setUint32(14, await crc32(blob), true);
+      local.setUint32(18, blob.size, true);
+      local.setUint32(22, blob.size, true);
+      local.setUint16(26, bytes.length, true);
+      new Uint8Array(local.buffer, 30).set(bytes);
+      const central = new DataView(new ArrayBuffer(46 + bytes.length));
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      new Uint8Array(central.buffer, 6, 26).set(new Uint8Array(local.buffer, 4, 26));
+      central.setUint32(42, offset, true);
+      new Uint8Array(central.buffer, 46).set(bytes);
+      parts.push(local.buffer, blob);
+      index.push(central.buffer);
+      offset += local.byteLength + blob.size;
+      indexSize += central.byteLength;
+    }
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, index.length, true);
+    end.setUint16(10, index.length, true);
+    end.setUint32(12, indexSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob([...parts, ...index, end.buffer], {type: 'application/zip'});
+  }
+
+  function palette(data) {
+    check(Array.isArray(data.colors) && data.colors.length, '请至少选择一个颜色。');
+    return data.colors.map((color, i) => {
+      const num = String(color.num ?? i + 1).padStart(2, '0');
+      const hex = clean(color.hex).toUpperCase();
+      check(/^#[0-9A-F]{6}$/.test(hex), '请核对第 ' + num + ' 色的 HEX 色值。');
+      return {color, num, hex, name: clean(color.name) || '自定义色'};
+    });
+  }
+
+  const area = data => clean(data.area) || '包身主面料';
+  function prompt(data) {
+    const colors = palette(data), style = clean(data.style) || '箱包';
+    return [
+      '以定款图中的' + style + '为唯一款型依据，只替换「' + area(data) + '」的颜色。参考板的色块仅用于取色。',
+      '每一色都从同一张定款图开始。以指定 sRGB HEX 为受光均匀处的中间调，保留原有明暗、反射、褶皱和织纹，不可平涂或串色。',
+      '保持风格、包型比例、视角、构图、尺寸、背景、材质、纹理方向与密度、车线、标识和配件数量位置不变。换色区外保留原图。',
+      clean(data.locks) && '重点保留「' + clean(data.locks) + '」。',
+      colors.length === 1 ? '只输出下列颜色的一张独立产品图。' : '按下列顺序输出 ' + colors.length + ' 张独立产品图，一个编号对应一种颜色、一张图。',
+      ...colors.map(c => c.num + '  ' + c.name + '  ' + c.hex),
+      '禁止拼图或同款多色同框。成图不添加色条、编号、文字或边框。',
+      colors.length > 1 && '如单次只能出一张，先出 ' + colors[0].num + ' 号。收到“继续”后依序出下一色。'
+    ].filter(Boolean).join('\n');
+  }
+
+  const ink = '#173b34', muted = '#546d65', green = '#146450', pale = '#f2f5f3', line = '#dce4df';
+  const edge = 84, gap = 30, top = 232;
+  function board(data, title, count, width, height) {
+    check(width * height < 64000000 && height < 32000, '评审板过长，请分批选择颜色。');
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext('2d', {alpha: false, colorSpace: 'srgb'});
+    check(ctx, '画布创建失败，请减少本批颜色数量。');
+    ctx.imageSmoothingQuality = 'high';
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = color; ctx.fillRect(x, y, w, h);
+    }
+    function text(str, x, y, size, color, weight, max, align = 'left') {
+      ctx.font = weight + ' ' + size + 'px "Microsoft YaHei", "PingFang SC", sans-serif';
+      ctx.textAlign = align; ctx.fillStyle = color;
+      ctx.fillText(str, x, y, max);
+    }
+    function photo(img, x, y, w, h) {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      check(iw && ih, '图片尚未加载完成，请稍后再试。');
+      const scale = Math.min(w / iw, h / ih);
+      ctx.drawImage(img, x + (w - iw * scale) / 2, y + (h - ih * scale) / 2, iw * scale, ih * scale);
+    }
+    function swatch(c, x, y, w, h) {
+      rect(x, y, w, h, line);
+      rect(x + 1, y + 1, w - 2, h - 2, c.hex);
+    }
+    function caption(c, x, y, w) {
+      const size = Math.min(38, Math.floor(w / 15));
+      text(c.num, x, y, size, green, 600, size * 1.8);
+      text(c.name, x + size * 2, y, size, ink, 600, w - size * 6.8);
+      text(c.hex, x + w, y, Math.round(size * 0.85), muted, 500, size * 4.4, 'right');
+    }
+    async function png() {
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      canvas.width = canvas.height = 1;
+      check(blob, '导出图片失败，请减少本批颜色数量。');
+      return blob;
+    }
+    rect(0, 0, width, height, pale);
+    rect(0, 0, width, 12, green);
+    const base = clean(data.base);
+    text('BAG STUDIO' + (base ? '    /    ' + base : ''), edge, 85, 30, green, 600, width - 2 * edge);
+    text((clean(data.style) || '箱包') + ' · ' + title, edge - 3, 175, 64, ink, 700, width - 2 * edge - 470);
+    text(count + ' 色   /   sRGB', width - edge, 167, 35, muted, 500, 430, 'right');
+    return {rect, text, photo, swatch, caption, png};
+  }
+
+  // Use a spare slot for the original, without adding a row or reducing the preview size.
+  function layout(count, source, width) {
+    let best;
+    const min = count === 1 && !source ? 1 : 2;
+    for (let cols = min; cols <= Math.max(2, Math.ceil(Math.sqrt(count * 1.8))); cols++) {
+      const rows = Math.ceil(count / cols), spare = rows * cols - count;
+      const original = !!source && spare > 0;
+      const w = Math.floor((width - 2 * edge + gap) / cols) - gap;
+      const h = Math.min(1110, Math.round(w * 0.9)) + 100;
+      const height = top + rows * (h + gap) + 85;
+      const score = Math.abs(Math.log(width / height / 1.4)) + (spare - Number(original)) / cols;
+      if (!best || score < best.score) best = {cols, w, h, height, original, score};
+    }
+    return best;
+  }
+
+  async function sheet(data, render) {
+    const colors = palette(data), width = colors.length <= 16 ? 2400 : 3000;
+    const {cols, w, h, height, original} = layout(colors.length, data.source, width);
+    const b = board(data, '配色评审', colors.length, width, height);
+    const items = original ? [null, ...colors] : colors;
+    for (const [i, c] of items.entries()) {
+      const row = Math.floor(i / cols), n = Math.min(cols, items.length - row * cols);
+      const x = Math.floor((width - n * (w + gap) + gap) / 2) + (i % cols) * (w + gap);
+      const y = top + row * (h + gap);
+      b.rect(x, y, w, h, '#fff');
+      // Draw synchronously before the caller can reuse its canvas for the next colour.
+      const img = c ? await render(c.color) : data.source;
+      b.photo(img, x + 22, y + 22, w - 44, h - 144);
+      if (c) {
+        b.swatch(c, x, y + h - 100, w, 24);
+        b.caption(c, x + 24, y + h - 26, w - 48);
+      } else {
+        b.rect(x, y + h - 100, w, 24, line);
+        b.text('定款原图 · 款型对照', x + 24, y + h - 26, 32, muted, 500, w - 48);
+      }
+    }
+    b.text('色条为目标色值，包身保留原有光影。配色为屏幕模拟，量产前请核对实物色样。', edge, height - 52, 30, muted, 400, width - 2 * edge);
+    return b.png();
+  }
+
+  async function card(data) {
+    const colors = palette(data), count = colors.length;
+    check(data.source, '请先选择定款图。');
+    const cols = count <= 8 ? 1 : count <= 18 ? 2 : count <= 36 ? 3 : 4;
+    const rows = Math.ceil(count / cols), width = cols <= 2 ? 2400 : 3000;
+    const right = [0, 880, 1170, 1560, 1900][cols], left = width - edge * 2 - right - gap;
+    const h = Math.max(1140, rows * 136 + 48);
+    const notes = [['换色部位', area(data)], ['保持不变', clean(data.locks)]].filter(row => row[1]);
+    const lines = notes.flatMap(([label, value]) => {
+      const chars = Array.from(value), max = Math.floor((width - 2 * edge - 230) / 33);
+      return Array.from({length: Math.ceil(chars.length / max)}, (_, i) =>
+        [i === 0 ? label : '', chars.slice(i * max, (i + 1) * max).join('')]);
+    });
+    const height = top + h + 155 + lines.length * 48;
+    const b = board(data, '换色参考', count, width, height);
+    b.rect(edge, top, left, h, '#fff');
+    b.photo(data.source, edge + 32, top + 32, left - 64, h - 64);
+    const start = edge + left + gap;
+    b.rect(start, top, right, h, '#fff');
+    const dx = Math.floor((right - 40) / cols), dy = Math.floor((h - 48) / rows);
+    colors.forEach((c, i) => {
+      const x = start + 34 + (i % cols) * dx;
+      const y = top + 24 + Math.floor(i / cols) * dy;
+      if (count <= 3) {
+        b.swatch(c, x, y + 12, dx - 28, dy - 106);
+        b.caption(c, x, y + dy - 37, dx - 28);
+      } else {
+        const size = Math.min(34, Math.floor(dx / 14));
+        const strip = Math.floor(dx * 0.28);
+        b.swatch(c, x, y + 10, strip, dy - 20);
+        const tx = x + strip + 22, max = dx - strip - 52;
+        b.text(c.num + '   ' + c.name, tx, y + dy / 2 - 7, size, ink, 600, max);
+        b.text(c.hex, tx, y + dy / 2 + 40, 30, muted, 500, max);
+      }
+    });
+    lines.forEach(([label, value], i) => {
+      const y = top + h + 67 + i * 48;
+      b.text(label, edge, y, 33, green, 600, 200);
+      b.text(value, edge + 220, y, 33, ink, 400, width - 2 * edge - 220);
+    });
+    b.text('按编号逐色输出独立产品图。成图不添加色条、文字或编号。', edge, height - 46, 29, muted, 400, width - 2 * edge);
+    return b.png();
+  }
+
+  window.ColorExport = Object.freeze({zip, sheet, prompt, card});
+})();
+
+;
+// Batch colourways. Images, strokes and colour choices never leave the browser.
+window.ColorBatch=(()=>{
+ const E=window.BagColor,X=window.ColorExport,hexPattern=/^#[0-9A-Fa-f]{6}$/;
+ const rand=()=>crypto.getRandomValues(new Uint32Array(2)).join('-');
+ const fresh=()=>({source:null,refs:[],colors:[],active:'',origin:'#7F7F7F',scope:'similar',range:45,mask:null,strokes:[],code:'',style:'',area:'',locks:''});
+ let s=fresh(),base=null,mask=null,preview=null,prepared=null,mini=null,miniAlpha=null,tool='',view='out',stroke=null,mode='source',raf=0;
+ const display=$('cCanvas'),ctx=display.getContext('2d',{willReadFrequently:true}),req=()=>new Promise(r=>requestAnimationFrame(r));
+ const fmt=n=>String(n).padStart(2,'0');
+ const selected=()=>s.colors.filter(c=>c.on);
+ const active=()=>s.colors.find(c=>c.id===s.active)||null;
+ const names={'极夜黑':'#17181B','石墨灰':'#505355','银灰':'#A4A8AA','雾白':'#EEEEEB','奶油白':'#F4E6CE','燕麦色':'#D6BEA0','焦糖棕':'#A66638','咖啡棕':'#694131','巧克力棕':'#40291E','灰褐色':'#8A796D','珊瑚橙':'#F58A61','番茄红':'#D63628','樱桃红':'#B11F39','酒红':'#722536','玫瑰粉':'#C4758A','樱花粉':'#EEBCC8','蜜桃粉':'#F7C3AB','暖杏色':'#E2AD79','柠檬黄':'#F6DD68','芥末黄':'#C59D40','橄榄绿':'#7B814B','森林绿':'#214F3B','草木绿':'#4F9358','鼠尾草绿':'#9EAE98','薄荷绿':'#ADD9BE','松石绿':'#398D89','雾霾蓝':'#829FAF','浅蓝':'#B1D5ED','钴蓝':'#3559AA','深海蓝':'#253951','午夜蓝':'#171E37','丁香紫':'#C7B3DF','紫罗兰':'#7A589F','梅子紫':'#683B5D','栗棕':'#885548','红棕':'#923B24','赤陶色':'#B7583F','马鞍棕':'#854A21','深咖色':'#392E25','胡桃棕':'#855F49','浅驼色':'#BD9677','香槟米':'#E9CF9C','杏仁色':'#E3CAB5','沙色':'#C4AF8A','暖灰':'#92877D','雾灰':'#CECECE','炭灰':'#343536','灰蓝':'#59748B','牛仔蓝':'#3F6489','雾粉':'#BC8C90','藕粉':'#D7ABAE','薰衣草紫':'#A78DC1','烟紫':'#87708C','宝蓝':'#1A3DCA','孔雀蓝':'#086B88','松针绿':'#285642','浅卡其绿':'#B1B294','珊瑚粉':'#EC8C88','绯红':'#E32C46','正红':'#FA0000','亮橙':'#FB7409','钴紫':'#7023D7','正蓝':'#0000FF','翠绿':'#06A655','荧光绿':'#15F710','青色':'#0EEBE0','明黄':'#F7EF0E','品红':'#ED21D2'};
+ const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+ // Match approximate display names in OKLab, favouring hue over small changes in lightness.
+ function lab(h){
+  const [r,g,b]=rgb(h).map(c=>c<=10?c/3294.6:((c/255+.055)/1.055)**2.4);
+  const l=Math.cbrt(.41222147*r+.53633254*g+.05144599*b),
+   m=Math.cbrt(.2119035*r+.68069955*g+.10739696*b),
+   z=Math.cbrt(.08830246*r+.28171884*g+.62997870*b);
+  return [(.21045426*l+.79361779*m-.00407205*z)*.74,1.9779985*l-2.4285922*m+.45059371*z,.02590404*l+.78277177*m-.80867577*z];
+ }
+ const standards=Object.entries(names).map(([n,h])=>[n,lab(h)]);
+ function nameOf(h){
+  const x=lab(h);let best=.025,n='自选色';
+  for(const [label,y] of standards){const dist=x.reduce((a,b,i)=>a+(b-y[i])**2,0);if(dist<best){best=dist;n=label}}
+  return n;
+ }
+ const examples=['#E7D6BC','#B58C6B','#B77D85','#95A990','#6C899E','#253951','#272629'];
+ function swatch(h,tag='i'){const q=el(tag,null,'cDot');q.style.backgroundColor=h;q.title=h;return q}
+ function tip(txt){$('cHint').textContent=txt}
+ function dirtyColor(){changed(false)}
+ function setupSketch(){
+  const graphic=$('empty').querySelector('.art').innerHTML.replaceAll('bodyGrad','colorBody').replaceAll('gusset','colorGusset').replaceAll('hatch','colorHatch');
+  $('cSketch').innerHTML=graphic;
+ }
+ function canvas(w,h){const c=el('canvas');c.width=w;c.height=h;return c}
+ function scaled(i,max){
+  const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),w=Math.max(1,Math.round(i.naturalWidth*k)),h=Math.max(1,Math.round(i.naturalHeight*k)),c=canvas(w,h);
+  const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(i,0,0,w,h);
+  const data=g.getImageData(0,0,w,h);c.width=c.height=0;return data;
+ }
+ async function imageFor(a){if(!a)return null;const pic=img(a);await pic.decode();return pic}
+ function xy(e,n){const b=n.getBoundingClientRect();return [Math.min(.999999,Math.max(0,(e.clientX-b.left)/b.width)),Math.min(.999999,Math.max(0,(e.clientY-b.top)/b.height))]}
+ function hexOf(data,pos){return E.sample(data,Math.floor(pos[0]*data.width),Math.floor(pos[1]*data.height))}
+ function addColor(h,ref='',name=''){
+  if(!hexPattern.test(h))throw Error('请提供六位 HEX 色号，例如 #9EAE98。');
+  const color={id:rand(),hex:h.toUpperCase(),ref,name:name.trim()||nameOf(h),on:true};
+  s.colors.push(color);s.active=color.id;view='out';return color;
+ }
+ function replaceColor(color,value){const hex=value.toUpperCase();if(!hexPattern.test(hex))throw Error('请填写正确的六位 HEX 色号。');if(color.name===nameOf(color.hex))color.name=nameOf(hex);color.hex=hex;s.active=color.id;view='out'}
+ const refNumber=c=>s.refs.findIndex(r=>r.id===c.ref)+1;
+ const selectedData=(colors=selected())=>({
+  base:s.code.trim()||'配色方案',style:s.style.trim()||'箱包',source:base,
+  area:s.area.trim()||'包身主面料',locks:s.locks.trim()||'原有五金、拉链头、标识和未指定的辅料',
+  colors:colors.map((c,i)=>({...c,num:i+1}))
+ });
+ const stem=()=>safeName(s.code||s.style||'配色方案');
+ const fileName=(c,n)=>fmt(n)+'_'+safeName(c.name||'色样')+'_'+c.hex.slice(1)+'.png';
+ function showTool(action=''){
+  tool=action;stroke=null;
+  if(action==='add'||action==='cut')view='mask';
+  if(action==='pick')view='src';
+  $('cRing').hidden=true;display.style.cursor=tool?'crosshair':'zoom-in';
+  $('cPick').classList.toggle('on',action==='pick');
+  for(const b of $('cPaint').querySelectorAll('[data-brush]'))b.classList.toggle('on',b.dataset.brush===action);
+  updateCanvas();
+ }
+ function setMain(c){
+  s.active=c.id;view='out';showTool();updateRows();updateStrip();
+ }
+ function buffer(data,w,h,start=0,extra=null){
+  const out=E.prepare(data,s.origin,s.range,s.mask?'manual':s.scope);
+  const lines=extra?[...s.strokes,extra]:s.strokes;
+  if(!lines.length&&!mask)return out;
+  const temp=canvas(w,data.height),g=temp.getContext('2d',{willReadFrequently:true});
+  if(mask){
+   g.imageSmoothingEnabled=false;
+   g.drawImage(mask,0,-start,w,h);
+   const m=g.getImageData(0,0,w,data.height).data;
+   for(let j=0;j<out.alpha.length;j++)out.alpha[j]=m[j*4];
+   g.clearRect(0,0,w,data.height);
+  }
+  if(lines.length){
+   g.lineJoin=g.lineCap='round';
+   for(const t of lines){
+    const r=Math.max(.5,Math.min(w,h)*t.width/200);
+    const pos=t.points;g.fillStyle=g.strokeStyle=t.tool==='add'?'#fff':'#000';g.lineWidth=2*r;
+    g.beginPath();g.moveTo(pos[0][0]*w,pos[0][1]*h-start);
+    if(pos.length===1){g.arc(pos[0][0]*w,pos[0][1]*h-start,r,0,2*Math.PI);g.fill()}
+    else{for(let k=1;k<pos.length;k++)g.lineTo(pos[k][0]*w,pos[k][1]*h-start);g.stroke()}
+   }
+   const p=g.getImageData(0,0,w,data.height).data;
+   for(let k=0;k<out.alpha.length;k++)if(p[k*4+3])out.alpha[k]=Math.round(out.alpha[k]*(1-p[k*4+3]/255)+p[k*4]*p[k*4+3]/255);
+  }
+  for(let k=0;k<out.alpha.length;k++)if(!data.data[k*4+3])out.alpha[k]=0;
+  temp.width=temp.height=0;
+  return out;
+ }
+ function render(data,prep,c,cv){
+   if(cv.width!==data.width||cv.height!==data.height){cv.width=data.width;cv.height=data.height}
+   cv.getContext('2d').putImageData(c?E.recolor(data,prep,c.hex):data,0,0);return cv;
+ }
+ function updateCanvas(){
+  $('cCurrent').disabled=!active()||!base||!prepared||!prepared.any;
+  $('cUndo').disabled=$('cClear').disabled=!s.strokes.length;
+  for(const n of $('cTabs').children)n.classList.toggle('on',n.dataset.view===view);
+  if(!preview||!prepared)return;
+  const c=active(),b=$('cBadge');b.replaceChildren();
+  const a=stroke?buffer(preview,preview.width,preview.height,0,stroke):prepared;
+  if(view==='mask'){
+   const maskView=new ImageData(new Uint8ClampedArray(preview.data),preview.width,preview.height);
+   for(let k=0;k<a.alpha.length;k++){const ratio=.57*a.alpha[k]/255;if(!ratio)continue;
+    const i=4*k,p=maskView.data;p[i]=p[i]*(1-ratio)+241*ratio;p[i+1]=p[i+1]*(1-ratio)+108*ratio;p[i+2]=p[i+2]*(1-ratio)+27*ratio}
+   ctx.putImageData(maskView,0,0);b.textContent='橙色覆盖处将换色';
+  }else{
+   render(preview,prepared,view==='out'?c:null,display);
+   if(view==='out'&&c)b.append(swatch(c.hex),el('span',c.name+'  '+c.hex));else b.textContent='原图';
+  }
+  tip(tool==='pick'?'请点选原图包身受光均匀处，避开阴影、图案和金属高光。':
+   tool?'在图上拖动'+(tool==='add'?'补涂漏选部分。':'排除五金、标识等保护区域。')+'点击「换色效果」检查结果。':
+   !a.any?'当前没有可换色的像素，请重取原色或在「局部修正」中补涂。':
+   mask?'已使用导入的蒙版。点击「换色范围」检查。':
+   s.scope==='similar'?'先看「换色范围」。选得太多就调低容差，漏选可调高或手动补涂。':
+   s.scope==='body'?'整包模式可能选中五金、标识或背景，请用保护笔排除。':'仅对手动涂出的范围换色。');
+ }
+ function redraw(){
+  if(!preview)return;
+  prepared=buffer(preview,preview.width,preview.height);prepared.any=prepared.alpha.some(x=>x>0);
+  miniAlpha=buffer(mini,mini.width,mini.height);
+  $('cOrigin').style.background=s.origin;$('cPick').title='包身取样 '+s.origin;
+  $('cRange').disabled=s.scope!=='similar'||!!mask;$('cScope').disabled=!!mask;
+  $('cMaskClear').hidden=!mask;
+  $('cMaskInfo').textContent=mask?'已启用 · '+s.mask.name:'同尺寸 PNG · 白区换色，黑区保留';
+  updateCanvas();updateStrip();updateCount();
+ }
+ function more(){
+   const n=selected().length;
+   return n?(n===1?'下载 1 张 PNG':'下载 '+n+' 张换色图 · ZIP'):'请选择要出图的颜色';
+ }
+ function updateCount(){
+  const n=selected().length;
+  $('cN').textContent='已选 '+n+' 色';$('cCount').textContent=s.colors.length?' · '+s.colors.length+' 色':'';
+  $('cOutSummary').textContent=n?'将独立输出 '+n+' 张图片':'每个颜色独立出一张图';
+  $('cAll').disabled=!s.colors.length;$('cAll').textContent=n&&n===s.colors.length?'取消全选':'全选';
+  $('cDownload').replaceChildren(icon('save'),el('b',more()));$('cAI').textContent=n?'准备网页出图 · '+n+' 色':'准备网页出图';
+  $('cDownload').disabled=$('cSheet').disabled=!base||!n||!prepared?.any;$('cAI').disabled=!base||!n;
+  if(!base&&n)$('cDownload').textContent='先添加定款图';
+ }
+ function updateStrip(){
+  const strip=$('cStrip'),p=strip.scrollLeft;strip.replaceChildren();$('cPreviewCount').textContent='';
+  if(!base||!selected().length){
+   const q=el('div',null,'cPlaceholder');q.textContent=base?'选择一个或多个目标色，查看同款不同配色。':'添加定款图后，这里会展示原款与每个选中颜色。';
+   strip.append(q);return;
+  }
+  const colors=selected();
+  $('cPreviewCount').textContent=colors.length+' 色';
+  for(const [i,c] of [null,...colors].entries()){
+   const b=btn('',()=>{if(c)setMain(c);else{view='src';showTool();updateStrip()}},'cThumb');
+   b.classList.toggle('on',c?view==='out'&&c.id===s.active:view==='src');
+   const cv=render(mini,miniAlpha,c,canvas(mini.width,mini.height));
+   const label=el('span',c?fmt(i)+' '+c.name:'原款');if(c)label.prepend(swatch(c.hex));b.title=c?c.name+' '+c.hex:'原款';b.append(cv,label);strip.append(b);
+  }
+  strip.scrollLeft=p;
+ }
+ function updateRows(){
+  const list=$('cRows'),scroll=list.scrollTop;list.replaceChildren();
+  if(!s.colors.length){
+   const info=el('div',null,'cPlaceholder'),dots=el('div',null,'cSwatches');
+   for(const hex of examples){const b=btn('',()=>{addColor(hex);dirtyColor();renderColors()},'');b.title='添加'+nameOf(hex)+' '+hex;b.setAttribute('aria-label',b.title);b.style.backgroundColor=hex;dots.append(b)}
+   info.append(dots,el('span','上传竞品图，或点选上方常用色开始试色'));list.append(info);
+  }
+  for(const c of s.colors){
+   const line=el('div',null,'cRow'+(c.id===s.active?' active':'')),check=el('input'),picker=el('input'),meta=el('div',null,'cMeta'),name=el('input'),hex=el('input',null,'cHex');
+   check.type='checkbox';check.checked=c.on;check.setAttribute('aria-label','选用 '+c.name);
+   check.onchange=()=>{c.on=check.checked;if(c.on)s.active=c.id;else if(c.id===s.active)s.active=selected()[0]?.id||'';view='out';dirtyColor();renderColors()};
+   picker.type='color';picker.value=c.hex;picker.title='修改颜色';picker.setAttribute('aria-label','修改颜色');
+   name.value=c.name;name.maxLength=24;name.placeholder='颜色名称';name.setAttribute('aria-label','颜色名称');
+   name.oninput=()=>{c.name=norm(name.value)||nameOf(c.hex);dirtyColor();updateStrip();updateCanvas()};name.onblur=()=>name.value=c.name;
+   const ref=refNumber(c);const desc=el('small',ref?'竞品图 '+ref:'自选色');meta.append(name,desc);
+   hex.value=c.hex;hex.maxLength=7;hex.spellcheck=false;hex.setAttribute('aria-label','HEX 色号');
+   hex.onkeydown=e=>{if(e.key==='Enter')hex.blur()};
+   hex.onchange=()=>{let value=norm(hex.value);if(value[0]!=='#')value='#'+value;
+    if(!hexPattern.test(value)){hex.value=c.hex;note('请输入六位 HEX 色号。',true);return}
+    replaceColor(c,value);c.on=true;dirtyColor();renderColors()};
+   picker.oninput=()=>{replaceColor(c,picker.value);c.on=check.checked=true;dirtyColor();hex.value=c.hex;name.value=c.name;
+    for(const l of list.children)l.classList.toggle('active',l===line);updateCount();schedule(false)};
+   picker.onchange=()=>renderColors();
+   line.onclick=e=>{if(e.target.closest('input,button'))return;c.on=true;dirtyColor();setMain(c);updateCount()};
+   const rm=btn('',()=>{s.colors=s.colors.filter(x=>x!==c);if(c.id===s.active)s.active=selected()[0]?.id||'';dirtyColor();renderColors()},'icon');rm.title='删除配色';rm.append(icon('x'));
+   line.append(check,picker,meta,hex,rm);list.append(line);
+  }
+  list.scrollTop=scroll;
+ }
+ function renderColors(){
+  if(view==='out'&&tool)showTool();
+  if(!active()?.on)s.active=selected()[0]?.id||'';
+  updateRows();updateStrip();updateCount();updateCanvas();
+ }
+ function schedule(recalc=true){
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(()=>{if(recalc)redraw();else {updateCanvas();updateStrip()}});
+ }
+ function displayRefs(){
+  const list=$('cRefList');list.replaceChildren();$('cRefEmpty').hidden=!!s.refs.length;list.hidden=$('cRefTip').hidden=!s.refs.length;
+  for(const [idx,r] of s.refs.entries()){
+   const n=el('div',null,'slot'),b=btn('',()=>pickRef(r),'tile'),t=el('span','图 '+(idx+1),'tag');
+   t.prepend(swatch(r.palette[0]));b.title='从 '+r.name+' 取色';b.append(img(r),t);
+   const rm=btn('',()=>{
+    if(s.colors.some(c=>c.ref===r.id)&&!confirm('移除这张参考图及从它提取的颜色？'))return;
+    s.refs=s.refs.filter(x=>x!==r);s.colors=s.colors.filter(c=>c.ref!==r.id);dirtyColor();displayRefs();renderColors();
+   },'remove');rm.append(icon('x'));rm.title='移除竞品图';n.append(b,rm);list.append(n);
+  }
+ }
+
+ async function pickRef(r){
+  const nodes=[],palette=el('div',null,'cPalette'),line=el('div',null,'cChoose'),picker=el('input'),hex=el('input',null,'cHex'),name=el('input'),actions=el('div',null,'cChoiceButtons'),feedback=el('div',null,'hint');
+  const first=r&&s.colors.find(c=>c.ref===r.id),continuous=el('input'),toggle=el('label',null,'check');
+  continuous.type='checkbox';continuous.id='cContinuous';toggle.append(continuous,el('span','连续取色 · 每点一次图片或色块就添加一色'));
+  const done=btn('完成',()=>done.textContent==='完成'?hide():save(false,true),'dark');
+  const picked=h=>{assign(h);if(continuous.checked)save(false,false);else{done.textContent='添加并完成';feedback.textContent='已取样 '+h+'，请选择替换或追加。'}};
+  picker.type='color';picker.id='cManual';picker.setAttribute('aria-label','目标颜色');
+  hex.maxLength=7;hex.setAttribute('aria-label','新色 HEX');name.placeholder='色名，可修改';name.maxLength=24;name.setAttribute('aria-label','新色名称');
+  const resolve=()=>('#'+hex.value.trim().replace(/^#/,'')).toUpperCase();
+  const assign=h=>{picker.value=h;hex.value=h;name.value=nameOf(h);for(const v of palette.children)v.classList.toggle('active',v.title===h)};
+  if(r){
+   const wrap=el('div',null,'cRefSelect'),i=await imageFor(r),data=scaled(i,1500),spot=el('i');
+   spot.hidden=true;wrap.append(i,spot);
+   i.onclick=e=>{
+    const pos=xy(e,i),c=hexOf(data,pos);if(!c){feedback.textContent='此处透明，请选面料中间调。';return}
+    picked(c);spot.hidden=false;spot.style.left=pos[0]*i.clientWidth+'px';spot.style.top=pos[1]*i.clientHeight+'px';spot.style.background=c;
+
+   };
+   nodes.push(el('p','直接点图取色，或从下方色块中选取。推荐选择受光均匀的面料，避开阴影与反光。','hint'),wrap);
+  }
+  for(const h of (r?r.palette:examples)){
+   const b=btn('',()=>picked(h),'');b.style.background=h;b.title=h;b.setAttribute('aria-label','选取 '+h);palette.append(b);
+  }
+  picker.oninput=()=>{assign(picker.value.toUpperCase());done.textContent='添加并完成'};
+  name.oninput=()=>done.textContent='添加并完成';
+  hex.oninput=()=>{done.textContent='添加并完成';const h=resolve();if(hexPattern.test(h)){picker.value=h;name.value=nameOf(h)}};
+  assign(first?.hex||r?.palette[0]||examples[0]);if(first)name.value=first.name;else done.textContent='添加颜色';
+  const save=(replace,close)=>{
+   const h=resolve();if(!hexPattern.test(h))throw Error('请输入六位 HEX 色号，例如 #9EAE98。');
+   const duplicate=s.colors.find(c=>c.ref===(r?.id||'')&&c.hex===h);
+   if(duplicate&&!replace){
+    if(duplicate!==first||name.value.trim()===duplicate.name){
+     duplicate.on=true;s.active=duplicate.id;dirtyColor();view='out';showTool();renderColors();
+     feedback.textContent=h+' 已在此组配色里，已选中。';done.textContent='完成';if(close)hide();return;
+    }
+   }
+   let color;
+   if(replace&&first){color=first;replaceColor(first,h);first.on=true;first.name=name.value.trim()||nameOf(h)}
+   else color=addColor(h,r?.id||'',name.value);
+   done.textContent='完成';dirtyColor();showTool();renderColors();if(close)hide();else feedback.textContent='已加入 '+color.name+' '+h+'，现已选 '+selected().length+' 色，可继续取色。';
+  };
+  line.append(picker,hex,name);
+  const plus=btn('追加并继续取色',()=>save(false,false));plus.id='cAppend';
+  if(first)actions.append(btn('替换主色',()=>save(true,true)));
+  actions.append(plus,done);
+  feedback.textContent=first?'已保留自动提取的第一个主色。可替换它，或追加其他颜色。':'点击「追加并继续取色」可连续添加多色。';
+  modal(r?'竞品图 '+(s.refs.indexOf(r)+1)+' · 精确取色':'手动添加颜色',...nodes,palette,...(r?[toggle]:[]),line,feedback,actions);
+ }
+ const fieldsBatch={code:'cCode',style:'cStyle',area:'cArea',locks:'cLocks'};
+ const available=()=>docs.flatMap((m,k)=>[[k?'精修原图':'新品主体图',m.source,m.form],[k?'精修结果':'设计成图',m.output,m.form]]).filter(x=>x[1]);
+ function enter(){
+  $('cBorrow').hidden=!available().length;
+  if(!$('cSketch').childElementCount)setupSketch();
+  if(!$('cRows').childElementCount)syncPage();
+ }
+ function syncPage(){
+  cancelAnimationFrame(raf);
+  view='out';stroke=null;tool='';prepared=miniAlpha=null;
+  preview=base?scaled(base,1120):null;mini=base?scaled(base,188):null;
+  display.width=preview?.width||1;display.height=preview?.height||1;
+  for(const id of ['cCanvas','cSettings','cViews','cReplace','cZoom','cBadge'])$(id).hidden=!base;
+  $('cEmpty').hidden=!!base;$('cStage').classList.toggle('has',!!base);
+  $('cSize').textContent=base?s.source.w+' × '+s.source.h+' px':'只换颜色，保留款式';
+  $('cScope').value=s.scope;$('cRange').value=s.range;$('cTolerance').textContent=s.range;
+  $('cBrushTools').open=!!(mask||s.strokes.length||s.scope==='manual');
+  for(const [k,id] of Object.entries(fieldsBatch))$(id).value=s[k];
+  $('cMore').open=!!(s.area||s.locks||s.code||s.style);
+  displayRefs();redraw();showTool();renderColors();
+ }
+ async function use(a,form){
+  const pic=await imageFor(a),sample=scaled(pic,300);
+  if(!sample.data.some((v,i)=>i%4===3&&v))throw Error('定款图完全透明，请更换图片。');
+  const origin=E.palette(sample,1)[0]||'#F4F4F4';
+  if(base&&!confirm('更换定款图将重置旧款号、部位、选区和蒙版，保留竞品图与配色。继续吗？'))return;
+  s={...fresh(),refs:s.refs,colors:s.colors,active:s.active,source:a,origin,
+     code:(form?form.spu:base?'':s.code).slice(0,42),style:(form?form.style:base?'':s.style).slice(0,45),
+     locks:base?'':s.locks,area:base?'':s.area};
+  base=pic;mask=null;dirtyColor();syncPage();
+ }
+ async function reference(a){
+  let i=await imageFor(a);
+  if(Math.max(a.w,a.h)>1500){
+   const data=scaled(i,1500),cv=canvas(data.width,data.height);
+   cv.getContext('2d').putImageData(data,0,0);
+   a={name:a.name,src:cv.toDataURL('image/png'),w:data.width,h:data.height};cv.width=cv.height=0;i=await imageFor(a);
+  }
+  const data=scaled(i,300),palette=E.palette(data,7);
+  if(!palette.length){
+   if(!data.data.some((v,i)=>i%4===3&&v))throw Error('竞品图完全透明，无法取色。');
+   palette.push('#FFFFFF');
+  }
+  return {...a,palette,id:rand()};
+ }
+ async function checkedMask(source,a){
+  if(!source||!a.src.startsWith('data:image/png;'))throw Error('请先添加定款图，再选同尺寸黑白 PNG。');
+  const rep=await BagContract.checkMasks(source,{edit_mask:a});if(rep.errors.length)throw Error(rep.errors.join(' '));return imageFor(a);
+ }
+ async function load(t,files){
+  if(!files.length||busy)return;
+  if(t!=='refs'&&files.length!==1)throw Error('这个区域请放一张图片。多张竞品图可一起放入「竞品取色」。');
+  await exclusive(async()=>{
+   if(t==='source')return use(await loadFile(files[0]));
+   if(t==='mask'){
+    const a=await loadFile(files[0]),pic=await checkedMask(s.source,a);
+    s.mask=a;mask=pic;dirtyColor();view='mask';showTool();redraw();return;
+   }
+   const failed=[];let n=0;
+   try{
+    for(const [k,f] of files.entries()){
+     $('cRefAdd').textContent='取色中 '+(k+1)+' / '+files.length;
+     try{
+      const r=await reference(await loadFile(f));
+      s.refs.push(r);addColor(r.palette[0],r.id);n++;dirtyColor();
+     }catch(err){failed.push(f.name+' · '+err.message)}
+    }
+   }finally{$('cRefAdd').replaceChildren(icon('plus'),el('span','添加竞品图'));displayRefs();showTool();renderColors();$('cRefList').scrollLeft=$('cRefList').scrollWidth;$('cRows').scrollTop=$('cRows').scrollHeight}
+   if(failed.length)note('已取 '+n+' 色，'+failed.length+' 张未添加。'+failed[0],true);
+   else note('已提取 '+n+' 个主色。点击竞品缩略图可继续取色。');
+  });
+ }
+ function select(t){
+  const f=$('cFile');mode=t;f.value='';f.multiple=t==='refs';f.accept=t==='mask'?'image/png':'image/png,image/jpeg,image/webp';f.click();
+ }
+ $('cFile').onchange=run(e=>load(mode,[...e.target.files]));
+ $('cReplace').onclick=$('cEmpty').onclick=()=>select('source');
+ $('cRefAdd').onclick=$('cRefEmpty').onclick=()=>select('refs');
+ $('cMaskLoad').onclick=()=>select('mask');
+ $('cMaskClear').onclick=()=>{mask=s.mask=null;view='mask';showTool();redraw();dirtyColor()};
+ bindDrop($('cStage'),files=>load('source',files));
+ bindDrop($('cRefBody'),files=>load('refs',files));
+ $('cBorrow').onclick=()=>{
+  const opts=available().map(([label,a,f])=>{
+   const b=btn('',async()=>{hide();await exclusive(()=>use(a,f))},'option');
+   const p=img(a);p.style.cssText='max-height:94px;margin:0';b.append(p,el('b',label+' · '+a.name));return b;
+  });modal('选择要换色的定款图',el('p','将沿用所选图片、款号和包型。原方案里的标注和素材不会改变。','hint'),...opts);
+ };
+ $('cAdd').onclick=run(()=>pickRef());
+ $('cAll').onclick=()=>{const on=selected().length!==s.colors.length;s.colors.forEach(c=>c.on=on);s.active=on?s.colors[0].id:'';dirtyColor();view='out';showTool();renderColors()};
+ for(const [k,id] of Object.entries(fieldsBatch))$(id).oninput=e=>{s[k]=e.target.value;dirtyColor()};
+ for(const b of $('cTabs').children)b.onclick=()=>{view=b.dataset.view;showTool();updateStrip()};
+ function bigger(){zoom({src:display.toDataURL('image/png'),w:display.width,h:display.height,name:'换色预览'})}
+ $('cZoom').onclick=bigger;
+ $('cPick').onclick=()=>{showTool(tool==='pick'?'':'pick');updateStrip()};
+ $('cRange').oninput=()=>{s.range=+$('cRange').value;$('cTolerance').textContent=String(s.range);dirtyColor();schedule()};
+ $('cScope').onchange=()=>{
+  s.scope=$('cScope').value;
+  if(s.scope==='manual')$('cBrushTools').open=true;
+  view=s.scope==='manual'?'mask':'out';showTool(s.scope==='manual'?'add':'');dirtyColor();redraw();
+ };
+ for(const b of $('cPaint').querySelectorAll('[data-brush]'))b.onclick=()=>{showTool(tool===b.dataset.brush?'':b.dataset.brush);updateStrip()};
+ $('cUndo').onclick=()=>{s.strokes.pop();dirtyColor();redraw()};
+ $('cClear').onclick=()=>{if(s.strokes.length>1&&!confirm('清除全部手绘笔迹？'))return;s.strokes=[];dirtyColor();redraw()};
+ $('cBrushTools').ontoggle=()=>{if(!$('cBrushTools').open&&['add','cut'].includes(tool)){view='out';showTool();updateStrip()}};
+ display.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||busy||!preview)return;
+  if(!tool){bigger();return}
+  const pos=xy(e,display);
+  if(tool==='pick'){
+   const h=hexOf(preview,pos);if(!h){note('此处透明，请重新选择。',true);return}
+   s.origin=h;view='out';showTool();dirtyColor();redraw();return;
+  }
+  brushPoint(e);display.setPointerCapture(e.pointerId);stroke={tool,width:+$('cBrush').value,points:[pos]};updateCanvas();
+ };
+ const ring=$('cRing');
+ function brushPoint(e){
+  if(!['add','cut'].includes(tool)){ring.hidden=true;return}
+  const b=display.getBoundingClientRect(),r=$('cStage').getBoundingClientRect(),size=Math.max(2,Math.min(b.width,b.height)*Number($('cBrush').value)/100);
+  ring.hidden=false;ring.style.cssText='left:'+(e.clientX-r.left-1)+'px;top:'+(e.clientY-r.top-1)+'px;width:'+size+'px;height:'+size+'px';
+ }
+ display.onpointerleave=()=>ring.hidden=true;
+ display.onpointermove=e=>{
+  brushPoint(e);
+  if(!stroke||!display.hasPointerCapture(e.pointerId))return;
+  stroke.points.push(xy(e,display));cancelAnimationFrame(raf);raf=requestAnimationFrame(updateCanvas);
+ };
+ display.onpointerup=e=>{
+  if(!stroke||!display.hasPointerCapture(e.pointerId))return;
+  ring.hidden=true;s.strokes.push(stroke);stroke=null;dirtyColor();redraw();
+ };
+ display.onlostpointercapture=()=>{if(stroke){stroke=null;updateCanvas()}};
+
+ async function png(c){
+  const {w,h}=s.source,cv=canvas(w,h),g=cv.getContext('2d',{willReadFrequently:true});
+  try{
+   if(!g||cv.width!==w||cv.height!==h)throw Error('当前浏览器无法创建这么大的画布，请缩小原图后重试。');
+   g.drawImage(base,0,0,w,h);
+   const rows=Math.max(1,Math.floor(700000/w));let touched=false;
+   for(let y=0;y<h;y+=rows){
+    const part=g.getImageData(0,y,w,Math.min(rows,h-y)),area=buffer(part,w,h,y);
+    if(!area.alpha.some(v=>v))continue;
+    touched=true;g.putImageData(E.recolor(part,area,c.hex),0,y);
+    if(y&&y%(4*rows)===0)await req();
+   }
+   if(!touched)throw Error('未选中原图像素。请重新取色或补涂后再导出。');
+   return await new Promise((resolve,reject)=>cv.toBlob(b=>b?resolve(b):reject(Error('PNG 导出失败，请缩小定款图再试。')),'image/png'));
+  }finally{cv.width=cv.height=0}
+ }
+ async function exportImages(colors){
+  if(!base||!colors.length||!prepared?.any)throw Error('请检查定款图、换色范围与选中颜色。');
+  await exclusive(async()=>{
+   const list=[],label=$('cDownload');
+   try{
+    for(const [i,c] of colors.entries()){
+     label.textContent='正在出图 '+(i+1)+' / '+colors.length+' · '+c.name;await req();
+     list.push({name:fileName(c,selected().indexOf(c)+1),blob:await png(c)});
+    }
+    if(list.length===1)blobDownload(list[0].blob,stem()+'_'+list[0].name);
+    else{
+     label.textContent='正在打包 '+list.length+' 张 PNG…';await req();
+     blobDownload(await X.zip(list),stem()+'_'+list.length+'色_'+stamp()+'.zip');
+    }
+    note('已生成 '+list.length+' 张原尺寸换色图，请查看浏览器下载。');
+   }finally{updateCount()}
+  });
+ }
+ $('cCurrent').onclick=run(()=>exportImages([active()]));
+ $('cDownload').onclick=run(()=>exportImages(selected()));
+ $('cSheet').onclick=run(()=>exclusive(async()=>{
+  const cv=canvas(preview.width,preview.height);
+  try{blobDownload(await X.sheet(selectedData(),c=>render(preview,prepared,c,cv)),stem()+'_配色评审板.png')}
+  finally{cv.width=cv.height=0}
+ }));
+ function web(){
+  const list=selected(),choice=el('select'),area=promptArea(''),pic=el('img'),bar=row(choice);bar.classList.add('cWeb');
+  const sites=[['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/app'],['Grok','https://grok.com/']].map(([k,url])=>{const a=el('a',k+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a});
+  choice.setAttribute('aria-label','网页出图范围');choice.add(new Option('全部 '+list.length+' 色','all'));
+  if(list.length>1)list.forEach((c,k)=>choice.add(new Option('仅 '+fmt(k+1)+' · '+c.name,String(k))));
+  pic.alt='定款图与目标色卡';pic.style.cssText='max-height:205px;margin:12px auto';
+  let current=null,url='',name='';
+  const cleanup=()=>{if(url)URL.revokeObjectURL(url);url=''};
+  function update(){
+   const chosen=choice.value==='all'?list:[list[+choice.value]],data=selectedData(chosen);
+   if(choice.value!=='all')data.colors[0].num=Number(choice.value)+1;
+   name=stem()+'_'+(chosen.length===1?chosen[0].hex.slice(1):chosen.length+'色')+'_换色参考';
+   area.value=X.prompt(data);cleanup();pic.removeAttribute('src');
+   const pending=current=X.card(data);
+   pending.then(blob=>{if(current===pending&&pic.isConnected&&$('modal').open){url=URL.createObjectURL(blob);pic.src=url}}).catch(e=>note(e.message,true));
+  }
+  choice.onchange=update;
+  const copy=btn('复制定款图与色卡',async()=>{
+   const b=await current;
+   try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);note('参考板已复制，请先到网页粘贴。')}
+   catch{blobDownload(b,name+'.png');note('图片复制不可用，已下载参考板，请手动上传。')}
+  },'dark');
+  modal('网页出图 · 同款换色',el('p','先发送定款图与色卡，再发送换色指令。网页一次只能生成一张时，可从下拉菜单逐色准备。','hint'),bar,row(...sites),pic,
+   row(copy,btn('下载参考板 PNG',async()=>blobDownload(await current,name+'.png'),'link')),area,
+   row(btn('复制换色指令',()=>copyText(area.value,area),'dark'),btn('下载指令',()=>blobDownload(new Blob([area.value],{type:'text/plain;charset=utf-8'}),name+'.txt'))),
+   el('div','本页不自动发送素材。网页按文字指定部位换色，手绘选区仅用于本地导出。请核对生成结果的结构与细节。','note'));
+  $('modal').addEventListener('close',cleanup,{once:true});update();
+ }
+ $('cAI').onclick=run(web);
+ function reset(){
+  if(!confirm('新建换色方案？仅清空本页的定款图、竞品图、选区与配色。'))return;
+  s=fresh();base=mask=null;syncPage();dirtyColor();
+ }
+ async function restoreBatch(saved){
+  const next=fresh(),validId=id=>typeof id==='string'&&/^\d{1,10}-\d{1,10}$/.test(id);
+  let pic=null,matte=null;
+  if(saved!=null){
+   need(saved&&Array.isArray(saved.refs)&&Array.isArray(saved.colors)&&Array.isArray(saved.strokes));
+   need(['similar','body','manual'].includes(saved.scope)&&Number.isInteger(saved.range)&&saved.range>0&&saved.range<=100&&typeof saved.origin==='string'&&hexPattern.test(saved.origin));
+   for(const [k,id] of Object.entries(fieldsBatch)){need(typeof saved[k]==='string'&&saved[k].length<=$(id).maxLength);next[k]=saved[k]}
+   next.scope=saved.scope;next.range=saved.range;next.origin=saved.origin;
+   if(saved.source){next.source=await decode(saved.source.src,saved.source.name);pic=await imageFor(next.source)}
+   if(saved.mask){need(pic);next.mask=await decode(saved.mask.src,saved.mask.name);matte=await checkedMask(next.source,next.mask)}
+   const refIds=new Set(),colorIds=new Set();
+   for(const r of saved.refs){
+    need(r&&validId(r.id)&&!refIds.has(r.id));refIds.add(r.id);
+    const a=await reference(await decode(r.src,r.name));a.id=r.id;next.refs.push(a);
+   }
+   for(const c of saved.colors){
+    need(c&&validId(c.id)&&!colorIds.has(c.id)&&(c.ref===''||refIds.has(c.ref))&&typeof c.on==='boolean'&&typeof c.hex==='string'&&hexPattern.test(c.hex)&&typeof c.name==='string'&&c.name.length<=24);
+    colorIds.add(c.id);next.colors.push({id:c.id,ref:c.ref,name:c.name,hex:c.hex,on:c.on});
+   }
+   for(const t of saved.strokes){
+    need(pic&&t&&['add','cut'].includes(t.tool)&&Number.isInteger(t.width)&&t.width>=1&&t.width<=20&&Array.isArray(t.points)&&t.points.length&&t.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1)));
+    next.strokes.push({tool:t.tool,width:t.width,points:t.points});
+   }
+   next.active=colorIds.has(saved.active)?saved.active:'';
+  }
+  s=next;base=pic;mask=matte;syncPage();
+ }
+ return {enter,reset,restore:restoreBatch,serialize:()=>s,name:stem,paste:files=>load(base?'refs':'source',files),
+  size:()=>[s.source,s.mask,...s.refs].reduce((n,x)=>n+(x?.src?.length||0),0)};
 })();
 
 </script>
