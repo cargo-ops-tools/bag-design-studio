@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Bag Studio · 箱包 AI 产品设计工作台 V3.2</title>
+<title>Bag Studio · 箱包 AI 产品设计工作台 V3.3</title>
 <style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#142f2c;--dim:#637470;--line:#dfe5e2;--green:#115446;--mint:#e7f3eb;--paper:#f4f6f4;--orange:#c86932;--rose:#9e3526;font:14px/1.56 "Inter","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 body,h1,h2,h3,p{margin:0}button,a,input,select,textarea{font:inherit;color:inherit}button,a,summary{cursor:pointer}button,a,.dark{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;background:none;color:inherit;border:1px solid transparent;padding:9px 13px;font-weight:550;font-size:13px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:background .16s,border-color .16s}button:hover:not(:disabled),a:hover{background:#ebf2ee}button:disabled{opacity:.38;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #60aa8b;outline-offset:2px}input,textarea,select{font-weight:400;display:block;width:100%;min-width:0;border:1px solid #d8e0dd;background:#fff;border-radius:8px;padding:9px 11px;outline:none;margin-top:6px;font-size:14px;line-height:1.5}textarea{resize:vertical}input,select{height:40px}input:focus,select:focus,textarea:focus{border-color:#468b78;box-shadow:0 0 0 3px #d9f0e6}::placeholder{color:#86928e}label{font-size:13px;font-weight:600}em{font-style:normal;color:#ae4c26}
@@ -99,11 +99,80 @@ dialog.briefDialog{width:min(1100px,95vw)}.briefDialog #body{padding:17px 22px 2
 .cTop,.cTop .row{gap:2px;flex-wrap:wrap}.cTop .check{font-size:12px;gap:4px}.cTop .link,.cTop .text,.cTop .icon{padding:3px 1px}.briefAdd .row{gap:4px}.briefAdd button{font-size:12px}.cRow .cNote{min-height:82px;font-size:12px}.cRow .cName{font-size:12px}
 #cBorrow,#cReplace{font-size:12px;padding-inline:2px}.briefTools a{font-size:12px;padding:7px 10px}
 }
-@media(max-height:820px) and (min-width:961px){#colors{margin-top:16px}#cStage{height:clamp(265px,calc(100vh - 385px),418px)}.briefLeft{gap:12px}.briefRight{padding:15px 18px}.briefRules{padding:12px 17px 0}.briefRules .pair{margin-top:8px}#cRows{max-height:clamp(340px,calc(100vh - 368px),459px)}#colors .toolbar{min-height:48px;padding:7px 15px}.briefSubmit{margin-top:10px;padding-top:11px}#cRefEmpty{height:147px}}</style>
+@media(max-height:820px) and (min-width:961px){#colors{margin-top:16px}#cStage{height:clamp(265px,calc(100vh - 385px),418px)}.briefLeft{gap:12px}.briefRight{padding:15px 18px}.briefRules{padding:12px 17px 0}.briefRules .pair{margin-top:8px}#cRows{max-height:clamp(340px,calc(100vh - 368px),459px)}#colors .toolbar{min-height:48px;padding:7px 15px}.briefSubmit{margin-top:10px;padding-top:11px}#cRefEmpty{height:147px}}
+/* New-product workspace */
+.design .left{gap:14px}
+.design .film{padding:14px 18px 16px}
+.design .film .spaced{margin-bottom:10px}
+.design #strip{gap:9px}
+.design #strip .tile{height:clamp(74px,9.7vh,117px)}
+.design .refDraw{position:absolute;left:5px;top:5px;line-height:1;gap:3px;background:#fffffff0;border:1px solid #c4d6cd;color:var(--green);padding:4px 5px;border-radius:7px}
+.design .refDraw:hover{background:#d9eee2}
+.refDraw b{font-size:11px}.refDraw svg{width:15px;height:15px}
+.design .tile .tag{right:4px;max-width:calc(100% - 8px);padding:3px 4px}
+#partTools{margin-top:7px;flex-wrap:wrap;gap:4px}#addPart{padding:4px 1px}
+#addPart .svg{height:16px;width:16px}
+.design #firstPart,.design .partRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(122px,.97fr) minmax(0,1.16fr);gap:8px;align-items:end}
+.design #firstPart.multiple,.design .partRow{grid-template-columns:minmax(0,1fr) minmax(120px,1fr) minmax(0,1.14fr) 24px}
+.design .colorSource{font-size:12px;padding-inline:7px;cursor:pointer}
+.design .partRow select{margin-top:0}
+.design .colorSource.linked{background:var(--mint);color:var(--green);border-color:#aeccbe}
+.design .colorSource.pending{color:#954416;border-color:#e3bc99;background:#fff8ef}
+.design #firstPart input,.design .partRow input{padding-inline:9px}
+
+.partRow{margin-top:9px;align-items:center}
+.partRow input{margin-top:0}.removePart{height:40px;padding:4px;color:#698076}.removePart:hover:not(:disabled){color:#af462f;background:#fff2ee}
+#firstPart label{min-width:0}
+#firstPart input,.partRow input{font-size:13px}
+#partTools:not([hidden])~.long:first-of-type{margin-top:9px}
+dialog.refEditor{width:min(1140px,96vw)}
+.refLayout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(372px,1fr);gap:24px}
+.refLeft,.refRight{min-width:0}
+.refTop{margin-bottom:12px}.refTop .soft.on{background:#184f45;color:white}
+.refSurface{display:flex;justify-content:center;align-items:center;background:#eff3f1;border:1px solid #e1e9e4;border-radius:11px;overflow:hidden;min-height:200px}
+.refFrame{position:relative;flex:none;max-width:100%;user-select:none}
+#body .refFrame img{display:block;position:absolute;inset:0;max-height:none;width:100%;height:100%;margin:0;object-fit:fill;user-select:none;-webkit-user-drag:none}
+#refBoxes{position:absolute;inset:0;pointer-events:none}
+#refBoxes.drawing{pointer-events:auto;touch-action:none;cursor:crosshair}
+#refBoxes .refBox{position:absolute;display:block;border:2px solid #dc5d19;color:white;border-radius:2px;background:#ff70280e;min-width:0;min-height:0;pointer-events:auto;padding:0;cursor:pointer;box-shadow:0 0 0 1px #ffffff85}
+#refBoxes .refBox.keep{border-color:#00705a;background:#00705a0f}
+#refBoxes .refBox b{position:absolute;background:#ca5517;top:-2px;left:-2px;font:700 12px/1.2 system-ui;padding:3px 5px;color:white;border-radius:1px}
+#refBoxes .refBox.keep b{background:#006757}
+#refBoxes .refBox:hover{box-shadow:0 0 0 2px white,0 0 0 3px #254d43}
+#refBoxes.drawing .refBox,#refBoxes .refBox.current{pointer-events:none}
+.refHint{margin:9px 0 6px}.refTags{display:flex;flex-wrap:wrap;gap:7px;max-height:144px;overflow:auto;padding:1px}
+.refTags .mark{min-width:0;max-width:100%;height:auto;min-height:32px;align-items:baseline;text-align:left}
+.refTags .mark span{white-space:normal;max-width:none;overflow-wrap:anywhere}
+#body .refRight h2{margin:5px 0 7px}.refRight .chips button{padding:8px 9px;font-size:13px}
+.refRight .long{margin-top:13px}.refRight textarea{font-size:13px;line-height:1.7}
+#body .refRight .wide{margin:14px 0 3px}.refEdit .row{margin-top:13px}.refEdit select{margin-top:16px}
+#body .refRight .note .chips button{display:flex;align-items:center;gap:6px;flex:0 1 auto}
+dialog.designOutput{width:min(930px,95vw)}
+#body #designPreview{max-height:42vh;max-width:100%;cursor:zoom-in;border:1px solid #d7e4de;border-radius:8px}
+#body #designPreview.expanded{width:100%;max-height:none;cursor:zoom-out}
+.designOutput .prompt{height:clamp(200px,30vh,400px)}
+@media(min-width:961px){.design #stage{height:clamp(305px,calc(100vh - 492px),610px)}.design #marks{max-height:110px;overflow-y:auto}.design #marks:not([hidden])+#name{margin-top:0}}
+@media(min-width:961px) and (max-height:830px){
+ .design .left{gap:12px}.design #stage{height:clamp(279px,calc(100vh - 416px),409px)}.design .film{padding:11px 16px 13px}.design #empty .art{height:clamp(121px,calc(100% - 150px),240px)}
+ .design #empty{gap:6px}.design #partTools{margin-top:5px}
+}
+@media(max-height:720px) and (min-width:961px){.design .left{position:static}}
+@media(max-width:960px){.refLayout{gap:16px;grid-template-columns:minmax(0,1fr) minmax(330px,1fr)}#body .refRight .chips button{font-size:12px;padding:7px}}
+@media(max-width:760px){.refLayout{grid-template-columns:1fr;gap:9px}.refSurface{min-height:122px}.refRight{border-top:1px solid #e0e7e3;padding-top:10px}.refEditor .dialogtop{padding:13px 16px}.refTags{max-height:102px}.refEditor .dialogtop h2{font-size:16px}}
+@media(max-width:590px){.design .film{padding:12px}.design #strip{gap:7px}.design #strip .tile{height:76px;font-size:11px}
+ .design .refDraw{left:3px;top:3px;padding:4px 3px}.design .refDraw svg{width:14px;height:14px}.design .tile .tag{font-size:10px}
+ .design #firstPart{gap:5px;grid-template-columns:minmax(0,1fr) 111px minmax(0,1.13fr)}
+ .design #firstPart.multiple,.design .partRow{gap:5px;grid-template-columns:minmax(0,1fr) 111px minmax(0,1.13fr) 20px}
+ .design #firstPart input,.design .partRow input,.design .colorSource{padding-inline:4px;font-size:12px}.removePart{padding:1px}
+ .design .film .spaced{flex-wrap:wrap;gap:4px}#refHelp{font-size:10px}
+ #partTools .micro{font-size:10px}#addPart{font-size:12px}
+}
+.refLayout.magnified{grid-template-columns:minmax(0,1fr)}
+</style>
 </head>
 <body>
 <header><div class="top wrap">
-<div class="identity"><svg viewBox="0 0 40 40" width="40" height="40" fill="none"><rect width="40" height="40" rx="11" fill="#154b42"/><g stroke="#f3fbef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h20l3 16H7l3-16ZM15 18v-5a5 5 0 1 1 10 0v5M13 23h14"/><path stroke="#b8e7be" d="M23 23v3"/></g></svg><div><strong>Bag Studio <sup>V3.2</sup></strong><small>箱包 AI 产品设计工作台</small></div></div>
+<div class="identity"><svg viewBox="0 0 40 40" width="40" height="40" fill="none"><rect width="40" height="40" rx="11" fill="#154b42"/><g stroke="#f3fbef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h20l3 16H7l3-16ZM15 18v-5a5 5 0 1 1 10 0v5M13 23h14"/><path stroke="#b8e7be" d="M23 23v3"/></g></svg><div><strong>Bag Studio <sup>V3.3</sup></strong><small>箱包 AI 产品设计工作台</small></div></div>
 <nav id="nav"><button data-nav="design" class="active">新品设计</button><button data-nav="batch">批量换色</button><button data-nav="true">实物精修</button><button data-nav="review">对比评审</button></nav>
 <div class="row fileacts"><button id="guide" class="text" title="使用指南">指南</button><button id="fresh" class="text">新建</button><button id="open" class="outline" data-i="folder">打开方案</button><button id="save" class="dark" data-i="save">保存版本</button></div>
 </div></header>
@@ -156,7 +225,7 @@ dialog.briefDialog{width:min(1100px,95vw)}.briefDialog #body{padding:17px 22px 2
 <div class="row spaced bar"><span id="name" class="micro">原文件保留在本机</span><button id="pasteHelp" class="text tiny">素材说明</button></div>
 </section>
 <section class="card film">
-<div class="row spaced"><div class="row"><h2>参考图</h2><span id="count" class="micro">0 / 4</span></div><span class="micro">每张单独指定用途，选填</span></div>
+<div class="row spaced"><div class="row"><h2>参考图</h2><span id="count" class="micro">0 / 8</span></div><span class="micro" id="refHelp">点开图片设置用途、框选标注</span></div>
 <div id="strip"></div>
 </section>
 <section class="card film" id="maskCard" hidden>
@@ -177,9 +246,12 @@ dialog.briefDialog{width:min(1100px,95vw)}.briefDialog #body{padding:17px 22px 2
 <datalist id="types"><option>通勤托特包</option><option>斜挎包</option><option>双肩背包</option><option>胸包</option><option>腰包</option><option>儿童书包</option><option>旅行手提包</option><option>沙滩托特包</option><option>衣物收纳包</option><option>腋下包</option><option>半月包</option><option>化妆包</option></datalist>
 <input id="matCustom" maxlength="120" placeholder="补充具体面料、纹理和光泽" aria-label="具体材质" hidden>
 <div id="matNote" class="hint" hidden></div>
-<div class="pair"><label><span id="areaLabel">改动部位</span> <em>*</em><input id="area" list="parts" placeholder="如 前幅上沿" maxlength="140"></label>
-<label><span id="colorLabel">配色要求</span><input id="color" placeholder="沿用主体配色" maxlength="100"></label></div>
-<datalist id="parts"><option>正面前袋</option><option>主身面料</option><option>侧幅与侧袋</option><option>织带与提手</option><option>拉链与五金</option><option>底部拼接</option><option>包身与背景接触处</option><option>主体整体</option></datalist>
+<div class="pair" id="firstPart"><label><span id="areaLabel">改动部位</span> <em>*</em><input id="area" list="parts" placeholder="如 前幅上沿" maxlength="140"></label>
+<label id="sourceLabel" hidden>配色来源<select class="colorSource" id="colorSource" aria-label="配色来源 1"></select></label>
+<label><span id="colorLabel">配色要求</span><input id="color" placeholder="沿用主体配色" maxlength="100"></label><button id="removeFirst" type="button" title="删除第 1 组部位和配色" aria-label="删除第 1 组部位和配色" class="icon removePart" hidden data-i="x"></button></div>
+<div id="extraParts" hidden></div>
+<div id="partTools" class="row spaced"><button id="addPart" type="button" data-i="plus" class="link">新增改动部位</button><span class="micro">可按图配色，也可直接写色号</span></div>
+<datalist id="parts"><option>正面前袋</option><option>主身面料</option><option>侧幅与侧袋</option><option>织带与提手</option><option>拉链与五金</option><option>底部拼接</option><option>主袋开口</option><option>提手</option><option>肩带</option><option>拉链头</option><option>包边与滚条</option><option>背幅</option><option>内衬</option><option>包身与背景接触处</option><option>主体整体</option></datalist>
 <label class="long"><span id="goalLabel">具体改法</span> <em>*</em><textarea id="goal" rows="3" maxlength="1500"></textarea></label>
 <label class="long">必须保留<input id="locks" maxlength="380" placeholder="如 提手高度、肩带落点、底宽与口袋数量"></label>
 <div id="fidelity" hidden>
@@ -725,12 +797,13 @@ const cases={
  ['双肩包 · 轻微膨感','A0',{style:'双肩背包',mat:'coated',color:'黑色',area:'正面主袋与前袋裁片内部',goal:'沿已有弧面增强连续反光，轻微提亮中部、收暗两侧，底层细格保持可见。',locks:'黑色包边、侧网袋与肩带原材质保持不变，顶部弧度和底宽锁定。'},['轻微膨感','光影层次']]
  ]
 };
-const blankRefs=()=>Array(4).fill(null);
+const refLimit=real=>real?4:8;
+const blankRefs=real=>Array(refLimit(real)).fill(null);
 const fields=['style','mat','matCustom','color','area','goal','locks','spu','brand','size','audience','view','aspect','partsText','keep','fix','mode','usage'];
 function fresh(real=false){
  const form=Object.fromEntries(fields.map(k=>[k,'']));
  Object.assign(form,{mat:real?'':'same',brand:real?'无品牌':'TOPEAST',view:'沿用主体视角',aspect:'1:1 方形',mode:'A0',usage:'Amazon 白底主图'});
- return {real,source:null,refs:blankRefs(),output:null,masks:{},marks:[],rules:[],form,task:'局部改款',feedback:[],okNote:'',badNote:'',legacy:false,permit:false};
+ return {real,source:null,refs:blankRefs(real),colorSource:'',extraParts:[],output:null,masks:{},marks:[],rules:[],form,task:'局部改款',feedback:[],okNote:'',badNote:'',legacy:false,permit:false};
 }
 function visibleRefs(){return d.refs.filter(Boolean)}
 function matName(f){return f.mat==='other'?f.matCustom:materials[f.mat]?.[0]||''}
@@ -739,6 +812,44 @@ function safeName(s){return norm(s).replace(/[^a-zA-Z0-9\u4e00-\u9fff-]+/g,'_').
 function fileBase(){return safeName(d.form.spu||d.form.style||'箱包方案')}
 function stamp(){let now=new Date();return [now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours(),now.getMinutes(),now.getSeconds()].map(n=>String(n).padStart(2,'0')).join('')}
 function makeId(){return 'task_'+stamp().slice(0,8)+'_'+safeName([d.form.style,d.form.spu].filter(Boolean).join('_'))+'_'+crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0')}
+// Persist a slot, never a printed figure number: empty slots are skipped on the board.
+function readColorSource(value=''){
+ need(typeof value==='string'&&(!value||value==='source'||/^ref:[0-7]$/.test(value)));
+ return value;
+}
+function designParts(doc=d){
+ const {form,extraParts}=doc;
+ return [{area:form.area,color:form.color,colorSource:doc.colorSource},...(doc.real?[]:extraParts)]
+  .map(p=>({area:norm(p.area),color:norm(p.color),colorSource:p.colorSource||''}));
+}
+function colorRefIndex(p){return p.colorSource.startsWith('ref:')?Number(p.colorSource.slice(4)):-1}
+function figureAt(slot,doc=d){
+ return doc.refs[slot]?2+doc.refs.slice(0,slot).filter(Boolean).length:null;
+}
+function resolvedParts(doc=d){
+ const rows=designParts(doc).filter(p=>p.area),ids=doc.refs.filter(Boolean).map((r,i)=>r.role==='配色比例'?i+2:null).filter(Boolean);
+ const inferred=doc.task==='换色'&&rows.every(p=>!p.color&&!p.colorSource)&&ids.length;
+ return rows.map(p=>{
+  const slot=colorRefIndex(p),num=figureAt(slot,doc);
+  let color=p.color;
+  if(p.colorSource==='source')color='主体图 1'+(color?' · '+color:' · 沿用对应部位原色');
+  else if(slot>=0)color=(num?'图 '+num+'（参考位 '+(slot+1)+'）':'参考位 '+(slot+1)+' 待补图')+' · '+(color||'取对应部位的颜色');
+  else if(!color)color=inferred?'以图 '+ids.join('、')+' 为准，仅限对应部位':'沿用图 1 对应部位的原色';
+  return {area:p.area,color};
+ });
+}
+function designRefPurpose(r,slot,parts){
+ const areas=parts.filter(p=>p.area&&colorRefIndex(p)===slot).map(p=>p.area);
+ if(!areas.length)return r;
+ const use=r.use+'；另为「'+areas.join('、')+'」提供配色，仅限下列对应行';
+ // Only qualify the preset prohibition. Never rewrite a manual restriction or a protected region.
+ const preset=creativeRoles.find(([role])=>role===r.role);
+ const ban=r.ban===preset?.[2]?r.ban.replace(/配色|颜色/,'未指定部位的配色'):r.ban;
+ return {...r,use,ban};
+}
+function refMarkLines(ref,num){
+ return (ref.marks||[]).map((m,k)=>'图 '+num+' · '+(m.keep?'绿框 ':'橙框 ')+(k+1)+'（左上 '+(m.x*100).toFixed(2)+'%, '+(m.y*100).toFixed(2)+'%，右下 '+((m.x+m.w)*100).toFixed(2)+'%, '+((m.y+m.h)*100).toFixed(2)+'%）'+(m.keep?'禁止参考':'只参考')+'｜'+m.note);
+}
 function listMarks(){
  return d.marks.map((m,i)=>(m.keep?'保护':'修改')+'框 '+(i+1)+'（左上 '+(m.x*100).toFixed(2)+'%, '+(m.y*100).toFixed(2)+'%，右下 '+((m.x+m.w)*100).toFixed(2)+'%, '+((m.y+m.h)*100).toFixed(2)+'%）'+m.note);
 }
@@ -747,16 +858,26 @@ function validate(){
  const f=d.form,e=[],real=d.real,refs=visibleRefs();
  if(!d.source)e.push(real?'请添加唯一实物原图。':'请添加一张主体包型图。');
  if(!norm(f.style))e.push('请填写包型。');
- if(!norm(f.area)||f.area==='主体标出的修改区域'&&!d.marks.some(m=>!m.keep))e.push('请填写允许修改的部位。');
- if(!norm(f.goal)&&!d.marks.some(m=>!m.keep))e.push('请写明具体改法，或框选修改区并填写要求。');
+ const parts=designParts();
+ if(real&&!norm(f.area))e.push('请填写允许修改的部位。');
+ if(!real){
+  if(!parts.some(p=>p.area))e.push('请填写改动部位。');
+  parts.forEach((p,k)=>{
+   const slot=colorRefIndex(p),prefix='第 '+(k+1)+' 行';
+   if(!p.area&&(p.color||p.colorSource))e.push(prefix+'有配色要求，请填写对应的改动部位。');
+   if(slot>=0&&!d.refs[slot])e.push(prefix+'选择了参考位 '+(slot+1)+'，请补充图片或更换配色来源。');
+  });
+ }
+ if(parts.some(p=>p.area==='主体标出的修改区域')&&!d.marks.some(m=>!m.keep))e.push('当前主体图还没有修改框，请重新框选，或将改动部位改成具体位置。');
+ if(!norm(f.goal)&&!d.marks.some(m=>!m.keep)&&!(!real&&d.task==='换色'&&parts.some(p=>p.area&&(p.color||p.colorSource))))e.push('请写明具体改法，或框选修改区并填写要求。');
  if(f.mat==='other'&&!norm(f.matCustom))e.push('请说明具体材质。');
  refs.forEach((r,i)=>{if(!hasRole(r))e.push((real?'请点开参考图 ':'请点开图 ')+(i+(real?1:2))+'，分别写清只参考和禁止参考的内容。')});
  if(!real){
-   const mentions=[f.area,f.goal,f.locks,f.keep,f.fix,f.partsText,f.color,...d.marks.map(m=>m.note)].join(' ').matchAll(/图\s*(\d{1,2})(?!\d|%|[.])/g);
+   const mentions=[...parts.flatMap(p=>[p.area,p.color]),f.goal,f.locks,f.keep,f.fix,f.partsText,...d.marks.map(m=>m.note),...refs.flatMap(r=>[r.use,r.ban,...(r.marks||[]).map(m=>m.note)])].join(' ').matchAll(/图\s*(\d{1,2})(?!\d|%|[.])/g);
    if([...mentions].some(m=>Number(m[1])>refs.length+1))e.push('文字提到了未添加的图号，请核对主体图和参考图的编号。');
    if(d.task==='融合设计'&&!refs.length)e.push('融合设计请至少添加一张辅助参考图。');
    if(d.task==='换面料'&&f.mat==='same'&&!refs.some(r=>r.role==='面料纹理'))e.push('请选择目标面料，或添加面料纹理参考图。');
-   if(d.task==='换色'&&!norm(f.color)&&!refs.some(r=>r.role==='配色比例'))e.push('请明确目标配色或指定配色参考图。');
+   if(d.task==='换色'&&!parts.some(p=>p.color||colorRefIndex(p)>=0)&&(parts.some(p=>p.colorSource)||!refs.some(r=>r.role==='配色比例')))e.push('请明确目标配色或指定配色参考图。');
  }else{
    if(!matName(f)||f.mat==='same')e.push('请明确实物的主面料。');
    if(!norm(f.color))e.push('请核对原图颜色并填写。');
@@ -780,13 +901,20 @@ function instructions(){
    push('请生成一张'+f.aspect+'箱包概念效果图，用于内部新品评审。仅输出单张成图，不绘制拼版、框线、序号、尺寸标记或水印。','【'+t+'】'+tasks[t][0],
      f.brand==='无品牌'?'不添加品牌元素。':'设计方向为 '+f.brand+(f.brand==='YOOLIFE'?' 礼赠系列，适合日常赠礼。':' 通勤与旅行系列，简洁实用。')+'不要添加品牌字样或复制参考商标。',
      '【图 1 · 主体】沿用主体包型与比例，只有下述明确授权的部位可以变动。辅助图按图号取材，若收到拼版按板上编号判断。');
-   refs.forEach((r,i)=>push('图 '+(i+2)+' · '+r.role+'｜只参考 '+r.use+'。禁止参考 '+r.ban+'。'));
+   if(refs.some(r=>r.marks?.length))push('【参考图标注】框号在每张图内独立编号。坐标以该图左上角为原点，按该图宽、高分别计算百分比。橙框只参考框内指定细节，绿框禁止参考，重叠时绿框优先。参考图上的框不代表图 1 的改动位置。');
+   const rows=designParts();
+   refs.forEach((r,i)=>{
+    const scope=designRefPurpose(r,d.refs.indexOf(r),rows);
+    push('图 '+(i+2)+' · '+scope.role+'｜只参考 '+scope.use+'。禁止参考 '+scope.ban+'。',...refMarkLines(r,i+2));
+   });
+   if(rows.some(p=>p.colorSource))push('【配色来源】按每行图号取色，优先使用该行明确填写的色号。配色来源只提供颜色，不改变结构与材质的授权范围。不得取用绿框中禁止参考的内容。');
  }
  const refTarget=role=>'以图 '+refs.map((r,i)=>r.role===role?i+2:null).filter(Boolean).join('、')+' 为准，仅限指定区域，其他部位沿用图 1';
- const useMat=!real&&t==='换面料'&&f.mat==='same',useColor=!real&&t==='换色'&&!norm(f.color);
- push('【规格】'+[f.style,f.size&&'宽×高×厚 '+f.size,f.audience,(real?'实物配色 ':'配色 ')+(useColor?refTarget('配色比例'):f.color||'沿用图 1')].filter(Boolean).join('，')+'。',
+ const useMat=!real&&t==='换面料'&&f.mat==='same',parts=real?[]:resolvedParts();
+ push('【规格】'+[f.style,f.size&&'宽×高×厚 '+f.size,f.audience,real?'实物配色 '+f.color:''].filter(Boolean).join('，')+'。',
      '【'+(!real&&t==='换面料'?'目标面料，仅限指定区域':'主面料')+'】'+(useMat?refTarget('面料纹理')+'。':matName(f)+'。'+(materials[f.mat]?.[1]||'')),f.partsText&&'分区材质与细节｜'+f.partsText,
-     '【允许范围】'+f.area+'。'+f.goal);
+     real?'【允许范围】'+f.area+'。'+f.goal:'【改动部位与配色】同一款包按下列部位分别执行，配色只用于同一行的部位。');
+ if(!real)push(...parts.map((p,i)=>(i+1)+'. '+p.area+'｜配色 '+p.color),f.goal&&'【具体改法】'+f.goal);
  if(d.marks.length)push('框位坐标以主体图片左上为原点，沿宽、高分别计百分比。保护区优先。'+(real?'框位只作定位，以真实蒙版为限。':'橙框可改，绿框锁定。'),...listMarks());
  if(real){
    push(...(['A0','A1'].includes(f.mode)?d.rules.map(k=>options[k]):[]),d.masks.edit_mask?'编辑白区与所述部位的交集内才可修改，蒙版外保持原像素。':'仅对所述区域做非生成式调整。',d.masks.protect_mask?'保护蒙版白区绝对锁定。':'未提供保护蒙版，须人工放大检查。',d.masks.texture_mask?'材质白区用于颜色、纹理检查，不授权编辑。':'');
@@ -868,7 +996,7 @@ async function exclusive(fn){if(busy)return;busy=true;const target=$('modal').op
 function btn(label,action,cls='outline'){const b=el('button',label,cls);b.onclick=run(action);return b}
 function img(asset,cls=''){const i=el('img',null,cls);i.alt=asset.name;i.src=asset.src;i.draggable=false;return i}
 function hide(){if(!busy)$('modal').close()}
-function modal(title,...nodes){$('toast').hidden=true;$('modal').classList.remove('large');$('modalTitle').textContent=title;$('body').replaceChildren(...nodes);if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+function modal(title,...nodes){$('toast').hidden=true;$('modal').classList.remove('large','refEditor','designOutput');$('modalTitle').textContent=title;$('body').replaceChildren(...nodes);if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 $('close').onclick=hide;$('modal').oncancel=e=>{if(busy)e.preventDefault()};
 function zoom(a){if(!a)return;const pic=img(a,'zoom'),v=el('div',null,'viewer');pic.onclick=()=>pic.classList.toggle('native');v.append(pic);modal(a.w+' × '+a.h+' px · 点击切换 100%',v);$('modal').classList.add('large')}
 function download(src,name){const a=el('a');a.download=name;a.href=src;document.body.append(a);a.click();a.remove()}
@@ -896,6 +1024,14 @@ document.addEventListener('paste',run(async e=>{
 }));
 function clearResults(){d.output=null;d.feedback=[];d.okNote='';d.badNote='';d.permit=false}
 function resetSource(a){
+ if(!d.real){
+  const before=!!d.source,oldWork=d.marks.length||d.output||d.feedback.length||d.okNote||d.badNote;
+  if(before&&(!a||oldWork)&&!confirm((a?'更换':'移除')+'主体图后，右侧需求、参考图和参考图标注都会保留。旧主体图的标注及评审结果将清除，继续吗？'))return;
+  d.source=a;d.legacy=false;d.marks=[];clearResults();
+  changed();renderImage();sync();
+  if(before)note('已保留右侧需求与参考图。'+(d.form.area==='主体标出的修改区域'?'请在新主体图上重新框选。':''));
+  return;
+ }
  if(d.source&&!confirm('更换或移除原图会清空本页的参考图、标注、蒙版、成图和需求，以免新旧款混用。仍要继续吗？'))return;
  if(d.source){d=fresh(d.real);docs[+d.real]=d}
  d.source=a;d.legacy=false;changed();setPage('edit');
@@ -917,11 +1053,14 @@ async function addFiles(t,files){
    const masks={...d.masks,[t]:a};const res=await BagContract.checkMasks(d.source,masks);
    if(res.errors.length)throw Error(res.errors.join(' '));d.masks=masks;d.coverage=res.coverage;d.permit=false;changed();renderStrip();sync();return;
  }
- const slots=[t,...[0,1,2,3].filter(k=>k!==t&&!d.refs[k])];
- if(files.length>slots.length)throw Error('最多四张参考图，请减少数量。');
+ if(!Number.isInteger(t)||t<0||t>=d.refs.length)throw Error('请选择有效的参考位。');
+ const slots=[t,...d.refs.map((_,k)=>k).filter(k=>k!==t&&!d.refs[k])];
+ if(files.length>slots.length)throw Error('本模式最多 '+d.refs.length+' 张参考图，当前可放入 '+slots.length+' 张。');
  const photos=[];for(const f of files)photos.push(await loadFile(f));
+ const linked=!!d.refs[t]&&isColorSlot(t);
+ if((d.refs[t]?.marks?.length||linked)&&!confirm('更换这张参考图会清除它的标注和用途。'+(linked?'引用参考位 '+(t+1)+' 的配色将跟随新图。':'')+'继续吗？'))return;
  const before=visibleRefs();
- photos.forEach((a,i)=>d.refs[slots[i]]={...a,role:'待指定',use:'',ban:'',verified:false});
+ photos.forEach((a,i)=>d.refs[slots[i]]={...a,role:'待指定',use:'',ban:'',verified:false,...(d.real?{}:{marks:[]})});
  const shifted=visibleRefs().filter((r,j)=>before.includes(r)&&before.indexOf(r)!==j);shifted.forEach(r=>r.verified=false);
  if(shifted.length)setTimeout(()=>note('图号有变化，请同步核对原需求中的图号。'),100);
  firstEdit=t;changed();renderStrip();sync();
@@ -931,6 +1070,7 @@ async function addFiles(t,files){
 function roleOptions(){return d.real?trueRoles.filter((r,i)=>i<5||i===5&&d.form.mode==='B'||i===6&&d.form.mode==='C'):creativeRoles}
 function labelled(label,value,rows=0){const l=el('label',label,'long');const n=el(rows?'textarea':'input');if(rows)n.rows=rows;n.maxLength=320;n.value=value;l.append(n);return [l,n]}
 function refDialog(k){
+ if(!d.real)return designRefDialog(k);
  const r=d.refs[k],i=visibleRefs().indexOf(r)+(d.real?1:2),opts=roleOptions(),pic=img(r),chips=el('div',null,'chips');
  let role=r.role;
  const [l1,use]=labelled('只参考什么 · 写明具体部位和特征',r.use,2),[l2,ban]=labelled('禁止参考什么',r.ban,2);
@@ -949,18 +1089,29 @@ function refDialog(k){
 function tile(wrap,a,label,target,tag){
  const n=el('div',null,'slot'),b=btn('',()=>a?(typeof target==='number'?refDialog(target):inspectMask(a,target)):choose(target),'tile');b.title=a?a.name:label;
  n.append(b);if(!a)b.append(icon('plus'),el('span',label));else{
-  b.append(img(a),el('span',tag,'tag'));const rem=btn('',()=>{if(typeof target==='number'){
+  b.append(img(a),el('span',tag,'tag'));
+  if(typeof target==='number'&&!d.real){
+   const edit=btn('',()=>designRefDialog(target,true),'refDraw');
+   edit.title='框选标注 · '+tag;edit.setAttribute('aria-label',edit.title);
+   edit.append(icon('box'));if(a.marks?.length)edit.append(el('b',a.marks.length));n.append(edit);
+  }
+  const rem=btn('',()=>{if(typeof target==='number'){
    const shifted=d.refs.slice(target+1).filter(Boolean);
-   if(shifted.length&&!confirm('移除后，后面的图片会重新编号。请重新核对它们的用途和文字中的图号。继续吗？'))return;
+   const linked=isColorSlot(target);
+   if((shifted.length||a.marks?.length||linked)&&!confirm('移除参考图及其标注？'+(linked?'已选择此位置的配色需补图或重选。':'')+(shifted.length?'后续图片会重新编号，请核对图片用途和手填图号。':'')))return;
    d.refs[target]=null;shifted.forEach(r=>r.verified=false);
   }else{delete d.masks[target];d.permit=false}changed();renderStrip();sync()},'remove');rem.title='移除'+tag;rem.append(icon('x'));n.append(rem);
  }
  bindDrop(n,files=>addFiles(target,files));wrap.append(n);
 }
+function isColorSlot(slot){return !d.real&&[d,...d.extraParts].some(p=>p.colorSource==='ref:'+slot)}
 function renderStrip(){
+ refreshColorChoices();
  let seq=d.real?0:1;$('strip').replaceChildren();
  d.refs.forEach((a,i)=>tile($('strip'),a,'参考位 '+(i+1),i,a?(d.real?'参考图 ':'图 ')+(++seq)+' · '+(a.verified?a.role:'请指定用途'):''));
- $('count').textContent=visibleRefs().length+' / 4';$('maskCard').hidden=!d.real;$('masks').replaceChildren();
+ $('count').textContent=visibleRefs().length+' / '+d.refs.length;
+ $('refHelp').textContent=d.real?'每张单独指定用途，选填':'点开图片设置用途、框选标注';
+ $('workspace').classList.toggle('design',!d.real);$('maskCard').hidden=!d.real;$('masks').replaceChildren();
  if(!d.real)return;
  for(const [k,v] of Object.entries(maskKeys)){const a=d.masks[k];tile($('masks'),a,v+(d.form.mode!=='A0'&&k!=='texture_mask'?' *':''),k,v+(d.coverage?.[k]!=null?' · '+(d.coverage[k]*100).toFixed(2)+'%':''))}
  $('maskStatus').textContent=(d.form.mode==='A0'&&!d.masks.protect_mask?'未提供保护蒙版，脚本将跳过保护区检查。':'编辑白区允许修改，保护白区禁止改动，两者不能重叠。')+'框选仅作说明，不能代替蒙版。点击蒙版可叠加核对。';
@@ -1012,11 +1163,12 @@ function updateForm(){
  $('mat').replaceChildren(new Option(d.real?'请选择材质':'沿用图 1 面料',d.real?'':'same'));
  for(const [id,[name]] of Object.entries(materials))if(id!=='same')$('mat').add(new Option(name,id));
  for(const k of fields)$(k).value=d.form[k];
+ renderPartRows();
  $('permit').checked=d.permit;$('again').open=!!(d.form.fix||d.form.keep);
  $('more').open=!!(d.form.spu||d.form.size||d.form.partsText||d.form.audience||d.form.brand!==(d.real?'无品牌':'TOPEAST'));
  $('designTasks').hidden=d.real;$('realTasks').hidden=!d.real;$('fidelity').hidden=!d.real;$('angle').hidden=d.real;
  $('matLabel').textContent=d.real?'主面料 *':'主面料';$('editTitle').textContent=d.real?'精修需求':'设计需求';
- $('goalLabel').textContent=d.real?'优化目标与幅度':'具体改法';$('areaLabel').textContent=d.real?'允许修改区域':'改动部位';$('colorLabel').textContent=d.real?'原图颜色 *':'配色要求';$('color').placeholder=d.real?'如 米色主身、棕色织带':'沿用主体配色';
+ $('goalLabel').textContent=d.real?'优化目标与幅度':'具体改法';$('areaLabel').textContent=d.real?'允许修改区域':'改动部位';$('colorLabel').textContent=d.real?'原图颜色 *':'配色要求';if(d.real)$('color').placeholder='如 米色主身、棕色织带';
  $('prepare').firstChild.nodeValue=d.real?'核对并导出任务包 ':'准备网页出图 ';
  $('tasks').replaceChildren(...Object.keys(tasks).map(t=>btn(t,()=>{d.task=t;changed();sync()},'')));
  $('rules').replaceChildren(...Object.keys(options).map(k=>btn(k,()=>{if(d.rules.includes(k))d.rules=d.rules.filter(v=>v!==k);else d.rules.push(k);changed();sync()},'')));
@@ -1067,7 +1219,7 @@ for(const n of document.querySelectorAll('[data-nav]'))n.onclick=()=>{
 $('presets').onclick=()=>{
  const nodes=cases[d.real?'real':'design'].map(([name,kind,spec,rules])=>{
    const b=btn('',()=>{
-    if((d.form.goal||d.form.style||d.marks.length||d.output||visibleRefs().length||Object.keys(d.masks).length)&&!confirm('将保留主体图，替换本页表单并清空关联素材、标注及评审。确定套用吗？'))return;
+    if((d.form.goal||d.form.style||d.form.area||d.form.color||d.colorSource||d.extraParts.length||d.marks.length||d.output||visibleRefs().length||Object.keys(d.masks).length)&&!confirm('将保留主体图，替换本页表单并清空关联素材、标注及评审。确定套用吗？'))return;
     const old=d;d=docs[+d.real]=fresh(d.real);d.source=old.source;d.legacy=old.legacy;
     Object.assign(d.form,spec);if(d.real)d.form.mode=kind;else d.task=kind;
     d.rules=[...(rules||[])];changed();hide();setPage('edit');note('已载入示例文字，请按实际款式逐项核对。');
@@ -1078,7 +1230,7 @@ $('presets').onclick=()=>{
 $('batchShortcut').onclick=()=>setPage('batch');
 $('fresh').onclick=()=>{if(page==='batch')return ColorBatch.reset();if(!confirm('新建当前模式的方案？本页未保存的修改将丢失，另一模式不受影响。'))return;d=docs[+d.real]=fresh(d.real);changed();setPage('edit')};
 $('guide').onclick=()=>modal('从参考图到评审',...[
- '① 新品设计。拖入一张主体图，用「框选标注」圈出要改和要保留的部位。逐张指定参考范围，选「配色比例」后还可点击参考图取色。可先点「套用示例」熟悉填写方式。',
+ '① 新品设计。主体图用橙框标修改、绿框标保留。最多添加 8 张参考图，每张可单独框选。参考图橙框表示只参考，绿框表示禁止参考。点「新增改动部位」，每行可选主体图或参考位作为配色来源，也可直接填色名或色号。选择参考位后，导出时会自动匹配图号。更换主体图会保留右侧需求和参考图，仅清除旧主体标注及评审结果。',
  '② 网页出图。点「准备网页出图」，选择平台。复制参考板到网页粘贴一次，再回来复制指令、粘贴并发送。网页不会替你上传原图或调用付费 API。需要细节时，可按图号额外上传高清原文件。',
  '③ 对比评审。将下载的成图拖入结果区，移动鼠标比对同一位置的细节。可保存评审板、记录返修点，保留原图继续下一轮。',
  '④ 实物精修。原图为唯一底板，A0 默认非生成。A1、B、C 需要与原图等大的编辑及保护蒙版。导出 ZIP 后，把它拖到本项目根目录「拖入任务包预检.cmd」，脚本会校验文件、哈希并调用项目预检。修图与正式质检在项目内单独执行。',
@@ -1086,43 +1238,23 @@ $('guide').onclick=()=>modal('从参考图到评审',...[
  '⑥ 保存版本。下载的 JSON 包含三个模式的素材、表单、标注和结果，保存在本机。下次选择「打开方案」。旧版 JSON 可用于新品设计，实物精修须使用真实原文件。'
 ].map(t=>el('p',t)));
 $('pasteHelp').onclick=()=>modal('关于素材',...[
- '主体区只接受一张本地图片，参考区可一次拖入多张，最多四张。拖入失败时请在 Billfish 导出原图。Ctrl + V 会依次填入主体和空参考位，评审页则粘贴为结果图。',
- '点击缩略图可修改用途，拖入新图可替换。框选属于定位标注，不会改写原图，也不构成编辑蒙版。更换主体会清空关联内容并要求重新核对。',
+ '主体区只接受一张本地图片。参考区可一次拖入多张，新品设计最多 8 张，实物精修最多 4 张。拖入失败时请在 Billfish 导出原图。Ctrl + V 会依次填入主体和空参考位，评审页则粘贴为结果图。',
+ '点参考图可设置用途，选「配色比例」后可在图上取色。点缩略图左上角可直接框选，标注不改写原图。新品换主体图保留右侧填写内容及所有参考图，旧主体框和评审结果会清除。实物精修换图仍需重设需求和蒙版。',
  '实物精修请使用原文件。每张最多 64 MB、7200 万像素，单个任务 ZIP 最多 256 MB。请只向外部平台发送获准使用的素材。'
 ].map(t=>el('p',t)));
 function showErrors(lines){$('issues').textContent=lines.map(x=>'· '+x).join('\n');$('issues').hidden=!lines.length;if(lines.length)$('issues').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function row(...nodes){const n=el('div',null,'row');n.append(...nodes);return n}
 async function copyText(value,area){try{await navigator.clipboard.writeText(value);note('已复制，请到目标页粘贴。')}catch{area.focus();area.select();note('已选中文字，请按 Ctrl + C 复制。')}}
 function promptArea(txt){const area=el('textarea',null,'prompt');area.value=txt;area.readOnly=true;area.setAttribute('aria-label','完整指令');return area}
-function panelImage(ctx,i,x,y,w,h){
- const scale=Math.min(w/i.naturalWidth,h/i.naturalHeight),W=i.naturalWidth*scale,H=i.naturalHeight*scale,X=x+(w-W)/2,Y=y+(h-H)/2;
- ctx.drawImage(i,X,Y,W,H);return {x:X,y:Y,w:W,h:H};
-}
-async function makeBoard(){
- const c=el('canvas'),ctx=c.getContext('2d'),all=[d.source,...visibleRefs()],n=all.length;
- c.width=n===1?2000:3000;c.height=2000;ctx.fillStyle='#e2ebe6';ctx.fillRect(0,0,c.width,c.height);
- const first=n===1?2000:n===2?1500:1680;
- for(const [k,a] of all.entries()){
-  const i=img(a);await i.decode();let x=0,y=0,w=first,h=2000;
-  if(k){const cols=n<4?1:2;w=(c.width-first)/cols;h=c.height/Math.ceil((n-1)/cols);x=first+((k-1)%cols)*w;y=Math.floor((k-1)/cols)*h;if(n===4&&k===3)w*=2}
-  ctx.fillStyle='white';ctx.fillRect(x+8,y+8,w-16,h-16);
-  ctx.fillStyle='#143d35';ctx.font='bold 38px "Microsoft YaHei", sans-serif';ctx.fillText('图 '+(k+1)+'    '+(k?a.role:'主体包型'),x+38,y+67,w-76);
-  const rect=panelImage(ctx,i,x+33,y+92,w-66,h-126);
-  if(!k)for(const [index,m] of d.marks.entries()){
-    const X=rect.x+m.x*rect.w,Y=rect.y+m.y*rect.h,W=m.w*rect.w,H=m.h*rect.h;
-    ctx.strokeStyle=ctx.fillStyle=m.keep?'#006757':'#cb5618';ctx.lineWidth=5;ctx.strokeRect(X,Y,W,H);
-    const dy=Y>153?Y-49:Y;ctx.fillRect(X-2,dy,56,49);ctx.fillStyle='white';ctx.font='bold 33px Arial';ctx.fillText(String(index+1),X+7,dy+37);
-  }
- }
- return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('参考板无法导出。')),'image/png'));
-}
+function makeBoard(){return makeDesignBoard(d.source,d.marks,visibleRefs(),resolvedParts())}
 function dispatch(){
  const txt=instructions(),area=promptArea(txt),sites=[['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/app'],['Grok','https://grok.com/']].map(([k,url])=>{const a=el('a',k+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a});
  const boardName=fileBase()+'_参考板_'+stamp()+'.png';let board;
  const get=()=>board||(board=makeBoard());
- const pic=el('img');pic.alt='参考板预览';pic.style.maxHeight='175px';pic.style.marginTop='14px';
+ const pic=el('img');pic.alt='参考板预览';pic.id='designPreview';pic.style.marginTop='14px';pic.title='点击放大参考板，核对各图标注';pic.tabIndex=0;pic.onclick=()=>pic.classList.toggle('expanded');pic.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pic.click()}};
  const copyImage=btn('复制参考板',async()=>{const blob=await get();try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);note('参考板已复制，请先到出图网页粘贴。')}catch{blobDownload(blob,boardName);note('浏览器未开放图片复制，已改为下载 PNG。请手动上传。')}},'dark');
  modal('网页出图 · 新品概念稿',el('p','打开一个出图网页，先粘贴参考板，再粘贴文字。每次复制后请先切到网页粘贴，以免剪贴板被覆盖。','hint'),row(...sites),el('h3','1　先粘贴图片'),row(copyImage,btn('下载参考板 PNG',async()=>blobDownload(await get(),boardName),'link')),pic,el('h3','2　再粘贴指令并发送'),area,row(btn('复制设计指令',()=>copyText(txt,area),'dark'),btn('下载指令',()=>blobDownload(new Blob([txt],{type:'text/plain;charset=utf-8'}),fileBase()+'_指令.txt'))),el('div','此处仅整理素材。生成效果及可用功能由目标网页决定，未自动上传。细节较小时可按编号另附原图。','note'),btn('已下载成图，去对比评审 →',()=>{hide();setPage('review')},'link'));
+ $('modal').classList.add('designOutput');
  const dlg=$('modal'),cleanup=()=>{if(pic.src.startsWith('blob:'))URL.revokeObjectURL(pic.src)};dlg.addEventListener('close',cleanup,{once:true});
  get().then(b=>{if(pic.isConnected&&dlg.open)pic.src=URL.createObjectURL(b)}).catch(err=>note(err.message,true));
 }
@@ -1172,7 +1304,7 @@ $('save').onclick=run(()=>{
 $('open').onclick=()=>{$('json').value='';$('json').click()};
 function need(ok){if(!ok)throw Error('方案格式不支持或内容损坏，当前工作未被替换。')}
 async function restore(r,real,old=false){
- const x=fresh(real);need(r&&r.form&&Array.isArray(r.refs)&&r.refs.length<=(old?5:4));
+ const x=fresh(real);need(r&&r.form&&Array.isArray(r.refs)&&r.refs.length<=(old?5:x.refs.length));
  const task=r.form.task||r.task||'局部改款';x.task=old&&task==='白底图'?'白底提案':task;
  need(Object.hasOwn(tasks,x.task));
  for(const k of fields){
@@ -1187,7 +1319,15 @@ async function restore(r,real,old=false){
   need(r.real===real&&Array.isArray(r.marks)&&r.marks.length<=12&&Array.isArray(r.rules)&&Array.isArray(r.feedback));
   need(Object.hasOwn(materials,x.form.mat)||(real&&x.form.mat===''));
   x.legacy=!!r.legacy;
-  for(const m of r.marks){need(m&&[m.x,m.y,m.w,m.h].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&m.x+m.w<=1.000001&&m.y+m.h<=1.000001&&m.w*m.h>0&&typeof m.note==='string'&&norm(m.note)&&m.note.length<=320);x.marks.push({x:m.x,y:m.y,w:m.w,h:m.h,note:m.note,keep:!!m.keep})}
+  x.marks=readMarks(r.marks);
+  if(!real)x.colorSource=readColorSource(r.colorSource);
+  if(r.extraParts!==undefined){
+   need(Array.isArray(r.extraParts)&&(!real||r.extraParts.length===0));
+   for(const pair of r.extraParts){
+    need(pair&&typeof pair.area==='string'&&typeof pair.color==='string'&&pair.area.length<=$('area').maxLength&&pair.color.length<=$('color').maxLength);
+    x.extraParts.push({area:pair.area,color:pair.color,colorSource:readColorSource(pair.colorSource)});
+   }
+  }
   for(const k of ['okNote','badNote']){need(typeof r[k]==='string'&&r[k].length<=260);x[k]=r[k]}
   x.rules=[...new Set(r.rules.filter(k=>typeof k==='string'&&Object.hasOwn(options,k)))];x.feedback=r.feedback.filter(k=>typeof k==='string'&&k.length<35).slice(0,12);
   if(r.source)x.source=await decode(r.source.src,r.source.name);
@@ -1196,14 +1336,14 @@ async function restore(r,real,old=false){
  }
  for(const [i,a] of r.refs.entries()){
   if(!a)continue;
-  const k=old?a.slot-1:i;need(Number.isInteger(k)&&k>=-1&&k<4);
+  const k=old?a.slot-1:i;need(Number.isInteger(k)&&k>=(old?-1:0)&&k<(old?4:x.refs.length));
   const ref=await decode(a.src,a.name);
   if(k===-1){need(!x.source);x.source=ref;continue}
   need(!x.refs[k]);
-  if(old){const [role,use,ban]=creativeRoles[k];x.refs[k]={...ref,role,use,ban,verified:false}}
+  if(old){const [role,use,ban]=creativeRoles[k];x.refs[k]={...ref,role,use,ban,verified:false,marks:[]}}
   else{
    need([a.role,a.use,a.ban].every(v=>typeof v==='string'&&v.length<=320));
-   x.refs[k]={...ref,role:a.role,use:a.use,ban:a.ban,verified:!real&&a.verified===true};
+   x.refs[k]={...ref,role:a.role,use:a.use,ban:a.ban,verified:!real&&a.verified===true,...(real?{}:{marks:readMarks(a.marks??[])})};
   }
  }
  if(r.output){need(x.source);x.output=await decode(old?r.output:r.output.src,old?'历史结果图':r.output.name)}
@@ -1224,6 +1364,376 @@ let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(page==='review')renderReview()},180)});
 window.addEventListener('DOMContentLoaded',()=>setPage(location.hash==='#batch'?'batch':'edit'));
 window.addEventListener('hashchange',()=>{if(!busy)setPage(location.hash==='#batch'?'batch':'edit')});
+
+;
+// The first pair retains the original fields so previous designs and the physical retouching form stay compatible.
+function readMarks(values){
+ need(Array.isArray(values)&&values.length<=12);
+ return values.map(m=>{
+  need(m&&[m.x,m.y,m.w,m.h].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&m.x+m.w<=1.000001&&m.y+m.h<=1.000001&&m.w*m.h>0&&typeof m.note==='string'&&norm(m.note)&&m.note.length<=320);
+  return {x:m.x,y:m.y,w:m.w,h:m.h,note:m.note,keep:!!m.keep};
+ });
+}
+function refreshColorChoices(){
+ if(d.real)return;
+ const rows=[d,...d.extraParts];
+ document.querySelectorAll('#form .colorSource').forEach((choice,i)=>{
+  const row=rows[i],input=i?choice.closest('.partRow').querySelector('.partColor'):$('color');
+  choice.replaceChildren(new Option('默认 / 自填',''),new Option('主体图 · 图 1','source'));
+  d.refs.forEach((r,k)=>{
+   const option=new Option('参考位 '+(k+1)+' · '+(r?'图 '+figureAt(k):'待传'),'ref:'+k);
+   option.title=r?r.name+' · '+r.role:'可先选择位置，再添加参考图';
+   choice.add(option);
+  });
+  choice.value=row.colorSource||'';
+  const reflect=()=>{
+   const slot=colorRefIndex(row),ref=d.refs[slot];
+   choice.classList.toggle('pending',slot>=0&&!ref);
+   choice.classList.toggle('linked',!!choice.value&&(slot<0||!!ref));
+   choice.title=choice.selectedOptions[0].text+(slot>=0?' · '+choice.selectedOptions[0].title:'');
+   input.placeholder=slot>=0?'取色细节（选填）':choice.value?'沿用对应原色':'留空沿用原色';
+  };
+  choice.onchange=()=>{
+   row.colorSource=choice.value;reflect();changed(false);
+   const k=colorRefIndex(row);
+   if(k>=0&&!d.refs[k])note('请在参考位 '+(k+1)+' 添加配色参考图。');
+  };
+  reflect();
+ });
+}
+function renderPartRows(){
+ $('sourceLabel').hidden=d.real;
+ const list=$('extraParts'),multi=!d.real&&d.extraParts.length>0;
+ $('firstPart').classList.toggle('multiple',multi);
+ $('partTools').hidden=d.real;$('removeFirst').hidden=!multi;list.hidden=!multi;list.replaceChildren();
+ if(!multi){refreshColorChoices();return}
+ d.extraParts.forEach((part,i)=>{
+  const num=i+2,item=el('div',null,'partRow'),area=el('input',null,'partArea'),color=el('input',null,'partColor');
+  for(const [field,key,label] of [[area,'area','改动部位'],[color,'color','配色要求']]){
+   field.maxLength=$(key).maxLength;field.setAttribute('aria-label',label+' '+num);field.value=part[key];
+   field.oninput=()=>{part[key]=field.value;changed(false)};
+  }
+  area.setAttribute('list','parts');area.placeholder='部位 '+num+'，如 提手';color.placeholder='沿用主体配色';
+  const remove=btn('',()=>removePart(i+1),'icon removePart');remove.title='删除第 '+num+' 组部位和配色';remove.setAttribute('aria-label',remove.title);remove.append(icon('x'));
+  const source=el('select',null,'colorSource');source.setAttribute('aria-label','配色来源 '+num);
+  item.append(area,source,color,remove);list.append(item);
+ });
+ refreshColorChoices();
+}
+function removePart(index){
+ if(d.real||!d.extraParts.length)return;
+ if(index===0){
+  const pair=d.extraParts.shift();
+  d.colorSource=pair.colorSource;$('area').value=d.form.area=pair.area;$('color').value=d.form.color=pair.color;
+ }else d.extraParts.splice(index-1,1);
+ renderPartRows();changed(false);
+}
+$('removeFirst').onclick=()=>removePart(0);
+$('addPart').onclick=()=>{
+ if(d.real)return;
+ d.extraParts.push({area:'',color:'',colorSource:''});renderPartRows();changed(false);
+ $('extraParts').lastElementChild.querySelector('input').focus();
+};
+
+// Reference coordinates are relative to the uncropped image; they never become subject coordinates.
+function designRefDialog(k,startDrawing=false){
+ const doc=d,r=doc.refs[k],num=visibleRefs().indexOf(r)+2;
+ const board=el('div',null,'refLayout'),left=el('div',null,'refLeft'),right=el('div',null,'refRight');
+ const photo=img(r),holder=el('div',null,'refSurface'),frame=el('div',null,'refFrame'),boxes=el('div'),tags=el('div',null,'refTags');
+ const hint=el('div',null,'hint refHint'),label=el('span',null,'micro'),roleBar=el('div',null,'chips');
+ const [useLabel,use]=labelled('只参考什么 · 指定部位与特征',r.use,2),[banLabel,ban]=labelled('禁止参考什么',r.ban,2);
+ const swatch=refSwatch(photo,use);
+ const roles=el('div'),editor=el('div'),selector=el('select'),editHeading=el('h2'),field=el('textarea');
+ const defaultUse='仅限橙框中明确指定的细节',defaultBan='未被橙框指定的内容、绿框内容、品牌与文字';
+ let role=r.role,draw=false,activeDrag=null,editing=null,large=false;
+ r.marks??=[];
+ const tools=btn('框选标注',()=>setDraw(!draw),'soft');tools.id='refAnnotate';tools.prepend(icon('box'));
+ const grow=btn('放大',()=>{large=!large;fitPhoto()},'link');
+ function fitPhoto(){
+  board.classList.toggle('magnified',large);frame.style.width='min(100%, '+(large?69:45)*r.w/r.h+'vh)';
+  frame.style.aspectRatio=r.w+' / '+r.h;
+  photo.style.maxHeight='none';grow.textContent=large?'还原':'放大';
+ }
+ function setDraw(on){
+  if(on&&r.marks.length>=12){note('每张图片最多标注 12 处，可点击已有框修改。',true);return}
+  draw=on;activeDrag=null;boxes.classList.toggle('drawing',on);
+  tools.classList.toggle('on',on);tools.setAttribute('aria-pressed',String(on));
+  tools.lastChild.nodeValue=on?'取消框选':'框选标注';
+  hint.textContent=on?'在参考图上拖动框选，松开后填写这一处的要求。':editing?'正在编辑所选区域。保存后可以继续标注。':'橙框只参考，绿框禁止参考。点击已有框可修改。';
+  paint();
+ }
+ function paint(){
+  boxes.replaceChildren();tags.replaceChildren();label.textContent=r.marks.length+' 处标注';
+  const items=r.marks.slice();if(editing)items[editing.index]=editing.mark;
+  for(const [i,m] of items.entries()){
+   const jump=()=>{if(!draw&&!editing)edit(m,i)};
+   const box=btn('',jump,'refBox'+(m.keep?' keep':'')+(editing?.index===i?' current':''));
+   box.title=m.note||'新标注';box.setAttribute('aria-label','标注 '+(i+1)+' '+box.title);
+   const badge=el('b',i+1);box.append(badge);paintBox(box,m);
+   if(m.x>.88)badge.style.cssText='right:0;left:auto';
+   if(m.y>.85)badge.style.bottom='0',badge.style.top='auto';
+   boxes.append(box);
+   if(!m.note)continue;
+   const tag=btn('',jump,'mark'+(m.keep?' lock':''));tag.title=m.note;tag.disabled=!!editing;
+   tag.append(el('b',(m.keep?'禁止参考 ':'只参考 ')+(i+1)),el('span',m.note));tags.append(tag);
+  }
+ }
+ function edit(m,index){
+  editing={mark:{...m},index};setDraw(false);tools.disabled=true;
+  field.value=m.note||'';selector.value=m.keep?'ban':'use';editHeading.textContent='图 '+num+' · 标注 '+(index+1);
+  roles.hidden=true;editor.hidden=false;remove.hidden=!r.marks[index];
+  field.focus({preventScroll:true});if(large||matchMedia('(max-width:760px)').matches)editor.scrollIntoView({block:'nearest'});
+ }
+ function endEdit(){
+  editing=null;editor.hidden=true;roles.hidden=false;tools.disabled=false;setDraw(false);
+ }
+ function persistMark(){
+  if(!r.marks.some(m=>!m.keep)){
+   if(use.value===defaultUse)use.value='';
+   if(ban.value===defaultBan)ban.value='';
+  }
+  r.verified=false;r.role=role;r.use=norm(use.value);r.ban=norm(ban.value);
+  changed(false);renderStrip();endEdit();
+ }
+ const saveMark=btn('保存标注',()=>{
+  if(!norm(field.value))throw Error('请写明这个框内要借用或排除的细节。');
+  r.marks[editing.index]={...editing.mark,keep:selector.value==='ban',note:norm(field.value)};
+  persistMark();
+ },'dark');saveMark.id='refMarkSave';
+ const remove=btn('移除该框',()=>{r.marks.splice(editing.index,1);persistMark()},'link');
+ const cancel=btn('取消',endEdit);
+ selector.id='refKind';selector.setAttribute('aria-label','标注类型');
+ selector.add(new Option('橙色 · 只参考此处','use'));selector.add(new Option('绿色 · 禁止参考此处','ban'));
+ selector.onchange=()=>{editing.mark.keep=selector.value==='ban';paint()};
+ field.id='refMarkText';field.maxLength=320;field.rows=5;field.placeholder='如 只借用前袋暗拉链的收口方式，位置放在图 1 前幅上沿。';
+ const name=el('label','部位与要求','long');name.append(field);
+ editor.hidden=true;editor.className='refEdit';editor.append(editHeading,selector,name,row(saveMark,cancel,remove));
+ function pos(e){
+  const b=boxes.getBoundingClientRect(),limit=t=>Math.max(0,Math.min(1,t));
+  return [limit((e.clientX-b.left)/b.width),limit((e.clientY-b.top)/b.height)];
+ }
+ boxes.id='refBoxes';
+ boxes.onpointerdown=e=>{
+  if(!draw||e.button!==0||activeDrag||!e.isPrimary)return;
+  e.preventDefault();const [x,y]=pos(e),node=el('div',null,'refBox current');
+  activeDrag={x,y,node,id:e.pointerId};boxes.append(node);boxes.setPointerCapture(e.pointerId);
+ };
+ function dragRect(e){
+  const [x,y]=pos(e),t=activeDrag;
+  return {x:Math.min(t.x,x),y:Math.min(t.y,y),w:Math.abs(x-t.x),h:Math.abs(y-t.y)};
+ }
+ boxes.onpointermove=e=>{if(activeDrag?.id===e.pointerId)paintBox(activeDrag.node,dragRect(e))};
+ boxes.onpointerup=e=>{
+  if(activeDrag?.id!==e.pointerId)return;
+  const m=dragRect(e);activeDrag=null;
+  if(m.w>.006&&m.h>.006)edit(m,r.marks.length);
+  else{paint();note('选区过小，请拖动框选。',true)}
+ };
+ boxes.onpointercancel=boxes.onlostpointercapture=e=>{if(activeDrag?.id===e.pointerId)setDraw(false)};
+ const opts=creativeRoles.map(([name,allow,avoid])=>btn(name,()=>{
+  role=name;use.value=allow;ban.value=avoid;highlight();
+ },''));
+ function highlight(){
+  swatch.activate(role==='配色比例');fitPhoto();
+  if(role!=='配色比例')photo.onclick=grow.onclick;
+  opts.forEach(b=>b.classList.toggle('on',b.textContent===role));
+ }
+ const save=btn('确认图 '+num+' 的用途',()=>{
+  const orange=r.marks.some(m=>!m.keep);
+  const next={...r,use:norm(use.value)||(orange?defaultUse:''),ban:norm(ban.value)||(orange?defaultBan:''),verified:true,role:creativeRoles.some(x=>x[0]===role)?role:'自定义'};
+  if(!hasRole(next))throw Error('请选择参考用途，或写清允许与禁止参考的内容。');
+  doc.refs[k]=next;changed(false);renderStrip();sync();
+  const another=doc.refs.findIndex(x=>x&&!x.verified);
+  if(another>=0)refDialog(another);else hide();
+ },'dark wide');
+ roleBar.append(...opts);
+ use.placeholder='选择上方用途或填写具体细节';ban.placeholder='如 包型、其他口袋、商标和整体配色';
+ roles.append(el('h2','参考用途'),el('p','可点选用途，再补充说明。只标了橙框时，可直接确认框内细节。','hint'),roleBar,swatch.box,useLabel,banLabel,save,btn('换一张参考图',()=>{hide();choose(k)},'link'));
+ right.append(roles,editor);
+ const bar=row(row(tools,grow),label);bar.classList.add('spaced','refTop');
+ frame.append(photo,boxes);holder.append(frame);left.append(bar,holder,hint,tags);board.append(left,right);
+ modal('图 '+num+' · 参考位 '+(k+1)+' · 用途与标注',board);$('modal').classList.add('refEditor');
+ highlight();setDraw(startDrawing);
+}
+
+;
+// A numbered reference sheet. The image rectangle, not the card, defines all
+// annotation coordinates. Draw one decoded picture at a time for large projects.
+async function makeDesignBoard(source, marks = [], refs = [], pairs = []) {
+  if (!source) throw Error('请先添加主体图。');
+  const clean = v => String(v ?? '').trim().replace(/\s+/g, ' ');
+  const cards = [source, ...refs].map((asset, k) => ({
+    asset, number: k + 1, title: k ? clean(asset.role) || '参考图' : '主体包型',
+    marks: (k ? asset.marks || [] : marks).map(m => ({...m, note: clean(m.note)}))
+  }));
+  const parts = pairs.map(p => [clean(p.area), clean(p.color)]).filter(([a, c]) => a || c);
+  const n = cards.length, width = n === 1 ? 2120 : n <= 5 ? 3120 : 3456;
+  const pad = 52, gap = 24, inner = width - 2 * pad;
+  const ink = '#173a32', green = '#006757', orange = '#cb5618', white = '#ffffff';
+  const panel = '#edf3ef', dim = '#49645c', shade = m => m.keep ? green : orange;
+  const cardHeight = (w, count) => 128 + Math.round((w - 72) * .9) + (count ? 24 + count * 46 : 0);
+  let y = 150;
+  function place(row, x, w) {
+    const cell = Math.floor((w + gap) / row.length) - gap;
+    const h = cardHeight(cell, Math.max(...row.map(r => r.marks.length)));
+    row.forEach((item, j) => Object.assign(item, {x: x + j * (cell + gap), y, w: cell, h}));
+    y += h + gap;
+  }
+  if (n === 3 || n === 5) {
+    // Give the subject the full left column when it balances two reference rows.
+    const start = y, w = n === 3 ? 1340 : 1640, cols = (n - 1) / 2;
+    for (let i = 1; i < n; i += cols) place(cards.slice(i, i + cols), pad + inner - w, w);
+    const subjectW = inner - w - gap;
+    const h = Math.max(y - gap - start, cardHeight(subjectW, cards[0].marks.length));
+    Object.assign(cards[0], {x: pad, y: start, w: subjectW, h});
+    y = start + h + gap;
+  } else {
+    const rows = {1:[1], 2:[2], 4:[2,2], 6:[3,3], 7:[2,2,3], 8:[2,3,3], 9:[3,3,3]};
+    let at = 0;
+    for (const count of rows[n]) {
+      place(cards.slice(at, at + count), pad, inner);
+      at += count;
+    }
+  }
+  const cols = n === 1 || parts.length < 2 ? 1 : 2;
+  const visible = parts.slice(0, 24);
+  const tableH = visible.length ? 104 + 58 * Math.ceil(visible.length / cols) : 0;
+  const height = y + tableH + 92;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d', {alpha: false});
+  if (!ctx) throw Error('无法创建参考板画布，请关闭其他图片后重试。');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.textBaseline = 'middle';
+  const rect = (x, y, w, h, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  };
+  function text(value, x, center, max, size, color = ink, bold = false, align = 'left') {
+    ctx.font = (bold ? 'bold ' : '') + size + 'px "Microsoft YaHei", "PingFang SC", sans-serif';
+    let shown = value;
+    if (ctx.measureText(value).width > max) {
+      const chars = Array.from(value);
+      let lo = 0, hi = chars.length;
+      while (lo + 1 < hi) {
+        const mid = (lo + hi) >> 1;
+        if (ctx.measureText(chars.slice(0, mid).join('') + '…').width <= max) lo = mid;
+        else hi = mid;
+      }
+      shown = chars.slice(0, lo).join('') + '…';
+    }
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(shown, x, center, max);
+  }
+  function drawBoxes(frame, list, bounds) {
+    const tagW = 52, tagH = 42, labels = [];
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const boxes = list.map(m => ({
+      l: frame.x + frame.w * m.x, t: frame.y + frame.h * m.y,
+      r: frame.x + frame.w * (m.x + m.w), b: frame.y + frame.h * (m.y + m.h),
+      color: shade(m)
+    }));
+    for (const b of boxes) {
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = white;
+      ctx.strokeRect(b.l, b.t, b.r - b.l, b.b - b.t);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = b.color;
+      ctx.strokeRect(b.l, b.t, b.r - b.l, b.b - b.t);
+    }
+    // Try the outside corners first. If several annotations overlap, offset
+    // their numbers in the photo panel and connect them back to the box.
+    boxes.forEach((b, i) => {
+      const candidates = [[b.l, b.t - tagH], [b.r - tagW, b.t - tagH],
+        [b.l, b.b], [b.r - tagW, b.b], [b.l - tagW, b.t], [b.r, b.t]];
+      for (let j = 1; j <= boxes.length; ++j) {
+        candidates.push([b.l + j * (tagW + 5), b.t - tagH], [b.l - j * (tagW + 5), b.t - tagH]);
+      }
+      const slots = candidates.map(([u,v]) => ({
+        x: clamp(u, bounds.x, bounds.x + bounds.w - tagW),
+        y: clamp(v, bounds.y, bounds.y + bounds.h - tagH)
+      }));
+      const fits = p => labels.every(q => Math.abs(q.x - p.x) >= tagW + 3 || Math.abs(q.y - p.y) >= tagH + 3);
+      const free = p => boxes.every(z => p.x >= z.r || p.x + tagW <= z.l || p.y >= z.b || p.y + tagH <= z.t);
+      let p = slots.find(a => fits(a) && free(a)) || slots.find(fits);
+      if (!p) {
+        // Twelve boxes can meet at one corner. Search the entire panel for
+        // the closest free label position instead of covering an earlier ID.
+        let best = Infinity;
+        for (let y = bounds.y; y + tagH <= bounds.y + bounds.h; y += tagH + 4) {
+          for (let x = bounds.x; x + tagW <= bounds.x + bounds.w; x += tagW + 4) {
+            const score = (x - b.l) ** 2 + (y - b.t) ** 2;
+            if (score < best && fits({x,y})) { p = {x,y}; best = score; }
+          }
+        }
+      }
+      const cx = p.x + tagW / 2, cy = p.y + tagH / 2;
+      ctx.beginPath();ctx.moveTo(cx, cy);
+      ctx.lineTo(clamp(cx, b.l, b.r), clamp(cy, b.t, b.b));
+      ctx.strokeStyle = b.color;ctx.lineWidth = 3;ctx.stroke();
+      labels.push({...p, color:b.color, number:String(i + 1)});
+    });
+    for (const p of labels) {
+      rect(p.x, p.y, tagW, tagH, p.color);
+      text(p.number, p.x + tagW / 2, p.y + tagH / 2 + 1, tagW - 4, 31, white, true, 'center');
+    }
+  }
+  rect(0, 0, width, height, panel);
+  rect(0, 0, width, 10, ink);
+  text('新品设计  /  参考板', pad, 80, 720, 54, ink, true);
+  const legend = n > 1 ? '橙框   主体可改 · 参考图只参考' : '橙框   主体可改';
+  const lock = n > 1 ? '绿框   主体保留 · 参考图禁止参考' : '绿框   主体保留';
+  text(legend, width - pad - 640, 82, 618, 35, orange, true, 'right');
+  text(lock, width - pad, 82, 618, 35, green, true, 'right');
+  for (const {asset, number, title, marks:list, x, y:top, w, h} of cards) {
+    const main = number === 1, foot = list.length ? 24 + 46 * list.length : 0;
+    rect(x, top, w, h, white);
+    rect(x + 26, top + 20, 144, 62, main ? ink : '#e4efe8');
+    text('图 ' + number, x + 98, top + 53, 132, 39, main ? white : ink, true, 'center');
+    text(title, x + 194, top + 53, w - 415, 38, ink, true);
+    if (list.length) text(list.length + ' 处标注', x + w - 28, top + 53, 176, 31, dim, false, 'right');
+    const pic = new Image();
+    pic.src = asset.src;
+    try { await pic.decode(); } catch { throw Error('图 ' + number + ' 解码失败，请重新添加。'); }
+    const bounds = {x:x + 16, y:top + 96, w:w - 32, h:h - foot - 112};
+    const edge = list.length ? 48 : 6;
+    const scale = Math.min((bounds.w - 24) / pic.naturalWidth, (bounds.h - edge * 2) / pic.naturalHeight);
+    const pw = pic.naturalWidth * scale, ph = pic.naturalHeight * scale;
+    const frame = {x:x + (w - pw) / 2, y:bounds.y + (bounds.h - ph) / 2, w:pw, h:ph};
+    ctx.drawImage(pic, frame.x, frame.y, pw, ph);
+    drawBoxes(frame, list, bounds);
+    if (list.length) rect(x + 28, top + h - foot, w - 56, 2, panel);
+    list.forEach((m, i) => {
+      const cy = top + h - foot + 30 + 46 * i;
+      const label = main ? (m.keep ? '保留' : '修改') : (m.keep ? '禁止参考' : '只参考');
+      text(label + ' ' + (i + 1), x + 28, cy, 180, 30, shade(m), true);
+      text(m.note, x + 230, cy, w - 258, 31);
+    });
+  }
+  if (visible.length) {
+    rect(pad, y, inner, tableH, white);
+    text('改动部位与配色要求', pad + 30, y + 46, 520, 37, ink, true);
+    if (parts.length > visible.length) text('另有 ' + (parts.length - visible.length) + ' 组，详见指令', width - pad - 30, y + 46, 610, 30, dim, false, 'right');
+    const colW = inner / cols;
+    visible.forEach(([area, color], i) => {
+      const x = pad + 30 + (i % cols) * colW, cy = y + 110 + Math.floor(i / cols) * 58;
+      const split = Math.floor(colW * .38);
+      text(area || '指定部位', x, cy, split - 30, 33, ink, true);
+      text('→', x + split, cy, 48, 37, dim);
+      text(color || '见设计指令', x + split + 70, cy, colW - split - 135, 33, ink);
+    });
+  }
+  text('每张图单独编号标注。框线与文字仅作说明，完整要求见设计指令。', pad, height - 46, inner, 31, dim);
+  try {
+    const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!png) throw Error('参考板无法导出，请关闭其他图片后重试。');
+    return png;
+  } finally {
+    canvas.width = canvas.height = 1;
+  }
+}
 
 ;
 // Review is advisory. Neither the result nor the comparison board becomes a source image.
@@ -1329,7 +1839,7 @@ window.addEventListener('hashchange',()=>{if(!busy)setPage(location.hash==='#bat
     const font = (size, weight = 400) => { ctx.font = weight + ' ' + size + 'px "Microsoft YaHei", "PingFang SC", sans-serif'; };
     const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
     const sections = [
-      ['本轮目标', [form.area, form.goal].filter(Boolean).join('  ·  ')],
+      ['本轮目标', [real ? form.area : resolvedParts().map(p=>p.area+(p.color?'（'+p.color+'）':'')).join('、'), form.goal].filter(Boolean).join('  ·  ')],
       ['建议保留', okNote], ['调整建议', edits]
     ].filter(([, value]) => clean(value)).map(([label, value]) => {
       font(33);
